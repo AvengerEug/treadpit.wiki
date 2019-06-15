@@ -118,16 +118,19 @@ export default {
     this.man.age = 12
   }
 }
+
+/*
+1. 首先, 页面上不会显示 the man's age is 12。 因为age这个属性并不是响应式属性,
+2. 其次, 就算点击 modify age button 页面也不会显示 the man's age is 13。 因
+   为this.$set/Vue.set方法动态添加响应式属性的前提是对象中的key不存在(在该栗子下,
+   虚拟dom树挂载到页面上时, mounted钩子方法就被调用了.), 否则该方法只做更新key对
+   应的value操作
+3. 要在页面中显示the man's age is 12, 需要两个前提
+   A. man对象中无age属性
+   B. 在A的前提下调用this.$set(this.main, 'age', 12) 或 Vue.set(this.main, 'a
+      ge', 12)方法
+*/
 ```
-   1. 首先, 页面上不会显示 the man's age is 12。 因为age这个属性并不是响应式属性,
-   2. 其次, 就算点击 modify age button 页面也不会显示 the man's age is 13。 因
-      为this.$set/Vue.set方法动态添加响应式属性的前提是对象中的key不存在(在该栗子下,
-      虚拟dom树挂载到页面上时, mounted钩子方法就被调用了.), 否则该方法只做更新key对
-      应的value操作
-   3. 要在页面中显示the man's age is 12, 需要两个前提
-      A. man对象中无age属性
-      B. 在A的前提下调用this.$set(this.main, 'age', 12) 或 Vue.set(this.main, 'a
-         ge', 12)方法
 
 * 场景: 在当前的vue实例中有一个名为currentUser的对象, 该对象只有一个id的属性, 现需要
   给该对象添加一个name和age属性, 以至于在页面中能够支持响应式渲染。
