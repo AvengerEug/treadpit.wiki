@@ -9,7 +9,7 @@
     - [1.3.2 computed(计算属性)](#132-computed%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
     - [1.3.3 v-show和v-if](#133-v-show%E5%92%8Cv-if)
     - [1.3.4 v-for](#134-v-for)
-    - [1.3.5 this.$set/Vue.set 响应式数据](#135-thissetvueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E6%95%B0%E6%8D%AE)
+    - [1.3.5 this.$set/Vue.set 响应式属性](#135-thissetvueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E5%B1%9E%E6%80%A7)
   - [1.4 Nginx](#14-nginx)
   - [1.5 ElementUI](#15-elementui)
 - [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
@@ -92,7 +92,7 @@ computed: {
     所以, 在web pc使用异步请求动态分页渲染列表的情景下, 我们应该使用唯一标识作为dom元素的key, 这个唯一标识可以是  
     数据结构中的唯一值或者手动引入第三方uuid类库, 将uuid与dom元素的key绑定.
 
-#### 1.3.5 this.$set/Vue.set 响应式数据
+#### 1.3.5 this.$set/Vue.set 响应式属性
 * 众所周知, vue的响应式数据是绑定在data方法中. 举个栗子:
 ```js
 <template>
