@@ -8,7 +8,8 @@
     - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
     - [1.3.2 computed(计算属性)](#132-computed%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
     - [1.3.3 v-show和v-if](#133-v-show%E5%92%8Cv-if)
-  - [1.3.4 v-for](#134-v-for)
+    - [1.3.4 v-for](#134-v-for)
+    - [1.3.5 this.$set/Vue.set 响应式数据](#135-thissetvueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E6%95%B0%E6%8D%AE)
   - [1.4 Nginx](#14-nginx)
   - [1.5 ElementUI](#15-elementui)
 - [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
@@ -72,7 +73,7 @@ computed: {
           性能消耗较大.
 ```
 
-### 1.3.4 v-for
+#### 1.3.4 v-for
 *  先看以下示例(刚接触vue的学者渲染列表数据的经典写法)
 ```html
 <div v-for="(item, index) of items" :key="index">
@@ -90,6 +91,44 @@ computed: {
 
     所以, 在web pc使用异步请求动态分页渲染列表的情景下, 我们应该使用唯一标识作为dom元素的key, 这个唯一标识可以是  
     数据结构中的唯一值或者手动引入第三方uuid类库, 将uuid与dom元素的key绑定.
+
+#### 1.3.5 this.$set/Vue.set 响应式数据
+* 众所周知, vue的响应式数据是绑定在data方法中. 举个栗子:
+```js
+<template>
+  <h1>the man's name is: {{man.name}}</h1>
+  <h2 v-if="man.age">the man's age is: {{man.age}}</h2>
+  <button @click="modifyAge">modify age</button>
+</template>
+
+export default {
+  data () {
+    return {
+      man: {
+        name: 'eugene'
+      }
+    }
+  },
+  methods: {
+    modifyAge () {
+      this.man.age = 13
+    }
+  },
+  mounted () {
+    this.man.age = 12
+  }
+}
+```
+   1. 首先, 页面上不会显示 the man's age is 12。 因为age这个属性并不是响应式属性,
+   2. 其次, 就算点击 modify age button 页面也不会显示 the man's age is 13。 因
+      为this.$set/Vue.set方法动态添加响应式属性的前提是对象中的key不存在(在该栗子下,
+      虚拟dom树挂载到页面上时, mounted钩子方法就被调用了.), 否则该方法只做更新key对
+      应的value操作
+   3. 要在页面中显示the man's age is 12, 需要两个前提
+      A. man对象中无age属性
+      B. 在A的前提下调用this.$set(this.main, 'age', 12) 或 Vue.set(this.main, 'a
+         ge', 12)方法
+
 ### 1.4 Nginx
 ### 1.5 ElementUI
 ## 二. 后端
