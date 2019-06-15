@@ -4,11 +4,13 @@
   - [1.1 Css/Scss](#11-cssscss)
   - [1.2 Java Script](#12-java-script)
   - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
-    - [1.3.1 计算属性](#131-%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
-    - [1.3.2 v-show和v-if](#132-v-show%E5%92%8Cv-if)
-  - [1.3.3 v-for](#133-v-for)
+    - [1.3.1 vue.js生命周期](#131-vuejs%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
+    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
+    - [1.3.2 computed(计算属性)](#132-computed%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
+    - [1.3.3 v-show和v-if](#133-v-show%E5%92%8Cv-if)
+  - [1.3.4 v-for](#134-v-for)
   - [1.4 Nginx](#14-nginx)
-  - [1.5 ElementUi](#15-elementui)
+  - [1.5 ElementUI](#15-elementui)
 - [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
   - [2.1 Spring Cloud](#21-spring-cloud)
   - [2.2 Spring Boot](#22-spring-boot)
@@ -28,7 +30,12 @@
 ### 1.1 Css/Scss
 ### 1.2 Java Script
 ### 1.3 Vue.js/Nuxt.js
-#### 1.3.1 计算属性
+#### 1.3.1 vue.js生命周期
+![vue生命周期](https://github.com/EugeneHuang9638/treadpit/blob/master/vue-life-time.png)
+
+#### 1.3.2 nuxt.js 生命周期
+![nuxt.js生命周期](https://github.com/EugeneHuang9638/treadpit/blob/master/nuxt-life-time.png)
+#### 1.3.2 computed(计算属性)
 ```javascript
 /* 举个栗子: 当前vue对象中有一个属性叫imageUrl, 但是因为它只是一个url,在动静分离的项目中,  
 如果要显示它必须还要在它前面添加oss host和ip, 所以此时可以使用计算属性对该属性进行处理, 计  
@@ -41,7 +48,18 @@ computed: {
   }
 }
 ```
-#### 1.3.2 v-show和v-if
+* 在vue中computed的属性可以使用箭头函数, 第一个参数为vm(当前vue对象). eg:
+```javascript
+computed: {
+  realImageUrl: vm => {
+    return 'oss host : port ' + this.imageUrl
+  }
+}
+```
+* 在nuxt中, computed的属性请使用普通函数, 如上述第一种. 若使用箭头函数的方式, 会不定时(有时能将当前vue对象依赖注入到vm参数,
+  有时却不能)的出现 ```imageUrl of undefined``` 的错误
+
+#### 1.3.3 v-show和v-if
 ```css
 1. 首先要了解css中display: none; 该属性是将dom元素给隐藏且不占用文档流,但元素依然在网  
    页源码中可见(F12).  
@@ -54,7 +72,7 @@ computed: {
           性能消耗较大.
 ```
 
-### 1.3.3 v-for
+### 1.3.4 v-for
 *  先看以下示例(刚接触vue的学者渲染列表数据的经典写法)
 ```html
 <div v-for="(item, index) of items" :key="index">
@@ -73,7 +91,7 @@ computed: {
     所以, 在web pc使用异步请求动态分页渲染列表的情景下, 我们应该使用唯一标识作为dom元素的key, 这个唯一标识可以是  
     数据结构中的唯一值或者手动引入第三方uuid类库, 将uuid与dom元素的key绑定.
 ### 1.4 Nginx
-### 1.5 ElementUi
+### 1.5 ElementUI
 ## 二. 后端
 ### 2.1 Spring Cloud
 ### 2.2 Spring Boot
