@@ -129,6 +129,23 @@ export default {
       B. 在A的前提下调用this.$set(this.main, 'age', 12) 或 Vue.set(this.main, 'a
          ge', 12)方法
 
+* 场景: 在当前的vue实例中有一个名为currentUser的对象, 该对象只有一个id的属性, 现需要
+  给该对象添加一个name和age属性, 以至于在页面中能够支持响应式渲染。
+```js
+   方法1: 在初始化vue对象的时候给currentUser对象添加name和age属性 value均为空字符串
+   方法2: 使用Vue.set(this.currentUser, 'name', value) or this.$set(this.currentUser, 'name', value)
+   方法3: this.currentUser = Object.assign({},  this.currentUser, {
+            name: 'Eugene',
+            age: 23
+          })
+          //一定要将Object.assign创建一个新对象并重新赋值给this.currentUser对象, 而不要这样使用
+          Object.assign(this.currentUser. {
+            name: 'Eugene',
+            age: 23
+          })
+          // 因为Object.assign是将结果作为返回值返回
+```
+
 ### 1.4 Nginx
 ### 1.5 ElementUI
 ## 二. 后端
