@@ -10,12 +10,7 @@
     - [1.3.4 v-show和v-if](#134-v-show%E5%92%8Cv-if)
     - [1.3.5 v-for](#135-v-for)
     - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E5%B1%9E%E6%80%A7)
-  - [1.4 Nginx](#14-nginx)
-    - [1.4.1 配置反向代理](#141-%E9%85%8D%E7%BD%AE%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86)
-    - [1.4.2 配置多个单页面项目](#142-%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AA%E5%8D%95%E9%A1%B5%E9%9D%A2%E9%A1%B9%E7%9B%AE)
-    - [1.4.3 配置auth](#143-%E9%85%8D%E7%BD%AEauth)
-    - [1.4.4 配置Https证书](#144-%E9%85%8D%E7%BD%AEhttps%E8%AF%81%E4%B9%A6)
-  - [1.5 ElementUI](#15-elementui)
+  - [1.4 ElementUI](#14-elementui)
 - [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
   - [2.1 Spring Cloud](#21-spring-cloud)
     - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83eureka%E4%B8%8E%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
@@ -37,6 +32,11 @@
   - [3.1 Docker](#31-docker)
   - [3.2 Jenkins](#32-jenkins)
   - [3.3 Shell脚本](#33-shell%E8%84%9A%E6%9C%AC)
+  - [3.4 Nginx](#34-nginx)
+    - [3.4.1 配置反向代理](#341-%E9%85%8D%E7%BD%AE%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86)
+    - [3.4.2 配置多个单页面项目](#342-%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AA%E5%8D%95%E9%A1%B5%E9%9D%A2%E9%A1%B9%E7%9B%AE)
+    - [3.4.3 配置auth](#343-%E9%85%8D%E7%BD%AEauth)
+    - [3.4.4 配置Https证书](#344-%E9%85%8D%E7%BD%AEhttps%E8%AF%81%E4%B9%A6)
 
 <!-- /TOC -->
 
@@ -161,13 +161,7 @@ export default {
           })
           // 因为Object.assign是将结果作为返回值返回
 ```
-
-### 1.4 Nginx
-#### 1.4.1 配置反向代理
-#### 1.4.2 配置多个单页面项目
-#### 1.4.3 配置auth
-#### 1.4.4 配置Https证书
-### 1.5 ElementUI
+### 1.4 ElementUI
 ## 二. 后端
 ### 2.1 Spring Cloud
 #### 2.1.1 服务注册中心Eureka与服务的注册与发现
@@ -216,3 +210,8 @@ ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的
 ### 3.1 Docker
 ### 3.2 Jenkins
 ### 3.3 Shell脚本
+### 3.4 Nginx
+#### 3.4.1 配置反向代理
+#### 3.4.2 配置多个单页面项目
+#### 3.4.3 配置auth
+#### 3.4.4 配置Https证书
