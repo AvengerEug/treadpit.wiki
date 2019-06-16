@@ -41,7 +41,6 @@
 
 ## 一. 前端
 ### 1.1 Css/Scss
-#### 1.1.1 Scss &选择器
 ### 1.2 Java Script
 ### 1.3 Vue.js/Nuxt.js
 #### 1.3.1 vue.js生命周期
