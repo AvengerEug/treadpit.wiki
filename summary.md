@@ -2,7 +2,6 @@
 
 - [一. 前端](#%E4%B8%80-%E5%89%8D%E7%AB%AF)
   - [1.1 Css/Scss](#11-cssscss)
-    - [1.1.1 Scss &选择器](#111-scss-%E9%80%89%E6%8B%A9%E5%99%A8)
   - [1.2 Java Script](#12-java-script)
   - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
     - [1.3.1 vue.js生命周期](#131-vuejs%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
