@@ -33,8 +33,10 @@
   - [2.7 Maven](#27-maven)
   - [2.8 Git](#28-git)
   - [2.9 设计模式与应用](#29-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BA%94%E7%94%A8)
-- [三. 部署](#%E4%B8%89-%E9%83%A8%E7%BD%B2)
+- [三. DevOps](#%E4%B8%89-devops)
   - [3.1 Docker](#31-docker)
+  - [3.2 Jenkins](#32-jenkins)
+  - [3.3 Shell脚本](#33-shell%E8%84%9A%E6%9C%AC)
 
 <!-- /TOC -->
 
@@ -210,5 +212,7 @@ ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的
 ### 2.7 Maven
 ### 2.8 Git
 ### 2.9 设计模式与应用
-## 三. 部署
+## 三. DevOps
 ### 3.1 Docker
+### 3.2 Jenkins
+### 3.3 Shell脚本
