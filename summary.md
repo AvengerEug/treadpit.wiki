@@ -31,11 +31,13 @@
 - [三. DevOps](#三-devops)
   - [3.1 Docker](#31-docker)
   - [3.2 Jenkins](#32-jenkins)
+    - [3.2.1 自动化部署maven项目](#321-自动化部署maven项目)
+    - [3.2.2 多job部署, job间传值](#322-多job部署-job间传值)
   - [3.3 Shell脚本](#33-shell脚本)
   - [3.4 Nginx](#34-nginx)
     - [3.4.1 配置反向代理](#341-配置反向代理)
     - [3.4.2 配置多个vue.js单页面项目](#342-配置多个vuejs单页面项目)
-    - [3.4.3 配置auth](#343-配置auth)
+    - [3.4.3 配置auth/docker化auth](#343-配置authdocker化auth)
     - [3.4.4 配置Https证书](#344-配置https证书)
 
 <!-- /TOC -->
@@ -209,6 +211,8 @@ ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的
 ## 三. DevOps
 ### 3.1 Docker
 ### 3.2 Jenkins
+#### 3.2.1 自动化部署maven项目
+#### 3.2.2 多job部署, job间传值
 ### 3.3 Shell脚本
 ### 3.4 Nginx
 #### 3.4.1 配置反向代理
@@ -277,5 +281,5 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
    ![修改后的配置文件](https://github.com/EugeneHuang9638/treadpit/blob/master/modified-build.png), 
    并将build后的包[build之后的index.html引用css/js路径变化可参考此](https://github.com/EugeneHuang9638/treadpit/blob/master/modified-index.html.png)整个丢进expo文件夹内, 并重新reload ngxin, 再次访问就能成功.
 
-#### 3.4.3 配置auth
+#### 3.4.3 配置auth/docker化auth
 #### 3.4.4 配置Https证书
