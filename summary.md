@@ -188,13 +188,13 @@ mysql --default-character-set=utf8 -h host -u username -p database > source file
 
 eg: 将c盘根目录下test数据库的sql文件test_local.sql 导入本地test_local数据库
     mysql --default-character-set=utf8 -u root -p test_local < c:\test_local.sql
-或者登录到mysql并指定db 使用source命令
+    或者登录到mysql(登录时需指定与sql文件同编码格式)并指定db 使用source命令
 eg: mysql --default-character-set=utf8 -u root -p test_local
     source c:\test_local.sql
 
 eg: 将c盘根目录下的test_user.sql表导入本地test_local数据库user表
     mysql --default-character-set=utf8 -u root -p test_local user < c:\test_user.sql
-或者登录到mysql并指定db 使用source命令
+    或者登录到mysql(登录时需指定与sql文件同编码格式)并指定db 使用source命令
 eg: mysql --default-character-set=utf8 -u root -p test_local
     source c:\test_local.sql
 
