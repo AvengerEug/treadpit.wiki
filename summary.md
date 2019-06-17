@@ -48,6 +48,7 @@
 ### 1.3 Vue.js/Nuxt.js
 #### 1.3.1 vue.js生命周期
 ![vue生命周期](https://github.com/EugeneHuang9638/treadpit/blob/master/vue-life-time.png)
+![myself](https://github.com/EugeneHuang9638/treadpit/blob/master/vue-life-myself.jpg)
 
 #### 1.3.2 nuxt.js 生命周期
 ![nuxt.js生命周期](https://github.com/EugeneHuang9638/treadpit/blob/master/nuxt-life-time.png)
