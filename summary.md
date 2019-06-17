@@ -247,7 +247,8 @@ if (!-e $request_filename) {
     条件: 若请求的资源不是一个文件
     条件内语句块: 若请求uri中以expo为前缀, 则重定向到 uri为/expo/index.html
 
-    注: 要保证build后的所有文件放在ngxin根目录下的expo文件夹下.
+    注: 1. 要保证build后的所有文件放在ngxin根目录下的expo文件夹下.
+        2. 静态资源要以expo文件夹为基准
 ```
 eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方式](https://github.com/EugeneHuang9638/treadpit/blob/master/common-build.png)打包的index.html文件内容为
 ```html
