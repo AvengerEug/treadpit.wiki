@@ -10,6 +10,7 @@
     - [1.3.4 v-show和v-if](#134-v-show和v-if)
     - [1.3.5 v-for](#135-v-for)
     - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-响应式属性)
+    - [1.3.7 自定义指令](#137-自定义指令)
   - [1.4 ElementUI](#14-elementui)
 - [二. 后端](#二-后端)
   - [2.1 Spring Cloud](#21-spring-cloud)
@@ -164,6 +165,12 @@ export default {
           })
           // 因为Object.assign是将结果作为返回值返回
 ```
+
+
+#### 1.3.7 自定义指令
+1. 注册全局自定义指令
+2. 解析
+![自定义指令解析](https://github.com/EugeneHuang9638/treadpit/blob/master/understand-directive.jpg)
 ### 1.4 ElementUI
 ## 二. 后端
 ### 2.1 Spring Cloud
