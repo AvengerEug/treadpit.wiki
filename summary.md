@@ -34,7 +34,7 @@
   - [3.3 Shell脚本](#33-shell脚本)
   - [3.4 Nginx](#34-nginx)
     - [3.4.1 配置反向代理](#341-配置反向代理)
-    - [3.4.2 配置多个单页面项目](#342-配置多个单页面项目)
+    - [3.4.2 配置多个vue.js单页面项目](#342-配置多个vuejs单页面项目)
     - [3.4.3 配置auth](#343-配置auth)
     - [3.4.4 配置Https证书](#344-配置https证书)
 
@@ -227,22 +227,54 @@ ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的
 反响代理允许重新定义或者添加http请求头
 语法: proxy_set_header field value;
 ```
-#### 3.4.2 配置多个单页面项目
+#### 3.4.2 配置多个vue.js单页面项目
 *  在server部分添加如下配置:
 ```ngxin
+location / {
+    try_files $uri $uri/ /index.html;
+}
+
 if (!-e $request_filename) {
     rewrite ^/expo/.* /expo/index.html last;
 }
 
+----------------------------------------------
 含义: 
-  条件: 若请求的资源不是一个文件
-  条件内语句块: 若请求uri中以expoh5为前缀, 则重定向到 uri为/expo/index.html
+  第一个配置为常见的vue.js单页面配置, 只需要添加这行配置, 并将打好的包放入ngxin访问的根目录下即可完成部署
 
-  注: 要保证build后的静态资源文件路径在expoh5文件夹下,
-      假设访问url为:  127.0.0.1/expo/test 该请求的uri为 /expo/test
-                     虽然会重定向到127.0.0.1/expo/index.html文件, 但是
-                     index.html文件中获取js文件的link标签中, 
+  第二个配置为配置多个vue.js单页面的配置:
+  解析:
+    条件: 若请求的资源不是一个文件
+    条件内语句块: 若请求uri中以expo为前缀, 则重定向到 uri为/expo/index.html
 
+    注: 要保证build后的所有文件放在ngxin根目录下的expo文件夹下.
 ```
+eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方式](https://github.com/EugeneHuang9638/treadpit/blob/master/common-build.png)打包的index.html文件内容为
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset=utf-8>
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    <title>expo</title>
+    <link href=/static/css/app.2f09759cd2fab12147a7ee7a21efe173.css rel=stylesheet>
+  </head>
+  <body>
+    <div id=app></div>
+    <script type=text/javascript src=/static/js/manifest.28e76dc415eb565ab385.js></script>
+    <script type=text/javascript src=/static/js/vendor.3af6701d2adeecbcec08.js></script>
+    <script type=text/javascript src=/static/js/app.04c768f7c6f8cd515016.js></script>
+  </body>
+</html>
+```
+   重点在于link标签的```script```标签, 默认为当前目录下的static文件夹下. 其实真正的规则为
+   ```${assetsPublicPath}/${assetsSubDirectory}/css(js)/xxxx.css(js)```
+   而```assetsPublicPath```和```assetsSubDirectory```变量可以在```config/index.js```[文件中]()配置,
+   所以在上述的配置中, 若请求的url为: ```127.0.0.1/expo/test``` 那么nginx内部会重定向到 ```127.0.0.1/expo/index.html``` 即进入ngxin第二种路由: 此时index.html各种静态资源在ngxin可访问的根目录下, 此时会报404.
+   
+   如果要访问expo/index.html 文件访问成功, 首先在ngxin根目录下创建```expo```文件夹, 并修改vue.js配置文件如下图:
+   ![修改后的配置文件](https://github.com/EugeneHuang9638/treadpit/blob/master/modified-build.png), 
+   并将build后的包整个丢进expo文件夹内, 并重新reload ngxin, 再次访问就能成功.
+
 #### 3.4.3 配置auth
 #### 3.4.4 配置Https证书
