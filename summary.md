@@ -269,12 +269,12 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
 ```
    重点在于link标签的```script```标签, 默认为当前目录下的static文件夹下. 其实真正的规则为
    ```${assetsPublicPath}/${assetsSubDirectory}/css(js)/xxxx.css(js)```
-   而```assetsPublicPath```和```assetsSubDirectory```变量可以在```config/index.js```[文件中]()配置,
+   而```assetsPublicPath```和```assetsSubDirectory```变量可以在```config/index.js```[文件中](https://github.com/EugeneHuang9638/treadpit/blob/master/common-build.png)配置,
    所以在上述的配置中, 若请求的url为: ```127.0.0.1/expo/test``` 那么nginx内部会重定向到 ```127.0.0.1/expo/index.html``` 即进入ngxin第二种路由: 此时index.html各种静态资源在ngxin可访问的根目录下, 此时会报404.
    
    如果要访问expo/index.html 文件访问成功, 首先在ngxin根目录下创建```expo```文件夹, 并修改vue.js配置文件如下图:
    ![修改后的配置文件](https://github.com/EugeneHuang9638/treadpit/blob/master/modified-build.png), 
-   并将build后的包整个丢进expo文件夹内, 并重新reload ngxin, 再次访问就能成功.
+   并将build后的包[build之后的index.html引用css/js路径变化可参考此](https://github.com/EugeneHuang9638/treadpit/blob/master/modified-index.html.png)整个丢进expo文件夹内, 并重新reload ngxin, 再次访问就能成功.
 
 #### 3.4.3 配置auth
 #### 3.4.4 配置Https证书
