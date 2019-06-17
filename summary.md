@@ -1,19 +1,19 @@
 <!-- TOC -->
 
-- [一. 前端](#%E4%B8%80-%E5%89%8D%E7%AB%AF)
+- [一. 前端](#一-前端)
   - [1.1 Css/Scss](#11-cssscss)
   - [1.2 Java Script](#12-java-script)
   - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
-    - [1.3.1 vue.js生命周期](#131-vuejs%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
-    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
-    - [1.3.3 computed(计算属性)](#133-computed%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
-    - [1.3.4 v-show和v-if](#134-v-show%E5%92%8Cv-if)
+    - [1.3.1 vue.js生命周期](#131-vuejs生命周期)
+    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-生命周期)
+    - [1.3.3 computed(计算属性)](#133-computed计算属性)
+    - [1.3.4 v-show和v-if](#134-v-show和v-if)
     - [1.3.5 v-for](#135-v-for)
-    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E5%B1%9E%E6%80%A7)
+    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-响应式属性)
   - [1.4 ElementUI](#14-elementui)
-- [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
+- [二. 后端](#二-后端)
   - [2.1 Spring Cloud](#21-spring-cloud)
-    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83eureka%E4%B8%8E%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
+    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-服务注册中心eureka与服务的注册与发现)
     - [2.1.2 ApiGateWay](#212-apigateway)
     - [2.1.3 FeignClient](#213-feignclient)
     - [2.1.4 Swagger](#214-swagger)
@@ -24,19 +24,19 @@
     - [2.4.1 export database/table command](#241-export-databasetable-command)
     - [2.4.1 import database/table command](#241-import-databasetable-command)
   - [2.5 Elasticsearch](#25-elasticsearch)
-  - [2.6 Redis(SpringBoot集成redis)](#26-redisspringboot%E9%9B%86%E6%88%90redis)
+  - [2.6 Redis(SpringBoot集成redis)](#26-redisspringboot集成redis)
   - [2.7 Maven](#27-maven)
   - [2.8 Git](#28-git)
-  - [2.9 设计模式与应用](#29-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BA%94%E7%94%A8)
-- [三. DevOps](#%E4%B8%89-devops)
+  - [2.9 设计模式与应用](#29-设计模式与应用)
+- [三. DevOps](#三-devops)
   - [3.1 Docker](#31-docker)
   - [3.2 Jenkins](#32-jenkins)
-  - [3.3 Shell脚本](#33-shell%E8%84%9A%E6%9C%AC)
+  - [3.3 Shell脚本](#33-shell脚本)
   - [3.4 Nginx](#34-nginx)
-    - [3.4.1 配置反向代理](#341-%E9%85%8D%E7%BD%AE%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86)
-    - [3.4.2 配置多个单页面项目](#342-%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AA%E5%8D%95%E9%A1%B5%E9%9D%A2%E9%A1%B9%E7%9B%AE)
-    - [3.4.3 配置auth](#343-%E9%85%8D%E7%BD%AEauth)
-    - [3.4.4 配置Https证书](#344-%E9%85%8D%E7%BD%AEhttps%E8%AF%81%E4%B9%A6)
+    - [3.4.1 配置反向代理](#341-配置反向代理)
+    - [3.4.2 配置多个单页面项目](#342-配置多个单页面项目)
+    - [3.4.3 配置auth](#343-配置auth)
+    - [3.4.4 配置Https证书](#344-配置https证书)
 
 <!-- /TOC -->
 
@@ -212,6 +212,37 @@ ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的
 ### 3.3 Shell脚本
 ### 3.4 Nginx
 #### 3.4.1 配置反向代理
+* 在server部分添加如下配置:
+```ngxin
+  location /api/ {
+    proxy_pass http://127.0.0.1:8001/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header REMOTE-HOST $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+表示: 当遇到后缀到/api的路由时, 反向代理到 127.0.0.1:8001,
+
+反响代理允许重新定义或者添加http请求头
+语法: proxy_set_header field value;
+```
 #### 3.4.2 配置多个单页面项目
+*  在server部分添加如下配置:
+```ngxin
+if (!-e $request_filename) {
+    rewrite ^/expo/.* /expo/index.html last;
+}
+
+含义: 
+  条件: 若请求的资源不是一个文件
+  条件内语句块: 若请求uri中以expoh5为前缀, 则重定向到 uri为/expo/index.html
+
+  注: 要保证build后的静态资源文件路径在expoh5文件夹下,
+      假设访问url为:  127.0.0.1/expo/test 该请求的uri为 /expo/test
+                     虽然会重定向到127.0.0.1/expo/index.html文件, 但是
+                     index.html文件中获取js文件的link标签中, 
+
+```
 #### 3.4.3 配置auth
 #### 3.4.4 配置Https证书
