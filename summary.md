@@ -1,20 +1,20 @@
 <!-- TOC -->
 
-- [一. 前端](#一-前端)
+- [一. 前端](#%E4%B8%80-%E5%89%8D%E7%AB%AF)
   - [1.1 Css/Scss](#11-cssscss)
   - [1.2 Java Script](#12-java-script)
   - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
-    - [1.3.1 vue.js生命周期](#131-vuejs生命周期)
-    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-生命周期)
-    - [1.3.3 computed(计算属性)](#133-computed计算属性)
-    - [1.3.4 v-show和v-if](#134-v-show和v-if)
+    - [1.3.1 vue.js生命周期](#131-vuejs%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
+    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
+    - [1.3.3 computed(计算属性)](#133-computed%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
+    - [1.3.4 v-show和v-if](#134-v-show%E5%92%8Cv-if)
     - [1.3.5 v-for](#135-v-for)
-    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-响应式属性)
-    - [1.3.7 自定义指令](#137-自定义指令)
+    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E5%B1%9E%E6%80%A7)
+    - [1.3.7 自定义指令](#137-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8C%87%E4%BB%A4)
   - [1.4 ElementUI](#14-elementui)
-- [二. 后端](#二-后端)
+- [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
   - [2.1 Spring Cloud](#21-spring-cloud)
-    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-服务注册中心eureka与服务的注册与发现)
+    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83eureka%E4%B8%8E%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
     - [2.1.2 ApiGateWay](#212-apigateway)
     - [2.1.3 FeignClient](#213-feignclient)
     - [2.1.4 Swagger](#214-swagger)
@@ -23,23 +23,26 @@
   - [2.3 Mybatis](#23-mybatis)
   - [2.4 MySql](#24-mysql)
     - [2.4.1 export database/table command](#241-export-databasetable-command)
-    - [2.4.1 import database/table command](#241-import-databasetable-command)
+    - [2.4.2 import database/table command](#242-import-databasetable-command)
+    - [2.4.3 mysql压缩版本()启动步骤](#243-mysql%E5%8E%8B%E7%BC%A9%E7%89%88%E6%9C%AC%E5%90%AF%E5%8A%A8%E6%AD%A5%E9%AA%A4)
+    - [2.4.5 存储过程](#245-%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B)
   - [2.5 Elasticsearch](#25-elasticsearch)
-  - [2.6 Redis(SpringBoot集成redis)](#26-redisspringboot集成redis)
+  - [2.6 Redis(SpringBoot集成redis)](#26-redisspringboot%E9%9B%86%E6%88%90redis)
   - [2.7 Maven](#27-maven)
+    - [2.7.1 install maven仓库找不到的jar包](#271-install-maven%E4%BB%93%E5%BA%93%E6%89%BE%E4%B8%8D%E5%88%B0%E7%9A%84jar%E5%8C%85)
   - [2.8 Git](#28-git)
-  - [2.9 设计模式与应用](#29-设计模式与应用)
-- [三. DevOps](#三-devops)
+  - [2.9 设计模式与应用](#29-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BA%94%E7%94%A8)
+- [三. DevOps](#%E4%B8%89-devops)
   - [3.1 Docker](#31-docker)
   - [3.2 Jenkins](#32-jenkins)
-    - [3.2.1 自动化部署maven项目](#321-自动化部署maven项目)
-    - [3.2.2 多job部署, job间传值](#322-多job部署-job间传值)
-  - [3.3 Shell脚本](#33-shell脚本)
+    - [3.2.1 自动化部署maven项目](#321-%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2maven%E9%A1%B9%E7%9B%AE)
+    - [3.2.2 多job部署, job间传值](#322-%E5%A4%9Ajob%E9%83%A8%E7%BD%B2-job%E9%97%B4%E4%BC%A0%E5%80%BC)
+  - [3.3 Shell脚本](#33-shell%E8%84%9A%E6%9C%AC)
   - [3.4 Nginx](#34-nginx)
-    - [3.4.1 配置反向代理](#341-配置反向代理)
-    - [3.4.2 配置多个vue.js单页面项目](#342-配置多个vuejs单页面项目)
-    - [3.4.3 配置auth/docker化auth](#343-配置authdocker化auth)
-    - [3.4.4 配置Https证书](#344-配置https证书)
+    - [3.4.1 配置反向代理](#341-%E9%85%8D%E7%BD%AE%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86)
+    - [3.4.2 配置多个vue.js单页面项目](#342-%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AAvuejs%E5%8D%95%E9%A1%B5%E9%9D%A2%E9%A1%B9%E7%9B%AE)
+    - [3.4.3 配置auth/docker化auth](#343-%E9%85%8D%E7%BD%AEauthdocker%E5%8C%96auth)
+    - [3.4.4 配置Https证书](#344-%E9%85%8D%E7%BD%AEhttps%E8%AF%81%E4%B9%A6)
 
 <!-- /TOC -->
 
@@ -192,7 +195,7 @@ eg: 导出指定服务器(127.0.0.1)的test数据库到本地 test_local.sql 文
 eg: 导出指定服务器(127.0.0.1)的test数据库的user表到本地 test_user.sql 文件
     mysqldump -h 127.0.0.1 -u root -p test user > c:\test_user.sql
 ```
-#### 2.4.1 import database/table command
+#### 2.4.2 import database/table command
 ```mysql
 mysql --default-character-set=utf8 -h host -u username -p database > source file
 
@@ -210,10 +213,55 @@ eg: mysql --default-character-set=utf8 -u root -p test_local
 
 ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的编码一致
 ```
+#### 2.4.3 mysql压缩版本()启动步骤
+```
+  A. 配置mysql bin目录的环境变量
+  B. 执行mysqld --initialize-insecure --user=mysql  (若执行时报xxxx120.dll文件不存在, 则需下载vcredist_x64.exe并安装)
+  C. 执行mysqld -install   -> 安装服务
+  D. 执行net start mysql   -> 启动服务
+  E. 默认用户名是root 无密码
+```
+#### 2.4.5 存储过程
+* 语法:
+```
+DELIMITER $$
+DROP PROCEDURE IF EXISTS testProc2$$
+CREATE PROCEDURE testProc2()
+BEGIN
+  DECLARE username INT;
+  DECLARE done INT DEFAULT 0; -- 定义一个done变量, 用来判断cursor是否继续循环
+  DECLARE my_cur CURSOR FOR SELECT `name` FROM `info`;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = true; -- 如果游标FETCH NEXT无数据了的话, 那么就会设置done为true
+  OPEN my_cur;
+    FETCH my_cur INTO username;
+    WHILE(NOT done) DO
+      INSERT INTO user_info(username) VALUES(username);
+      FETCH my_cur INTO username;
+    END WHILE;
+  CLOSE my_cur;
+END;
+$$
+DELIMITER ;
+```
+注意: 
+1. 存储过程内定义的变量尽量不与需要操作的表的字段一致, 否则会将表中的字段的值填充到变量中.
+2. 一般使用存储过程的场景为:
+     * 需要频繁操作同一个sql语句. eg: 在权限表中, 每添加一个权限就需要将该权限与超级管理员关联起来. 此时可以创建一个将权限关联至超级管理员的存储过程
+     * 当更新表字段需要同一个表中的字段作为条件时(mysql会报错``` #1093 - You can't specify target table 'xxxx' for update in FROM clause ```).
+       意思就是: 不能先select出同一表中的某些值，再update这个表(在同一语句中)
+       当然也可以采用嵌套子查询的方式解决, 即将select出来的结果当作一个视图, 再将视图作为条件更新表字段
 
 ### 2.5 Elasticsearch
 ### 2.6 Redis(SpringBoot集成redis)
 ### 2.7 Maven
+#### 2.7.1 install maven仓库找不到的jar包
+```
+mvn install:install-file -Dfile=需要install到本地仓库的jar包路径 -DgroupId=jar包的groupId -DartifactId=jar包的artifactId -Dversion=jar包的版本 -Dpackaging=jar
+
+eg: 手动安装```c:\common-auth-0.0.1-SNAPSHOT.jar```
+mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=com.cloud -DartifactId=common-auth -Dversion=0.0.1-SNAPSHOT -Dpackaging=jar
+
+```
 ### 2.8 Git
 ### 2.9 设计模式与应用
 ## 三. DevOps
@@ -260,7 +308,7 @@ if (!-e $request_filename) {
     条件内语句块: 若请求uri中以expo为前缀, 则重定向到 uri为/expo/index.html
 
     注: 1. 要保证build后的所有文件放在ngxin根目录下的expo文件夹下.
-        2. 静态资源要以expo文件夹为基准
+        1. 静态资源要以expo文件夹为基准
 ```
 eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方式](https://github.com/EugeneHuang9638/treadpit/blob/master/common-build.png)打包的index.html文件内容为
 ```html
