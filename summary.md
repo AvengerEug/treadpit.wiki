@@ -1,48 +1,57 @@
 <!-- TOC -->
 
 - [一. 前端](#%E4%B8%80-%E5%89%8D%E7%AB%AF)
-  - [1.1 Css/Scss](#11-cssscss)
-  - [1.2 Java Script](#12-java-script)
-  - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
+  - [1.1 Css/Scss](#11-CssScss)
+  - [1.2 Java Script](#12-Java-Script)
+  - [1.3 Vue.js/Nuxt.js](#13-VuejsNuxtjs)
     - [1.3.1 vue.js生命周期](#131-vuejs%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
     - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
     - [1.3.3 computed(计算属性)](#133-computed%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
     - [1.3.4 v-show和v-if](#134-v-show%E5%92%8Cv-if)
     - [1.3.5 v-for](#135-v-for)
-    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E5%B1%9E%E6%80%A7)
+    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetVueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E5%B1%9E%E6%80%A7)
     - [1.3.7 自定义指令](#137-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8C%87%E4%BB%A4)
-  - [1.4 ElementUI](#14-elementui)
+  - [1.4 ElementUI](#14-ElementUI)
 - [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
-  - [2.1 Spring Cloud](#21-spring-cloud)
-    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83eureka%E4%B8%8E%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
-    - [2.1.2 ApiGateWay](#212-apigateway)
-    - [2.1.3 FeignClient](#213-feignclient)
-    - [2.1.4 Swagger](#214-swagger)
-    - [2.1.5 ServerConfig](#215-serverconfig)
-  - [2.2 Spring Boot](#22-spring-boot)
-  - [2.3 Mybatis](#23-mybatis)
-  - [2.4 MySql](#24-mysql)
+  - [2.1 Spring Cloud](#21-Spring-Cloud)
+    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83Eureka%E4%B8%8E%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
+    - [2.1.2 ApiGateWay](#212-ApiGateWay)
+    - [2.1.3 FeignClient](#213-FeignClient)
+    - [2.1.4 Swagger](#214-Swagger)
+    - [2.1.5 ServerConfig](#215-ServerConfig)
+  - [2.2 Spring Boot](#22-Spring-Boot)
+  - [2.3 Mybatis](#23-Mybatis)
+  - [2.4 MySql](#24-MySql)
     - [2.4.1 export database/table command](#241-export-databasetable-command)
     - [2.4.2 import database/table command](#242-import-databasetable-command)
     - [2.4.3 mysql压缩版本()启动步骤](#243-mysql%E5%8E%8B%E7%BC%A9%E7%89%88%E6%9C%AC%E5%90%AF%E5%8A%A8%E6%AD%A5%E9%AA%A4)
     - [2.4.5 存储过程](#245-%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B)
-  - [2.5 Elasticsearch](#25-elasticsearch)
-  - [2.6 Redis(SpringBoot集成redis)](#26-redisspringboot%E9%9B%86%E6%88%90redis)
-  - [2.7 Maven](#27-maven)
+  - [2.5 Elasticsearch](#25-Elasticsearch)
+  - [2.6 Redis(SpringBoot集成redis)](#26-RedisSpringBoot%E9%9B%86%E6%88%90redis)
+  - [2.7 Maven](#27-Maven)
     - [2.7.1 install maven仓库找不到的jar包](#271-install-maven%E4%BB%93%E5%BA%93%E6%89%BE%E4%B8%8D%E5%88%B0%E7%9A%84jar%E5%8C%85)
-  - [2.8 Git](#28-git)
+  - [2.8 Git](#28-Git)
   - [2.9 设计模式与应用](#29-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BA%94%E7%94%A8)
-- [三. DevOps](#%E4%B8%89-devops)
-  - [3.1 Docker](#31-docker)
-  - [3.2 Jenkins](#32-jenkins)
+    - [2.9.1 简单工厂模式](#291-%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F)
+    - [2.9.1.1 简单工厂 + java多态性完成订单流水操作](#2911-%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82--java%E5%A4%9A%E6%80%81%E6%80%A7%E5%AE%8C%E6%88%90%E8%AE%A2%E5%8D%95%E6%B5%81%E6%B0%B4%E6%93%8D%E4%BD%9C)
+    - [2.9.2 动态代理模式](#292-%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F)
+    - [2.9.3 适配器模式](#293-%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F)
+    - [2.9.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作](#294-%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F--%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86%E9%9B%86%E6%88%90%E7%AC%AC%E4%B8%89%E6%96%B9%E7%B1%BB%E5%BA%93-%E5%AE%8C%E6%88%90%E6%97%A5%E5%BF%97%E8%AE%B0%E5%BD%95%E6%93%8D%E4%BD%9C)
+- [三. DevOps](#%E4%B8%89-DevOps)
+  - [3.1 Docker](#31-Docker)
+    - [3.1.1 搭建远程本地仓库](#311-%E6%90%AD%E5%BB%BA%E8%BF%9C%E7%A8%8B%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93)
+    - [3.1.2 push镜像到本地仓库](#312-push%E9%95%9C%E5%83%8F%E5%88%B0%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93)
+    - [3.1.3 使用ssh远程执行命令运行容器](#313-%E4%BD%BF%E7%94%A8ssh%E8%BF%9C%E7%A8%8B%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4%E8%BF%90%E8%A1%8C%E5%AE%B9%E5%99%A8)
+  - [3.2 Jenkins](#32-Jenkins)
     - [3.2.1 自动化部署maven项目](#321-%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2maven%E9%A1%B9%E7%9B%AE)
     - [3.2.2 多job部署, job间传值](#322-%E5%A4%9Ajob%E9%83%A8%E7%BD%B2-job%E9%97%B4%E4%BC%A0%E5%80%BC)
-  - [3.3 Shell脚本](#33-shell%E8%84%9A%E6%9C%AC)
-  - [3.4 Nginx](#34-nginx)
+  - [3.3 Shell脚本](#33-Shell%E8%84%9A%E6%9C%AC)
+    - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-%E8%87%AA%E5%AE%9A%E4%B9%89shell%E8%84%9A%E6%9C%AC-%E5%AE%8C%E6%88%90maven%E5%A4%9A%E9%A1%B9%E7%9B%AE%E8%87%AA%E5%8A%A8%E6%8B%89%E5%8F%96%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93%E4%BB%A3%E7%A0%81%E6%93%8D%E4%BD%9C)
+  - [3.4 Nginx](#34-Nginx)
     - [3.4.1 配置反向代理](#341-%E9%85%8D%E7%BD%AE%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86)
     - [3.4.2 配置多个vue.js单页面项目](#342-%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AAvuejs%E5%8D%95%E9%A1%B5%E9%9D%A2%E9%A1%B9%E7%9B%AE)
-    - [3.4.3 配置auth/docker化auth](#343-%E9%85%8D%E7%BD%AEauthdocker%E5%8C%96auth)
-    - [3.4.4 配置Https证书](#344-%E9%85%8D%E7%BD%AEhttps%E8%AF%81%E4%B9%A6)
+    - [3.4.3 docker化basic auth(可配)](#343-docker%E5%8C%96basic-auth%E5%8F%AF%E9%85%8D)
+    - [3.4.4 配置Https证书, 自持https访问.](#344-%E9%85%8D%E7%BD%AEHttps%E8%AF%81%E4%B9%A6-%E8%87%AA%E6%8C%81https%E8%AE%BF%E9%97%AE)
 
 <!-- /TOC -->
 
@@ -264,12 +273,21 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
 ```
 ### 2.8 Git
 ### 2.9 设计模式与应用
+#### 2.9.1 简单工厂模式
+#### 2.9.1.1 简单工厂 + java多态性完成订单流水操作
+#### 2.9.2 动态代理模式
+#### 2.9.3 适配器模式
+#### 2.9.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作
 ## 三. DevOps
 ### 3.1 Docker
+#### 3.1.1 搭建远程本地仓库
+#### 3.1.2 push镜像到本地仓库
+#### 3.1.3 使用ssh远程执行命令运行容器
 ### 3.2 Jenkins
 #### 3.2.1 自动化部署maven项目
 #### 3.2.2 多job部署, job间传值
 ### 3.3 Shell脚本
+#### 3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作
 ### 3.4 Nginx
 #### 3.4.1 配置反向代理
 * 在server部分添加如下配置:
@@ -341,5 +359,16 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
    3. 将build后的包整个丢进expo文件夹内
    4. 重新reload ngxin, 再次访问即可
 
-#### 3.4.3 配置auth/docker化auth
-#### 3.4.4 配置Https证书
+#### 3.4.3 docker化basic auth(可配)
+1. 拉取准备好的镜像包
+  ```
+    git clone https://github.com/EugeneHuang9638/docker-nginx-basic-auth.git
+  ```
+2. 执行命令
+  ```
+    TAG=auth USERNAME=eug PASSWORD=pwd123 ./build.sh docker_build
+  ```
+
+各细节可跟踪至该[repository](https://github.com/EugeneHuang9638/docker-nginx-basic-auth.git)
+
+#### 3.4.4 配置Https证书, 自持https访问.
