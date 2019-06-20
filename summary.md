@@ -196,6 +196,10 @@ export default {
 2. 解析
 ![自定义指令解析](https://github.com/EugeneHuang9638/treadpit/blob/master/understand-directive.jpg)
 ### 1.4 ElementUI
+
+
+***
+
 ## 二. 后端
 ### 2.1 Spring Cloud
 #### 2.1.1 服务注册中心Eureka与服务的注册与发现
@@ -373,6 +377,9 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
 #### 2.9.2 动态代理模式
 #### 2.9.3 适配器模式
 #### 2.9.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作
+
+***
+
 ## 三. DevOps
 ### 3.1 Docker
 #### 3.1.1 搭建远程本地仓库
@@ -467,6 +474,8 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
 各细节可跟踪至该[repository](https://github.com/EugeneHuang9638/docker-nginx-basic-auth.git)
 
 #### 3.4.4 配置Https证书, 自持https访问.
+
+***
 
 ### 4. Linux常用命令(常忘)
 #### 4.1 给文件添加可执行权限
