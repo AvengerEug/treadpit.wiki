@@ -27,9 +27,11 @@
     - [2.4.3 mysql压缩版本()启动步骤](#243-mysql%E5%8E%8B%E7%BC%A9%E7%89%88%E6%9C%AC%E5%90%AF%E5%8A%A8%E6%AD%A5%E9%AA%A4)
     - [2.4.5 存储过程](#245-%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B)
   - [2.5 Elasticsearch](#25-Elasticsearch)
+    - [2.5.1 linux构建es的坑](#251-linux%E6%9E%84%E5%BB%BAes%E7%9A%84%E5%9D%91)
   - [2.6 Redis(SpringBoot集成redis)](#26-RedisSpringBoot%E9%9B%86%E6%88%90redis)
   - [2.7 Maven](#27-Maven)
     - [2.7.1 install maven仓库找不到的jar包](#271-install-maven%E4%BB%93%E5%BA%93%E6%89%BE%E4%B8%8D%E5%88%B0%E7%9A%84jar%E5%8C%85)
+    - [2.7.2 maven profiles集成springboot build多环境](#272-maven-profiles%E9%9B%86%E6%88%90springboot-build%E5%A4%9A%E7%8E%AF%E5%A2%83)
   - [2.8 Git](#28-Git)
   - [2.9 设计模式与应用](#29-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BA%94%E7%94%A8)
     - [2.9.1 简单工厂模式](#291-%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F)
@@ -52,6 +54,16 @@
     - [3.4.2 配置多个vue.js单页面项目](#342-%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AAvuejs%E5%8D%95%E9%A1%B5%E9%9D%A2%E9%A1%B9%E7%9B%AE)
     - [3.4.3 docker化basic auth(可配)](#343-docker%E5%8C%96basic-auth%E5%8F%AF%E9%85%8D)
     - [3.4.4 配置Https证书, 自持https访问.](#344-%E9%85%8D%E7%BD%AEHttps%E8%AF%81%E4%B9%A6-%E8%87%AA%E6%8C%81https%E8%AE%BF%E9%97%AE)
+  - [4. Linux常用命令(常忘)](#4-Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%B8%B8%E5%BF%98)
+    - [4.1 给文件添加可执行权限](#41-%E7%BB%99%E6%96%87%E4%BB%B6%E6%B7%BB%E5%8A%A0%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%9D%83%E9%99%90)
+    - [4.2 删除当前文件夹内所有内容](#42-%E5%88%A0%E9%99%A4%E5%BD%93%E5%89%8D%E6%96%87%E4%BB%B6%E5%A4%B9%E5%86%85%E6%89%80%E6%9C%89%E5%86%85%E5%AE%B9)
+    - [4.3 压缩当前文件夹为zip包](#43-%E5%8E%8B%E7%BC%A9%E5%BD%93%E5%89%8D%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%BAzip%E5%8C%85)
+    - [4.4 解压缩zip压缩包到当前目录](#44-%E8%A7%A3%E5%8E%8B%E7%BC%A9zip%E5%8E%8B%E7%BC%A9%E5%8C%85%E5%88%B0%E5%BD%93%E5%89%8D%E7%9B%AE%E5%BD%95)
+    - [4.5 查看某个文件的大小](#45-%E6%9F%A5%E7%9C%8B%E6%9F%90%E4%B8%AA%E6%96%87%E4%BB%B6%E7%9A%84%E5%A4%A7%E5%B0%8F)
+    - [4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#46-%E5%88%97%E5%87%BA%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%8B%E9%9D%A2%E7%AC%AC%E4%B8%80%E7%BA%A7%E6%AF%8F%E4%B8%AA%E6%96%87%E4%BB%B6%E7%9A%84%E5%A4%A7%E5%B0%8F%E5%8C%85%E6%8B%AC%E6%96%87%E4%BB%B6%E5%A4%B9%E5%92%8C%E6%96%87%E4%BB%B6)
+    - [4.7 查找文件命令](#47-%E6%9F%A5%E6%89%BE%E6%96%87%E4%BB%B6%E5%91%BD%E4%BB%A4)
+    - [4.8 查找某个端口被占用](#48-%E6%9F%A5%E6%89%BE%E6%9F%90%E4%B8%AA%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8)
+  - [4.9 查看linux各进程内存使用情况](#49-%E6%9F%A5%E7%9C%8Blinux%E5%90%84%E8%BF%9B%E7%A8%8B%E5%86%85%E5%AD%98%E4%BD%BF%E7%94%A8%E6%83%85%E5%86%B5)
 
 <!-- /TOC -->
 
@@ -261,6 +273,31 @@ DELIMITER ;
        当然也可以采用嵌套子查询的方式解决, 即将select出来的结果当作一个视图, 再将视图作为条件更新表字段
 
 ### 2.5 Elasticsearch
+#### 2.5.1 linux构建es的坑
+```
+  1. es目录不能在 root下或root的子目录下
+  2. 需要添加JAVA_HOME环境变量  (/etc/profile文件)
+  3. 需要添加用户组, 并添加普通用户, 并给普通用户设置es文件夹的使用(可读)权限  chown -R 用户组:用户 es文件夹目录
+  4. 必须使用普通用户启动elasticsearch(使用'su 用户' 命令切换用户)
+  5. 根据官网提示, 因为elasticsearch是使用java编写的, 至少需要java1.8版本支持, 最好使用java1.8.0_131版本
+  6. 服务器内存小的机器, 需要修改elasticsearch的config/elasticsearch.yml文件修改对内存大小 -Xms128 -Xmx512m  (其实就是启动java程序限制了堆内存最小值和最大值)
+  7. 修改config文件夹下的elasticsearch.yml文件 自定义配置文件中的cluster.name(建议直接去掉前面的注释), node.name(建议直接去掉前面的注释), netword.host
+     (建议使用0.0.0.0, 该配置会允许外网访问), http.port(建议直接去掉前面的注释)等配置
+  8. 配置运行时环境内存大小: 
+     服务器运行内存比较小的 => 修改config文件夹下的jvm.options文件, 只指定最小堆内存-Xmx512m  最大堆内存设置去掉.
+     编辑 /etc/security/limits.conf文件, 修改(此文件修改后需要重新登录用户才会生效)
+      * soft nofile 65535  -> * soft nofile 65536 (限制线程同时打开文件数)
+         =>  注销重新登录后 输入命令验证是否生效:
+         ulimit -Hn, ulimit -Sn
+      * hard nproc 4096 -> * hard nproc 4096 (限制同时开启线程的最大数)
+         => 注销重新登录后 输入命令验证是否生效:
+         ulimit -Hu, ulimit -Su
+    
+      具体可参考 https://www.cnblogs.com/yesuuu/p/6962340.html
+     编辑/etc/sysctl.conf 追加以下内容: vm.max_map_count=655360 保存后运行 sysctl -p 命令检验是否添加成功
+  9. es搭建环境内容太小、线程数太小等常见问题: https://www.cnblogs.com/zhi-leaf/p/8484337.html
+  10. logstash版本要与elasticsearch版本一致
+```
 ### 2.6 Redis(SpringBoot集成redis)
 ### 2.7 Maven
 #### 2.7.1 install maven仓库找不到的jar包
@@ -270,6 +307,64 @@ mvn install:install-file -Dfile=需要install到本地仓库的jar包路径 -Dgr
 eg: 手动安装```c:\common-auth-0.0.1-SNAPSHOT.jar```
 mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=com.cloud -DartifactId=common-auth -Dversion=0.0.1-SNAPSHOT -Dpackaging=jar
 
+```
+#### 2.7.2 maven profiles集成springboot build多环境
+```
+在父(根)pom.xml文件添加如下配置:
+<profiles>
+  <!-- 该配置文件主要作用是设置 默认使用的文件夹, 由activeByDefault标签决定, 随后也能支持在用maven命令build时指定环境信息  
+      eg: mvn clean package -P dev  则会使用dev文件夹下的配置文件
+  -->
+  <profile>
+      <id>local</id>
+      <properties>
+          <conf.active>local</conf.active>
+      </properties>
+      <activation>
+          <activeByDefault>true</activeByDefault>
+      </activation>
+  </profile>
+
+  <profile>
+      <id>dev</id>
+      <properties>
+          <conf.active>dev</conf.active>
+      </properties>
+      <activation>
+          <activeByDefault>false</activeByDefault>
+      </activation>
+  </profile>
+</profiles>
+     
+<build>
+  <resources>
+    <resource>
+      <!-- 存放配置文件的目录, 将conf文件夹导出到内存 -->
+      <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>conf</exclude>
+        </excludes>
+      </resource>
+
+      <resource>
+        <!-- 使用生效的目录 eg: src/main/resources/conf/local  => 即使用local文件夹下的applicantion.yml/property 配置文件 -->
+        <directory>src/main/resources/conf/${conf.active}</directory>
+      </resource>
+  </resources>
+</build>
+
+---------------------------------------------------------------------
+
+在子模块中的pom.xml文件添加如下配置:
+<plugins>
+  <plugin>
+    <!-- springboot项目集成maven 插件. 注意:
+        如果在用maven构建多模块项目时，不要将此插件放到parent pom中，否则如果有sub module不是spring boot应用,  
+        在打包时就会出错。只将该插件添加到是spring boot项目的子模块, ps: plugins标签在build标签里面 -->
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-maven-plugin</artifactId>
+  </plugin>
+</plugins>
 ```
 ### 2.8 Git
 ### 2.9 设计模式与应用
@@ -372,3 +467,26 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
 各细节可跟踪至该[repository](https://github.com/EugeneHuang9638/docker-nginx-basic-auth.git)
 
 #### 3.4.4 配置Https证书, 自持https访问.
+
+### 4. Linux常用命令(常忘)
+#### 4.1 给文件添加可执行权限
+* eg: chmod +x build.sh
+#### 4.2 删除当前文件夹内所有内容
+* rm -r *
+#### 4.3 压缩当前文件夹为zip包
+* zip -r target.zip ./
+#### 4.4 解压缩zip压缩包到当前目录
+* unzip target.zip ./
+#### 4.5 查看某个文件的大小
+* du -h 文件名
+#### 4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)
+* du -ah --max-depth=1 文件夹名
+#### 4.7 查找文件命令
+* 基本: find / -name '文件名
+* 通配符: find / -name '*.conf*'
+#### 4.8 查找某个端口被占用
+* ps -ef | grep 80
+* netstat  -anp | grep 80
+### 4.9 查看linux各进程内存使用情况
+* top
+* 指定某个线程: top | grep 进程名
