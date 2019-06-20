@@ -487,6 +487,6 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
 #### 4.8 查找某个端口被占用
 * ps -ef | grep 80
 * netstat  -anp | grep 80
-### 4.9 查看linux各进程内存使用情况
+#### 4.9 查看linux各进程内存使用情况
 * top
 * 指定某个线程: top | grep 进程名
