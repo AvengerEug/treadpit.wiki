@@ -63,7 +63,7 @@
     - [4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#46-%E5%88%97%E5%87%BA%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%8B%E9%9D%A2%E7%AC%AC%E4%B8%80%E7%BA%A7%E6%AF%8F%E4%B8%AA%E6%96%87%E4%BB%B6%E7%9A%84%E5%A4%A7%E5%B0%8F%E5%8C%85%E6%8B%AC%E6%96%87%E4%BB%B6%E5%A4%B9%E5%92%8C%E6%96%87%E4%BB%B6)
     - [4.7 查找文件命令](#47-%E6%9F%A5%E6%89%BE%E6%96%87%E4%BB%B6%E5%91%BD%E4%BB%A4)
     - [4.8 查找某个端口被占用](#48-%E6%9F%A5%E6%89%BE%E6%9F%90%E4%B8%AA%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8)
-  - [4.9 查看linux各进程内存使用情况](#49-%E6%9F%A5%E7%9C%8Blinux%E5%90%84%E8%BF%9B%E7%A8%8B%E5%86%85%E5%AD%98%E4%BD%BF%E7%94%A8%E6%83%85%E5%86%B5)
+    - [4.9 查看linux各进程内存使用情况](#49-%E6%9F%A5%E7%9C%8Blinux%E5%90%84%E8%BF%9B%E7%A8%8B%E5%86%85%E5%AD%98%E4%BD%BF%E7%94%A8%E6%83%85%E5%86%B5)
 
 <!-- /TOC -->
 
@@ -316,23 +316,23 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
       eg: mvn clean package -P dev  则会使用dev文件夹下的配置文件
   -->
   <profile>
-      <id>local</id>
-      <properties>
-          <conf.active>local</conf.active>
-      </properties>
-      <activation>
-          <activeByDefault>true</activeByDefault>
-      </activation>
+    <id>local</id>
+    <properties>
+      <conf.active>local</conf.active>
+    </properties>
+    <activation>
+      <activeByDefault>true</activeByDefault>
+    </activation>
   </profile>
 
   <profile>
-      <id>dev</id>
-      <properties>
-          <conf.active>dev</conf.active>
-      </properties>
-      <activation>
-          <activeByDefault>false</activeByDefault>
-      </activation>
+    <id>dev</id>
+    <properties>
+      <conf.active>dev</conf.active>
+    </properties>
+    <activation>
+      <activeByDefault>false</activeByDefault>
+    </activation>
   </profile>
 </profiles>
      
