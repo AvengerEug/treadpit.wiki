@@ -1,74 +1,101 @@
 <!-- TOC -->
 
-- [一. 前端](#%E4%B8%80-%E5%89%8D%E7%AB%AF)
-  - [1.1 Css/Scss](#11-CssScss)
-  - [1.2 Java Script](#12-Java-Script)
-  - [1.3 Vue.js/Nuxt.js](#13-VuejsNuxtjs)
-    - [1.3.1 vue.js生命周期](#131-vuejs%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
-    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
-    - [1.3.3 computed(计算属性)](#133-computed%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
-    - [1.3.4 v-show和v-if](#134-v-show%E5%92%8Cv-if)
+- [一. 前端](#一-前端)
+  - [1.1 Css/Scss](#11-cssscss)
+    - [1.1.1 层叠性](#111-层叠性)
+    - [1.1.2 继承性](#112-继承性)
+    - [1.1.3 优先级](#113-优先级)
+  - [1.2 Java Script](#12-java-script)
+  - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
+    - [1.3.1 vue.js生命周期](#131-vuejs生命周期)
+    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-生命周期)
+    - [1.3.3 computed(计算属性)](#133-computed计算属性)
+    - [1.3.4 v-show和v-if](#134-v-show和v-if)
     - [1.3.5 v-for](#135-v-for)
-    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetVueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E5%B1%9E%E6%80%A7)
-    - [1.3.7 自定义指令](#137-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8C%87%E4%BB%A4)
-  - [1.4 ElementUI](#14-ElementUI)
-- [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
-  - [2.1 Spring Cloud](#21-Spring-Cloud)
-    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83Eureka%E4%B8%8E%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
-    - [2.1.2 ApiGateWay](#212-ApiGateWay)
-    - [2.1.3 FeignClient](#213-FeignClient)
-    - [2.1.4 Swagger](#214-Swagger)
-    - [2.1.5 ServerConfig](#215-ServerConfig)
-  - [2.2 Spring Boot](#22-Spring-Boot)
-  - [2.3 Mybatis](#23-Mybatis)
-  - [2.4 MySql](#24-MySql)
+    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-响应式属性)
+    - [1.3.7 自定义指令](#137-自定义指令)
+  - [1.4 ElementUI](#14-elementui)
+- [二. 后端](#二-后端)
+  - [2.1 Spring Cloud](#21-spring-cloud)
+    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-服务注册中心eureka与服务的注册与发现)
+    - [2.1.2 ApiGateWay](#212-apigateway)
+    - [2.1.3 FeignClient](#213-feignclient)
+    - [2.1.4 Swagger](#214-swagger)
+    - [2.1.5 ServerConfig](#215-serverconfig)
+  - [2.2 Spring Boot](#22-spring-boot)
+  - [2.3 Mybatis](#23-mybatis)
+  - [2.4 MySql](#24-mysql)
     - [2.4.1 export database/table command](#241-export-databasetable-command)
     - [2.4.2 import database/table command](#242-import-databasetable-command)
-    - [2.4.3 mysql压缩版本()启动步骤](#243-mysql%E5%8E%8B%E7%BC%A9%E7%89%88%E6%9C%AC%E5%90%AF%E5%8A%A8%E6%AD%A5%E9%AA%A4)
-    - [2.4.5 存储过程](#245-%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B)
-  - [2.5 Elasticsearch](#25-Elasticsearch)
-    - [2.5.1 linux构建es的坑](#251-linux%E6%9E%84%E5%BB%BAes%E7%9A%84%E5%9D%91)
-  - [2.6 Redis(SpringBoot集成redis)](#26-RedisSpringBoot%E9%9B%86%E6%88%90redis)
-  - [2.7 Maven](#27-Maven)
-    - [2.7.1 install maven仓库找不到的jar包](#271-install-maven%E4%BB%93%E5%BA%93%E6%89%BE%E4%B8%8D%E5%88%B0%E7%9A%84jar%E5%8C%85)
-    - [2.7.2 maven profiles集成springboot build多环境](#272-maven-profiles%E9%9B%86%E6%88%90springboot-build%E5%A4%9A%E7%8E%AF%E5%A2%83)
-  - [2.8 Git](#28-Git)
-  - [2.9 设计模式与应用](#29-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BA%94%E7%94%A8)
-    - [2.9.1 简单工厂模式](#291-%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F)
-    - [2.9.1.1 简单工厂 + java多态性完成订单流水操作](#2911-%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82--java%E5%A4%9A%E6%80%81%E6%80%A7%E5%AE%8C%E6%88%90%E8%AE%A2%E5%8D%95%E6%B5%81%E6%B0%B4%E6%93%8D%E4%BD%9C)
-    - [2.9.2 动态代理模式](#292-%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F)
-    - [2.9.3 适配器模式](#293-%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F)
-    - [2.9.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作](#294-%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F--%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86%E9%9B%86%E6%88%90%E7%AC%AC%E4%B8%89%E6%96%B9%E7%B1%BB%E5%BA%93-%E5%AE%8C%E6%88%90%E6%97%A5%E5%BF%97%E8%AE%B0%E5%BD%95%E6%93%8D%E4%BD%9C)
-- [三. DevOps](#%E4%B8%89-DevOps)
-  - [3.1 Docker](#31-Docker)
-    - [3.1.1 搭建远程本地仓库](#311-%E6%90%AD%E5%BB%BA%E8%BF%9C%E7%A8%8B%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93)
-    - [3.1.2 push镜像到本地仓库](#312-push%E9%95%9C%E5%83%8F%E5%88%B0%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93)
-    - [3.1.3 使用ssh远程执行命令运行容器](#313-%E4%BD%BF%E7%94%A8ssh%E8%BF%9C%E7%A8%8B%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4%E8%BF%90%E8%A1%8C%E5%AE%B9%E5%99%A8)
-  - [3.2 Jenkins](#32-Jenkins)
-    - [3.2.1 自动化部署maven项目](#321-%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2maven%E9%A1%B9%E7%9B%AE)
-    - [3.2.2 多job部署, job间传值](#322-%E5%A4%9Ajob%E9%83%A8%E7%BD%B2-job%E9%97%B4%E4%BC%A0%E5%80%BC)
-  - [3.3 Shell脚本](#33-Shell%E8%84%9A%E6%9C%AC)
-    - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-%E8%87%AA%E5%AE%9A%E4%B9%89shell%E8%84%9A%E6%9C%AC-%E5%AE%8C%E6%88%90maven%E5%A4%9A%E9%A1%B9%E7%9B%AE%E8%87%AA%E5%8A%A8%E6%8B%89%E5%8F%96%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93%E4%BB%A3%E7%A0%81%E6%93%8D%E4%BD%9C)
-  - [3.4 Nginx](#34-Nginx)
-    - [3.4.1 配置反向代理](#341-%E9%85%8D%E7%BD%AE%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86)
-    - [3.4.2 配置多个vue.js单页面项目](#342-%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AAvuejs%E5%8D%95%E9%A1%B5%E9%9D%A2%E9%A1%B9%E7%9B%AE)
-    - [3.4.3 docker化basic auth(可配)](#343-docker%E5%8C%96basic-auth%E5%8F%AF%E9%85%8D)
-    - [3.4.4 配置Https证书, 自持https访问.](#344-%E9%85%8D%E7%BD%AEHttps%E8%AF%81%E4%B9%A6-%E8%87%AA%E6%8C%81https%E8%AE%BF%E9%97%AE)
-  - [4. Linux常用命令(常忘)](#4-Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%B8%B8%E5%BF%98)
-    - [4.1 给文件添加可执行权限](#41-%E7%BB%99%E6%96%87%E4%BB%B6%E6%B7%BB%E5%8A%A0%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%9D%83%E9%99%90)
-    - [4.2 删除当前文件夹内所有内容](#42-%E5%88%A0%E9%99%A4%E5%BD%93%E5%89%8D%E6%96%87%E4%BB%B6%E5%A4%B9%E5%86%85%E6%89%80%E6%9C%89%E5%86%85%E5%AE%B9)
-    - [4.3 压缩当前文件夹为zip包](#43-%E5%8E%8B%E7%BC%A9%E5%BD%93%E5%89%8D%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%BAzip%E5%8C%85)
-    - [4.4 解压缩zip压缩包到当前目录](#44-%E8%A7%A3%E5%8E%8B%E7%BC%A9zip%E5%8E%8B%E7%BC%A9%E5%8C%85%E5%88%B0%E5%BD%93%E5%89%8D%E7%9B%AE%E5%BD%95)
-    - [4.5 查看某个文件的大小](#45-%E6%9F%A5%E7%9C%8B%E6%9F%90%E4%B8%AA%E6%96%87%E4%BB%B6%E7%9A%84%E5%A4%A7%E5%B0%8F)
-    - [4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#46-%E5%88%97%E5%87%BA%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%8B%E9%9D%A2%E7%AC%AC%E4%B8%80%E7%BA%A7%E6%AF%8F%E4%B8%AA%E6%96%87%E4%BB%B6%E7%9A%84%E5%A4%A7%E5%B0%8F%E5%8C%85%E6%8B%AC%E6%96%87%E4%BB%B6%E5%A4%B9%E5%92%8C%E6%96%87%E4%BB%B6)
-    - [4.7 查找文件命令](#47-%E6%9F%A5%E6%89%BE%E6%96%87%E4%BB%B6%E5%91%BD%E4%BB%A4)
-    - [4.8 查找某个端口被占用](#48-%E6%9F%A5%E6%89%BE%E6%9F%90%E4%B8%AA%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8)
-    - [4.9 查看linux各进程内存使用情况](#49-%E6%9F%A5%E7%9C%8Blinux%E5%90%84%E8%BF%9B%E7%A8%8B%E5%86%85%E5%AD%98%E4%BD%BF%E7%94%A8%E6%83%85%E5%86%B5)
+    - [2.4.3 mysql压缩版本()启动步骤](#243-mysql压缩版本启动步骤)
+    - [2.4.5 存储过程](#245-存储过程)
+  - [2.5 Elasticsearch](#25-elasticsearch)
+    - [2.5.1 linux构建es的坑](#251-linux构建es的坑)
+  - [2.6 Redis(SpringBoot集成redis)](#26-redisspringboot集成redis)
+  - [2.7 Maven](#27-maven)
+    - [2.7.1 install maven仓库找不到的jar包](#271-install-maven仓库找不到的jar包)
+    - [2.7.2 maven profiles集成springboot build多环境](#272-maven-profiles集成springboot-build多环境)
+  - [2.8 Git](#28-git)
+    - [2.8.1 回退版本](#281-回退版本)
+    - [2.8.2 查看分支树](#282-查看分支树)
+    - [2.8.3 只查看commitId和comments的背景](#283-只查看commitid和comments的背景)
+    - [2.8.4 cherry-pick和merge的区别](#284-cherry-pick和merge的区别)
+    - [2.8.5 合并commit](#285-合并commit)
+  - [2.9 设计模式与应用](#29-设计模式与应用)
+    - [2.9.1 简单工厂模式](#291-简单工厂模式)
+    - [2.9.1.1 简单工厂 + java多态性完成订单流水操作](#2911-简单工厂--java多态性完成订单流水操作)
+    - [2.9.2 动态代理模式](#292-动态代理模式)
+    - [2.9.3 适配器模式](#293-适配器模式)
+    - [2.9.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作](#294-适配器模式--动态代理集成第三方类库-完成日志记录操作)
+- [三. DevOps](#三-devops)
+  - [3.1 Docker](#31-docker)
+    - [3.1.1 搭建远程本地仓库](#311-搭建远程本地仓库)
+    - [3.1.2 push镜像到本地仓库](#312-push镜像到本地仓库)
+    - [3.1.3 使用ssh远程执行命令运行容器](#313-使用ssh远程执行命令运行容器)
+  - [3.2 Jenkins](#32-jenkins)
+    - [3.2.1 自动化部署maven项目](#321-自动化部署maven项目)
+    - [3.2.2 多job部署, job间传值](#322-多job部署-job间传值)
+  - [3.3 Shell脚本](#33-shell脚本)
+    - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-自定义shell脚本-完成maven多项目自动拉取远程仓库代码操作)
+  - [3.4 Nginx](#34-nginx)
+    - [3.4.1 配置反向代理](#341-配置反向代理)
+    - [3.4.2 配置多个vue.js单页面项目](#342-配置多个vuejs单页面项目)
+    - [3.4.3 docker化basic auth(可配)](#343-docker化basic-auth可配)
+    - [3.4.4 配置Https证书, 自持https访问.](#344-配置https证书-自持https访问)
+  - [4. Linux常用命令(常忘)](#4-linux常用命令常忘)
+    - [4.1 给文件添加可执行权限](#41-给文件添加可执行权限)
+    - [4.2 删除当前文件夹内所有内容](#42-删除当前文件夹内所有内容)
+    - [4.3 压缩当前文件夹为zip包](#43-压缩当前文件夹为zip包)
+    - [4.4 解压缩zip压缩包到当前目录](#44-解压缩zip压缩包到当前目录)
+    - [4.5 查看某个文件的大小](#45-查看某个文件的大小)
+    - [4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#46-列出文件夹下面第一级每个文件的大小包括文件夹和文件)
+    - [4.7 查找文件命令](#47-查找文件命令)
+    - [4.8 查找某个端口被占用](#48-查找某个端口被占用)
+    - [4.9 查看linux各进程内存使用情况](#49-查看linux各进程内存使用情况)
 
 <!-- /TOC -->
 
 ## 一. 前端
 ### 1.1 Css/Scss
+#### 1.1.1 层叠性
+```
+  浏览器的渲染机制是从上至下, 当有多个样式同时应用到同一个dom元素时, 默认使用最后一个样式。(不考虑手动设置权重的case)
+```
+#### 1.1.2 继承性
+```
+  1. 前提: 标签之间是嵌套关系
+  2. 文字颜色、字体大小、字体、行高、文字有关的属性都可被继承
+  3. 特殊点:
+    a标签不能实现字体颜色的集成, 字体大小可被继承
+    h1标签不可以继承字体大小, 继承过来会做一些 `计算`.
+```
+#### 1.1.3 优先级
+| 类别     | !important | 行内样式 | id选择器 | 类选择器 | 标签选择器 | 默认样式
+| ----| ------ | ------ | ------ | ------ | ------ | ------ |
+| 对应权重 |   1000以上  |  1000   |   100   |    10   |     1      | 0
+```
+  对于所有的选择器, 都会统计权重, 哪个权重大, 使用哪个(若权重一样, 则应用最后一个)
+```
 ### 1.2 Java Script
 ### 1.3 Vue.js/Nuxt.js
 #### 1.3.1 vue.js生命周期
@@ -371,6 +398,40 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
 </plugins>
 ```
 ### 2.8 Git
+#### 2.8.1 回退版本
+* git reset --hard HEAD~N  或  git reset --hard commitId~
+* git reset --soft HEAD~N  或  git reset --soft commitId~
+```
+区别: 
+  1. --hard回退到指定版本, 并直接将当前版本与回退版本之间的commit给忽略掉(输入git status命令只会看到落后版本的提示)
+  2. --soft回退到指定版本, 会将当前版本与回退版本之间的commit给缓存到寄存区(输入git status命令可以看到所有回退的所有改动)
+
+解释下 '~':
+  在git中HEAD表示的是当前版本, 而~表示的是包含指定版本(CommitId), 所以HEAD~的意思就是包含当前版本(CommitId)
+  但同时~后面可以接数字, 表示包含当前版本的前面N个版本, eg HEAD~2 表示包含当前版本的前面2个版本
+```
+#### 2.8.2 查看分支树
+```
+  git log --graph --pretty=oneline --abbrev-commit
+```
+#### 2.8.3 只查看commitId和comments的背景
+  在自动化部署时, 通常会将最新的commitId(前6位)作为镜像的tag, 若需要确定自己的代码有没有上环境时, 可以根据镜像的tag和commit来确认,
+  但``` git log ```命令呈现的东西太多, 提供给我们想要的信息(commitId)太少, 所以可以使用如下命令查看更多的commitId
+  ``` git log --pretty=oneline ```, 当然也可以使用linux管道流关键字(grep)进行commit定位 ``` git log --pretty=oneline | grep 112233```
+#### 2.8.4 cherry-pick和merge的区别
+```
+  主要区别在于整个项目流水线:   
+    1. 使用cherry-pick的方式将某个提交应用到当前分支和在当前分支修改代码提交代码一致.
+    2. 使用merge的方式在流水线会多一个分支.
+```
+![cherry-pick&merge区别](https://github.com/EugeneHuang9638/treadpit/blob/master/git-cherry-pick%26merge.jpg)
+#### 2.8.5 合并commit
+背景: 合并commit有益于管理整个项目, 对于一个issue, 一个小模块应该是只包含一个commit, 这样能清晰的看到代码的改动
+命令: git rebase -i commitId~  或 git rebase -i HEAD~N
+      与[回退版本](#281-回退版本)的操作差不多, 选择需要合并的commitId即可
+      在rebase界面根据页面的提示操作即可
+      完成rebase操作后需要强制push代码, 所以此操作有风险, 一定要本地的代码是最新的. 
+
 ### 2.9 设计模式与应用
 #### 2.9.1 简单工厂模式
 #### 2.9.1.1 简单工厂 + java多态性完成订单流水操作
