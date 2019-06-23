@@ -1,77 +1,78 @@
 <!-- TOC -->
 
-- [一. 前端](#一-前端)
-  - [1.1 Css/Scss](#11-cssscss)
-    - [1.1.1 层叠性](#111-层叠性)
-    - [1.1.2 继承性](#112-继承性)
-    - [1.1.3 优先级](#113-优先级)
-  - [1.2 Java Script](#12-java-script)
-  - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
-    - [1.3.1 vue.js生命周期](#131-vuejs生命周期)
-    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-生命周期)
-    - [1.3.3 computed(计算属性)](#133-computed计算属性)
-    - [1.3.4 v-show和v-if](#134-v-show和v-if)
+- [一. 前端](#%E4%B8%80-%E5%89%8D%E7%AB%AF)
+  - [1.1 Css/Scss](#11-CssScss)
+    - [1.1.1 层叠性](#111-%E5%B1%82%E5%8F%A0%E6%80%A7)
+    - [1.1.2 继承性](#112-%E7%BB%A7%E6%89%BF%E6%80%A7)
+    - [1.1.3 优先级](#113-%E4%BC%98%E5%85%88%E7%BA%A7)
+  - [1.2 Java Script](#12-Java-Script)
+  - [1.3 Vue.js/Nuxt.js](#13-VuejsNuxtjs)
+    - [1.3.1 vue.js生命周期](#131-vuejs%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
+    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
+    - [1.3.3 computed(计算属性)](#133-computed%E8%AE%A1%E7%AE%97%E5%B1%9E%E6%80%A7)
+    - [1.3.4 v-show和v-if](#134-v-show%E5%92%8Cv-if)
     - [1.3.5 v-for](#135-v-for)
-    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-响应式属性)
-    - [1.3.7 自定义指令](#137-自定义指令)
-  - [1.4 ElementUI](#14-elementui)
-- [二. 后端](#二-后端)
-  - [2.1 Spring Cloud](#21-spring-cloud)
-    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-服务注册中心eureka与服务的注册与发现)
-    - [2.1.2 ApiGateWay](#212-apigateway)
-    - [2.1.3 FeignClient](#213-feignclient)
-    - [2.1.4 Swagger](#214-swagger)
-    - [2.1.5 ServerConfig](#215-serverconfig)
-  - [2.2 Spring Boot](#22-spring-boot)
-  - [2.3 Mybatis](#23-mybatis)
-  - [2.4 MySql](#24-mysql)
+    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetVueset-%E5%93%8D%E5%BA%94%E5%BC%8F%E5%B1%9E%E6%80%A7)
+    - [1.3.7 自定义指令](#137-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8C%87%E4%BB%A4)
+  - [1.4 ElementUI](#14-ElementUI)
+- [二. 后端](#%E4%BA%8C-%E5%90%8E%E7%AB%AF)
+  - [2.1 Spring Cloud](#21-Spring-Cloud)
+    - [2.1.1 服务注册中心Eureka与服务的注册与发现](#211-%E6%9C%8D%E5%8A%A1%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83Eureka%E4%B8%8E%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E7%8E%B0)
+    - [2.1.2 ApiGateWay](#212-ApiGateWay)
+    - [2.1.3 FeignClient](#213-FeignClient)
+    - [2.1.4 Swagger](#214-Swagger)
+    - [2.1.5 ServerConfig](#215-ServerConfig)
+  - [2.2 Spring Boot](#22-Spring-Boot)
+  - [2.3 Mybatis](#23-Mybatis)
+  - [2.4 MySql](#24-MySql)
     - [2.4.1 export database/table command](#241-export-databasetable-command)
     - [2.4.2 import database/table command](#242-import-databasetable-command)
-    - [2.4.3 mysql压缩版本()启动步骤](#243-mysql压缩版本启动步骤)
-    - [2.4.5 存储过程](#245-存储过程)
-  - [2.5 Elasticsearch](#25-elasticsearch)
-    - [2.5.1 linux构建es的坑](#251-linux构建es的坑)
-  - [2.6 Redis(SpringBoot集成redis)](#26-redisspringboot集成redis)
-  - [2.7 Maven](#27-maven)
-    - [2.7.1 install maven仓库找不到的jar包](#271-install-maven仓库找不到的jar包)
-    - [2.7.2 maven profiles集成springboot build多环境](#272-maven-profiles集成springboot-build多环境)
-  - [2.8 Git](#28-git)
-    - [2.8.1 回退版本](#281-回退版本)
-    - [2.8.2 查看分支树](#282-查看分支树)
-    - [2.8.3 只查看commitId和comments的背景](#283-只查看commitid和comments的背景)
-    - [2.8.4 cherry-pick和merge的区别](#284-cherry-pick和merge的区别)
-    - [2.8.5 合并commit](#285-合并commit)
-  - [2.9 设计模式与应用](#29-设计模式与应用)
-    - [2.9.1 简单工厂模式](#291-简单工厂模式)
-    - [2.9.1.1 简单工厂 + java多态性完成订单流水操作](#2911-简单工厂--java多态性完成订单流水操作)
-    - [2.9.2 动态代理模式](#292-动态代理模式)
-    - [2.9.3 适配器模式](#293-适配器模式)
-    - [2.9.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作](#294-适配器模式--动态代理集成第三方类库-完成日志记录操作)
-- [三. DevOps](#三-devops)
-  - [3.1 Docker](#31-docker)
-    - [3.1.1 搭建远程本地仓库](#311-搭建远程本地仓库)
-    - [3.1.2 push镜像到本地仓库](#312-push镜像到本地仓库)
-    - [3.1.3 使用ssh远程执行命令运行容器](#313-使用ssh远程执行命令运行容器)
-  - [3.2 Jenkins](#32-jenkins)
-    - [3.2.1 自动化部署maven项目](#321-自动化部署maven项目)
-    - [3.2.2 多job部署, job间传值](#322-多job部署-job间传值)
-  - [3.3 Shell脚本](#33-shell脚本)
-    - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-自定义shell脚本-完成maven多项目自动拉取远程仓库代码操作)
-  - [3.4 Nginx](#34-nginx)
-    - [3.4.1 配置反向代理](#341-配置反向代理)
-    - [3.4.2 配置多个vue.js单页面项目](#342-配置多个vuejs单页面项目)
-    - [3.4.3 docker化basic auth(可配)](#343-docker化basic-auth可配)
-    - [3.4.4 配置Https证书, 自持https访问.](#344-配置https证书-自持https访问)
-  - [4. Linux常用命令(常忘)](#4-linux常用命令常忘)
-    - [4.1 给文件添加可执行权限](#41-给文件添加可执行权限)
-    - [4.2 删除当前文件夹内所有内容](#42-删除当前文件夹内所有内容)
-    - [4.3 压缩当前文件夹为zip包](#43-压缩当前文件夹为zip包)
-    - [4.4 解压缩zip压缩包到当前目录](#44-解压缩zip压缩包到当前目录)
-    - [4.5 查看某个文件的大小](#45-查看某个文件的大小)
-    - [4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#46-列出文件夹下面第一级每个文件的大小包括文件夹和文件)
-    - [4.7 查找文件命令](#47-查找文件命令)
-    - [4.8 查找某个端口被占用](#48-查找某个端口被占用)
-    - [4.9 查看linux各进程内存使用情况](#49-查看linux各进程内存使用情况)
+    - [2.4.3 mysql压缩版本()启动步骤](#243-mysql%E5%8E%8B%E7%BC%A9%E7%89%88%E6%9C%AC%E5%90%AF%E5%8A%A8%E6%AD%A5%E9%AA%A4)
+    - [2.4.5 存储过程](#245-%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B)
+  - [2.5 Elasticsearch](#25-Elasticsearch)
+    - [2.5.1 linux构建es的坑](#251-linux%E6%9E%84%E5%BB%BAes%E7%9A%84%E5%9D%91)
+  - [2.6 Redis(SpringBoot集成redis)](#26-RedisSpringBoot%E9%9B%86%E6%88%90redis)
+  - [2.7 Maven](#27-Maven)
+    - [2.7.1 install maven仓库找不到的jar包](#271-install-maven%E4%BB%93%E5%BA%93%E6%89%BE%E4%B8%8D%E5%88%B0%E7%9A%84jar%E5%8C%85)
+    - [2.7.2 maven profiles集成springboot build多环境](#272-maven-profiles%E9%9B%86%E6%88%90springboot-build%E5%A4%9A%E7%8E%AF%E5%A2%83)
+  - [2.8 Git](#28-Git)
+    - [2.8.1 回退版本](#281-%E5%9B%9E%E9%80%80%E7%89%88%E6%9C%AC)
+    - [2.8.2 查看分支树](#282-%E6%9F%A5%E7%9C%8B%E5%88%86%E6%94%AF%E6%A0%91)
+    - [2.8.3 只查看commitId和comments的背景](#283-%E5%8F%AA%E6%9F%A5%E7%9C%8BcommitId%E5%92%8Ccomments%E7%9A%84%E8%83%8C%E6%99%AF)
+    - [2.8.4 cherry-pick和merge的区别](#284-cherry-pick%E5%92%8Cmerge%E7%9A%84%E5%8C%BA%E5%88%AB)
+    - [2.8.5 合并commit](#285-%E5%90%88%E5%B9%B6commit)
+  - [2.9 设计模式与应用](#29-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BA%94%E7%94%A8)
+    - [2.9.1 简单工厂模式](#291-%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F)
+    - [2.9.1.1 简单工厂 + java多态性完成订单流水操作](#2911-%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82--java%E5%A4%9A%E6%80%81%E6%80%A7%E5%AE%8C%E6%88%90%E8%AE%A2%E5%8D%95%E6%B5%81%E6%B0%B4%E6%93%8D%E4%BD%9C)
+    - [2.9.2 动态代理模式](#292-%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F)
+    - [2.9.3 适配器模式](#293-%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F)
+    - [2.9.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作](#294-%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F--%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86%E9%9B%86%E6%88%90%E7%AC%AC%E4%B8%89%E6%96%B9%E7%B1%BB%E5%BA%93-%E5%AE%8C%E6%88%90%E6%97%A5%E5%BF%97%E8%AE%B0%E5%BD%95%E6%93%8D%E4%BD%9C)
+- [三. DevOps](#%E4%B8%89-DevOps)
+  - [3.1 Docker](#31-Docker)
+    - [3.1.1 搭建远程本地仓库](#311-%E6%90%AD%E5%BB%BA%E8%BF%9C%E7%A8%8B%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93)
+    - [3.1.2 push镜像到本地仓库](#312-push%E9%95%9C%E5%83%8F%E5%88%B0%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93)
+    - [3.1.3 使用ssh远程执行命令运行容器](#313-%E4%BD%BF%E7%94%A8ssh%E8%BF%9C%E7%A8%8B%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4%E8%BF%90%E8%A1%8C%E5%AE%B9%E5%99%A8)
+    - [3.1.4 挂载宿主机目录](#314-%E6%8C%82%E8%BD%BD%E5%AE%BF%E4%B8%BB%E6%9C%BA%E7%9B%AE%E5%BD%95)
+  - [3.2 Jenkins](#32-Jenkins)
+    - [3.2.1 自动化部署maven项目](#321-%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2maven%E9%A1%B9%E7%9B%AE)
+    - [3.2.2 多job部署, job间传值](#322-%E5%A4%9Ajob%E9%83%A8%E7%BD%B2-job%E9%97%B4%E4%BC%A0%E5%80%BC)
+  - [3.3 Shell脚本](#33-Shell%E8%84%9A%E6%9C%AC)
+    - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-%E8%87%AA%E5%AE%9A%E4%B9%89shell%E8%84%9A%E6%9C%AC-%E5%AE%8C%E6%88%90maven%E5%A4%9A%E9%A1%B9%E7%9B%AE%E8%87%AA%E5%8A%A8%E6%8B%89%E5%8F%96%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93%E4%BB%A3%E7%A0%81%E6%93%8D%E4%BD%9C)
+  - [3.4 Nginx](#34-Nginx)
+    - [3.4.1 配置反向代理](#341-%E9%85%8D%E7%BD%AE%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86)
+    - [3.4.2 配置多个vue.js单页面项目](#342-%E9%85%8D%E7%BD%AE%E5%A4%9A%E4%B8%AAvuejs%E5%8D%95%E9%A1%B5%E9%9D%A2%E9%A1%B9%E7%9B%AE)
+    - [3.4.3 docker化basic auth(可配)](#343-docker%E5%8C%96basic-auth%E5%8F%AF%E9%85%8D)
+    - [3.4.4 配置Https证书, 自持https访问.](#344-%E9%85%8D%E7%BD%AEHttps%E8%AF%81%E4%B9%A6-%E8%87%AA%E6%8C%81https%E8%AE%BF%E9%97%AE)
+  - [4. Linux常用命令(常忘)](#4-Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%B8%B8%E5%BF%98)
+    - [4.1 给文件添加可执行权限](#41-%E7%BB%99%E6%96%87%E4%BB%B6%E6%B7%BB%E5%8A%A0%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%9D%83%E9%99%90)
+    - [4.2 删除当前文件夹内所有内容](#42-%E5%88%A0%E9%99%A4%E5%BD%93%E5%89%8D%E6%96%87%E4%BB%B6%E5%A4%B9%E5%86%85%E6%89%80%E6%9C%89%E5%86%85%E5%AE%B9)
+    - [4.3 压缩当前文件夹为zip包](#43-%E5%8E%8B%E7%BC%A9%E5%BD%93%E5%89%8D%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%BAzip%E5%8C%85)
+    - [4.4 解压缩zip压缩包到当前目录](#44-%E8%A7%A3%E5%8E%8B%E7%BC%A9zip%E5%8E%8B%E7%BC%A9%E5%8C%85%E5%88%B0%E5%BD%93%E5%89%8D%E7%9B%AE%E5%BD%95)
+    - [4.5 查看某个文件的大小](#45-%E6%9F%A5%E7%9C%8B%E6%9F%90%E4%B8%AA%E6%96%87%E4%BB%B6%E7%9A%84%E5%A4%A7%E5%B0%8F)
+    - [4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#46-%E5%88%97%E5%87%BA%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%8B%E9%9D%A2%E7%AC%AC%E4%B8%80%E7%BA%A7%E6%AF%8F%E4%B8%AA%E6%96%87%E4%BB%B6%E7%9A%84%E5%A4%A7%E5%B0%8F%E5%8C%85%E6%8B%AC%E6%96%87%E4%BB%B6%E5%A4%B9%E5%92%8C%E6%96%87%E4%BB%B6)
+    - [4.7 查找文件命令](#47-%E6%9F%A5%E6%89%BE%E6%96%87%E4%BB%B6%E5%91%BD%E4%BB%A4)
+    - [4.8 查找某个端口被占用](#48-%E6%9F%A5%E6%89%BE%E6%9F%90%E4%B8%AA%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8)
+    - [4.9 查看linux各进程内存使用情况](#49-%E6%9F%A5%E7%9C%8Blinux%E5%90%84%E8%BF%9B%E7%A8%8B%E5%86%85%E5%AD%98%E4%BD%BF%E7%94%A8%E6%83%85%E5%86%B5)
 
 <!-- /TOC -->
 
@@ -446,6 +447,25 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
 #### 3.1.1 搭建远程本地仓库
 #### 3.1.2 push镜像到本地仓库
 #### 3.1.3 使用ssh远程执行命令运行容器
+#### 3.1.4 挂载宿主机目录
+背景: 需要php运行环境运行指定项目
+1. 克隆该[项目](https://github.com/richarvey/nginx-php-fpm)到本地
+2. docker build -t docker-php:latest .
+3. docker run -it -d -p 8002:80 -v /root/php/resource:/var/www/html docker-php:latest
+
+```
+注意:
+  * clone上述指定项目时, 可以在直接使用作者提供的快速拉取和运行镜像的命令:  
+    docker pull richarvey/nginx-php-fpm:latest & sudo docker run -d richarvey/nginx-php-fpm  
+    这样就可以省略上述制作镜像的第二步.
+  * 解析下第三条命令: 
+      -it: 在容器中打开一个伪终端进行交互操作
+      -d: 容器在后台运行
+      -v: 挂载宿主机目录 前者为宿主机挂载目录, 后者为容器中目录 eg: -v /root/php/resource:/var/www/html
+          至于为什么挂载到容器的/var/www/html目录, 由制作镜像时nginx的配置文件决定(公共资源目录: 可以通过
+          ngxin直接访问资源的路径).
+```
+
 ### 3.2 Jenkins
 #### 3.2.1 自动化部署maven项目
 #### 3.2.2 多job部署, job间传值
@@ -546,7 +566,7 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
 #### 4.3 压缩当前文件夹为zip包
 * zip -r target.zip ./
 #### 4.4 解压缩zip压缩包到当前目录
-* unzip target.zip ./
+* unzip target.zip -d ./  或  unzip target.zip
 #### 4.5 查看某个文件的大小
 * du -h 文件名
 #### 4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)
