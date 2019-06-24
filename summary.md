@@ -97,7 +97,45 @@
 ```
   对于所有的选择器, 都会统计权重, 哪个权重大, 使用哪个(若权重一样, 则应用最后一个)
 ```
+#### 1.1.4 backgroud设置背景图片样式顺序决定是否生效
+1. backgroud: url('xxxx'); 的样式必须写在最前面。
+   eg: background-size: 100%; 的参数才会生效, 因为它是override机制。
+   同时可以在background: url('xxx') 接属性。
+   eg:  background: url('xxx') no-repeat 100% 100%;  即一次性设置完。
+2. 使用background-image: url('xxx') 的方式, 这样则不需要考虑前后顺序
+#### 1.1.5 Vue在元素中要使用当前vue对象的属性作为图片路径显示在 background-image: url() css上解决办法:
+* 需要使用backgroundImage属性:
+```js
+  <div class="supply-index" :style="{backgroundImage: 'url(' + activities[5].image + ')'}"></div>
+```
+注意: ```使用的是backgroundImage, 而不是background-image```
+
+#### 1.1.6 div里面的内容如何垂直居中
+```css
+width: 100%;
+top: 50%;
+transform: translateY(-50%);
+```
+* 其实top: 50%, 已经是将该dom元素垂直居中了, 但是因为要内容居中, 所以需要Y轴移动元素内容高度的50%, 即transform: translateY(-50%)
+
 ### 1.2 Java Script
+#### 1.2.1 Object.assign
+* 使用方式: 
+* 注意事项: 若两个对象的key一致, 那么会覆盖value, key不会重复
+#### 1.2.2 前端js获取滚动条距离顶部的位置
+``` js
+let scrollTop = document.documentElement.scrollTop || document.body.scrollTop
+//获取当前window窗体的高度: document.documentElement.clientHeight
+window.addEventListener('scroll', function(){}, true) //注册滚动条滚动事件
+
+document.documentElment //获取的是html元素
+```
+#### 1.2.3 splice删除指定数组下标
+```js
+arr.splice(0, 1) // => 表示从下标为0开始删除一个元素,
+arr.splice(0, 1, 'test') // => 则对arr数组下标为0开始添加一个test元素
+```
+
 ### 1.3 Vue.js/Nuxt.js
 #### 1.3.1 vue.js生命周期
 ![vue生命周期](https://github.com/EugeneHuang9638/treadpit/blob/master/vue-life-time.png)
@@ -218,27 +256,77 @@ export default {
           // 因为Object.assign是将结果作为返回值返回
 ```
 
-
 #### 1.3.7 自定义指令
 1. 注册全局自定义指令
 2. 解析
 ![自定义指令解析](https://github.com/EugeneHuang9638/treadpit/blob/master/understand-directive.jpg)
-### 1.4 ElementUI
 
+#### 1.3.8 vue-router base属性
+```
+  添加该属性后 route会默认在每次跳转路由前把这个前缀给加上, 此时在浏览器中添加这个前缀或者不添加这个前缀都能match上路由
+```
+#### 1.3.9 Nuxt v-for嵌套v-if的坑
+如下case:(若v-if 里面包含的标签中要使用的判断是否渲染dom元素的变量, eg如下的{{message.type}}要用到v-if的message, )
+```js
+    <div v-if="message">{{message.type}}</message>
+    一定要将前面的v-if改成v-show, 否则页面会在挂载(mounted钩子函数不会被执行)的时候失败。
+    具体错误如下: [nuxt] Error while initializing app DOMException: Failed to execute 'appendChild' on 'Node': This node type does not support this method.
+    (前提: message 在实例化vue 对象时 要为false)
+```
+#### 1.3.10 .native添加原生事件
+* 使用组件ui库, 若第三方ui库提供的组件中存在@click事件, 则直接使用@click会生效, 否者请加上.native    
+  即 @click.native 表示使用原生的click事件
+
+#### 1.3.11 nuxt.js重定向
+```
+Nuxt.js 在asyncData方法中使用context上下文的redirect重定向时, 
+该方法有三个参数(statusCode, url, params)若只填一个url 则statusCode默认为302
+若要传参数(只支持params的参数, 即锚点参数, 若存在query参数的话 重定向会失败), params参数是一个对象, key, value的格式
+```
+
+### 1.4 ElementUI
+### 1.5 npm
+#### 1.5.1 package.lock.json
+```
+npm 5.6之后是以package.lock.json的版本为主, 5.1之前package.lock.json基本上没啥用, 因为就算指定了版本但还是会install最新的
+```
+#### 1.5.2 package.json文件中的依赖
+```
+后面使用的是^符号(eg: ^2.0.0)的话, 如果依赖包更新了 那么会下载最新的依赖,
+若确定是使用某个依赖包的话, 那么使用~符号  eg: ~2.0.0  则只会下载2.0.0版本的依赖
+```
 
 ***
 
 ## 二. 后端
-### 2.1 Spring Cloud
-#### 2.1.1 服务注册中心Eureka与服务的注册与发现
-#### 2.1.2 ApiGateWay
-#### 2.1.3 FeignClient
-#### 2.1.4 Swagger
-#### 2.1.5 ServerConfig
-### 2.2 Spring Boot
-### 2.3 Mybatis
-### 2.4 MySql
-#### 2.4.1 export database/table command
+### 2.1 Java basic
+#### 2.1.1 Double引发的Null Pointer Exception
+```java
+Double amount = null;
+amount += 123;  --> Null pointer exception
+```
+### 2.2 Spring Cloud
+#### 2.2.1 服务注册中心Eureka与服务的注册与发现
+#### 2.2.2 ApiGateWay
+#### 2.2.3 FeignClient
+#### 2.2.4 Swagger
+#### 2.2.5 ServerConfig
+### 2.3 Spring Boot
+### 2.4 Mybatis
+#### 2.4.1 parameterType为int/long时, 参数为0的处理
+* 若传入的参数为0, mybatis会将它当成```空字符串```处理, 所以会查出name为空字符串的数据
+```xml
+<select id="countApplicant" parameterType="int" resultType="long">
+    <![CDATA[
+        SELECT COUNT(1)
+        FROM applicant
+        WHERE name = #{parameter}
+    ]]>
+</select>
+```
+
+### 2.5 MySql
+#### 2.5.1 export database/table command
 ```mysql
 mysqldump -h host -u username -p database > target file
 
@@ -248,7 +336,7 @@ eg: 导出指定服务器(127.0.0.1)的test数据库到本地 test_local.sql 文
 eg: 导出指定服务器(127.0.0.1)的test数据库的user表到本地 test_user.sql 文件
     mysqldump -h 127.0.0.1 -u root -p test user > c:\test_user.sql
 ```
-#### 2.4.2 import database/table command
+#### 2.5.2 import database/table command
 ```mysql
 mysql --default-character-set=utf8 -h host -u username -p database > source file
 
@@ -266,7 +354,7 @@ eg: mysql --default-character-set=utf8 -u root -p test_local
 
 ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的编码一致
 ```
-#### 2.4.3 mysql压缩版本()启动步骤
+#### 2.5.3 mysql压缩版本()启动步骤
 ```
   A. 配置mysql bin目录的环境变量
   B. 执行mysqld --initialize-insecure --user=mysql  (若执行时报xxxx120.dll文件不存在, 则需下载vcredist_x64.exe并安装)
@@ -274,7 +362,7 @@ ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的
   D. 执行net start mysql   -> 启动服务
   E. 默认用户名是root 无密码
 ```
-#### 2.4.5 存储过程
+#### 2.5.5 存储过程
 * 语法:
 ```
 DELIMITER $$
@@ -303,9 +391,14 @@ DELIMITER ;
      * 当更新表字段需要同一个表中的字段作为条件时(mysql会报错``` #1093 - You can't specify target table 'xxxx' for update in FROM clause ```).
        意思就是: 不能先select出同一表中的某些值，再update这个表(在同一语句中)
        当然也可以采用嵌套子查询的方式解决, 即将select出来的结果当作一个视图, 再将视图作为条件更新表字段
+#### 2.5.6 DML和DDL概念
+```
+DDL(DATA DEFINITAION LANGUAGE 数据定义语言): 使用范围: 对database, table有操作 eg: ALTER DROP CREATE
+DML(DATA MANIPULATION LANGUAGE 数据操纵语言): 使用范围: 对数据的操作 update,create,insert,delete,存储过程, 视图等等
+```
 
-### 2.5 Elasticsearch
-#### 2.5.1 linux构建es的坑
+### 2.6 Elasticsearch
+#### 2.6.1 linux构建es的坑
 ```
   1. es目录不能在 root下或root的子目录下
   2. 需要添加JAVA_HOME环境变量  (/etc/profile文件)
@@ -330,9 +423,9 @@ DELIMITER ;
   9. es搭建环境内容太小、线程数太小等常见问题: https://www.cnblogs.com/zhi-leaf/p/8484337.html
   10. logstash版本要与elasticsearch版本一致
 ```
-### 2.6 Redis(SpringBoot集成redis)
-### 2.7 Maven
-#### 2.7.1 install maven仓库找不到的jar包
+### 2.7 Redis(SpringBoot集成redis)
+### 2.8 Maven
+#### 2.8.1 install maven仓库找不到的jar包
 ```
 mvn install:install-file -Dfile=需要install到本地仓库的jar包路径 -DgroupId=jar包的groupId -DartifactId=jar包的artifactId -Dversion=jar包的版本 -Dpackaging=jar
 
@@ -340,7 +433,7 @@ eg: 手动安装```c:\common-auth-0.0.1-SNAPSHOT.jar```
 mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=com.cloud -DartifactId=common-auth -Dversion=0.0.1-SNAPSHOT -Dpackaging=jar
 
 ```
-#### 2.7.2 maven profiles集成springboot build多环境
+#### 2.8.2 maven profiles集成springboot build多环境
 ```
 在父(根)pom.xml文件添加如下配置:
 <profiles>
@@ -398,8 +491,23 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
   </plugin>
 </plugins>
 ```
-### 2.8 Git
-#### 2.8.1 回退版本
+#### 2.8.3 maven pom文件scope解析
+* compile: 缺省值，适用于所有阶段，会随着项目一起发布。 
+* provided: 目标容器已经提供了这个artifact。所以在打包的时候该jar包不会被打进去。
+* runtime，只在运行时使用，如JDBC驱动，适用运行和测试阶段。
+* test，只在测试时使用，用于编译和运行测试代码。不会随项目发布。
+* system，类似provided，需要显式提供包含依赖的jar，Maven不会在Repository中查找它。
+
+#### 2.8.4 maven项目打包类型
+```xml
+<packaging>pom</packaging>   -> 父类型都为pom类型
+<packaging>jar</packaging>   -> 内部调用或者作服务使用, 打成war包
+<packaging>war</packaging>   -> 需要部署的项目
+```
+* maven父项目指定了version版本号后, 在依赖的子项目中,加入parent标签, 并将父模块的groupId、artifactId、version、relativePath指定后, 若子模块没有指定版本号, 则会继承父类的版本号. 若指定了, 则使用自己的, 否则使用父类的
+
+### 2.9 Git
+#### 2.9.1 回退版本
 * git reset --hard HEAD~N  或  git reset --hard commitId~
 * git reset --soft HEAD~N  或  git reset --soft commitId~
 ```
@@ -411,40 +519,81 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
   在git中HEAD表示的是当前版本, 而~表示的是包含指定版本(CommitId), 所以HEAD~的意思就是包含当前版本(CommitId)
   但同时~后面可以接数字, 表示包含当前版本的前面N个版本, eg HEAD~2 表示包含当前版本的前面2个版本
 ```
-#### 2.8.2 查看分支树
+#### 2.9.2 查看分支树
 ```
   git log --graph --pretty=oneline --abbrev-commit
 ```
-#### 2.8.3 只查看commitId和comments的背景
+#### 2.9.3 只查看commitId和comments的背景
   在自动化部署时, 通常会将最新的commitId(前6位)作为镜像的tag, 若需要确定自己的代码有没有上环境时, 可以根据镜像的tag和commit来确认,
   但``` git log ```命令呈现的东西太多, 提供给我们想要的信息(commitId)太少, 所以可以使用如下命令查看更多的commitId
   ``` git log --pretty=oneline ```, 当然也可以使用linux管道流关键字(grep)进行commit定位 ``` git log --pretty=oneline | grep 112233```
-#### 2.8.4 cherry-pick和merge的区别
+#### 2.9.4 cherry-pick和merge的区别
 ```
   主要区别在于整个项目流水线:   
     1. 使用cherry-pick的方式将某个提交应用到当前分支和在当前分支修改代码提交代码一致.
     2. 使用merge的方式在流水线会多一个分支.
 ```
 ![cherry-pick&merge区别](https://github.com/EugeneHuang9638/treadpit/blob/master/git-cherry-pick%26merge.jpg)
-#### 2.8.5 合并commit
+#### 2.9.5 合并commit
 背景: 合并commit有益于管理整个项目, 对于一个issue, 一个小模块应该是只包含一个commit, 这样能清晰的看到代码的改动
 命令: git rebase -i commitId~  或 git rebase -i HEAD~N
       与[回退版本](#281-回退版本)的操作差不多, 选择需要合并的commitId即可
       在rebase界面根据页面的提示操作即可
       完成rebase操作后需要强制push代码, 所以此操作有风险, 一定要本地的代码是最新的. 
 
-### 2.9 设计模式与应用
-#### 2.9.1 简单工厂模式
-#### 2.9.1.1 简单工厂 + java多态性完成订单流水操作
-#### 2.9.2 动态代理模式
-#### 2.9.3 适配器模式
-#### 2.9.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作
+### 2.10 设计模式与应用
+#### 2.10.1 简单工厂模式
+#### 2.10.1.1 简单工厂 + java多态性完成订单流水操作
+#### 2.10.2 动态代理模式
+#### 2.10.3 适配器模式
+#### 2.10.4 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作
 
 ***
 
 ## 三. DevOps
 ### 3.1 Docker
 #### 3.1.1 搭建远程本地仓库
+1. 下载镜像registry： docker pull registry   => 默认在registry.hub.docker.com 中拉去镜像
+2. 运行镜像: docker run -itd -v /data/registry:/var/lib/registry -p 5555:5000
+            --restart=always -name registry registry:latest
+            
+            命令解析:
+              -itd: 在容器中打开一个伪终端进行交互操作, 并在后台运行
+              -v 把宿主机的 /data/registry目录绑定到容器的/var/lib/registry目录(该目录是registry容器中存放镜像文件的目录), 来实现数据持久化
+              -p: 映射端口, 宿主机的5555端口映射到容器的5000端口
+              --restart=always: 重启策略, 假如容器异常退出会自动重启
+              --name registry: 自定义容器名为registry
+              registry:latest: 镜像名和tag名
+3. 运行registry镜像成功后, 可以在另外一台机器创建镜像并push到该仓库中
+4. 在另外一台机器中(最好是linux), 
+    创建Dockerfile文件, 内容如下:
+    FROM ubuntu
+    AMD echo 'Hello docker!'
+    
+    并在与Dockerfile文件同级目录下执行 docker build -t 47.100.26.16:5555/project/vue-docker:v1 .  来build镜像, 
+    或者使用docker build -t 47.100.26.16:5555/project/vue-docker:v1 Dockerfile文件的路径来build镜像
+5. 执行完第4步的时候,  此时运行docker images命令 可以看到名称为47.100.26.16:5555/project/vue-docker tag为v1的镜像
+6. 此时在本地新建/etc/docker/daemon.json 文件, 若该文件中已存在, 则添加 "insecure-registries: ["远程registry1仓库的ip以及端口", "远程registry2仓库的ip以及端口", '等等, 以此类推']"
+    做此步骤的原因是, 若不添加 则会默认以https的请求去访问registry镜像仓库, 修改完之后需要重新加载daemon重启docker服务, 
+    命令: sudo systemctl daemon-reload && sudo systemctl restart docker
+    重启之后 可以执行docker info命令查看刚刚的配置有没有生效, 若能看到配置则代表生效
+7. 此时可以执行push命令, 将仓库push到自己搭建的仓库了
+    命令: docker push 47.100.26.16:5555/project/vue-docker:v1
+8. 执行完第7步后, 可以选择在47.100.26.16机器上pull镜像或者在其他机器中pull镜像了.
+    命令: docker pull 47.100.26.16:5555/project/vue-docker:v1 
+    注: 若是在47.100.26.16本机上pull的话, 则可以直接把ip改成127.0.0.1或者也可以重复第六步的步骤, 将47.100.26.16:5555配置进去
+        若是在没有将47.100.26.16:5555该配置配置到daemon.json文件的话, 需要额外配置一下才能拉取镜像
+9. 执行镜像
+    命令: docker run -d -p 8000:80 镜像名:tag  或者 docker run -d -p 8000:80 镜像Id
+
+```
+注意: 
+1. 47.100.26.16远程docker仓库的公网ip, 并要开启5555公网ip
+2. 制作的镜像tag名必须为 镜像仓库的url可以访问的地址.
+   通常将它设置成 docker镜像仓库公网ip:公网端口/project/自定义镜像名:tag名
+   目的是在执行docker push/pull命令时, 能找到远程仓库镜像的地址(规则是这样)
+```
+
 #### 3.1.2 push镜像到本地仓库
 #### 3.1.3 使用ssh远程执行命令运行容器
 #### 3.1.4 挂载宿主机目录
@@ -465,12 +614,70 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
           至于为什么挂载到容器的/var/www/html目录, 由制作镜像时nginx的配置文件决定(公共资源目录: 可以通过
           ngxin直接访问资源的路径).
 ```
+#### 3.1.5 ADD命令的坑
+正常在linux系统中, cp命令或者mv命令 
+eg: mv/(cp -r) ./test /root/test2  命令会将test整个文件夹放到 /root/test2 文件夹下, 
+但是 ADD命令是将 ./test文件夹下面的所有东西 放到/root/test2文件夹下 
+相当于 ```cp -r ./test/* /root/tes2```
+
+#### 3.1.6 Dockerfile常见命令解析:
+|  命令  |  描述  |  示例  |   注意事项  |
+|  ---- | ------ | ------ | ---------- |
+|   FROM     |    指定基础镜像   |    FROM <镜像>:[TAG]     |     无    |
+| MAINTAINER |    镜像的维护者   | MAINTAINER 'eugenehuang@summary.com.cn' |    无     |
+|   COPY     | 将宿主机的文件复制到镜像中去 | COPY  源文件(夹) 目标文件(夹)  |     注意: 源文件路径必须与build同级,不能是其父级  |
+|   ADD      | 将宿主机的文件添加到镜像中去 |  ADD 源文件(夹) 目标文件(夹)   |     注意: 源文件路径必须与build同级,不能是其父级  |
+|  WORKDIR   | 指定工作目录, 在该命令下执行的文件操作 | WORKDIR /usr/local/src |  若在此命令后面执行了ADD或COPY命令,那么目标文件(夹)都会添加/usr/local/src前缀|
+|     ENV    |   指定环境变量, ENV <key>=<value> 或 ENV key value |  ENV JAVA_HOME /usr/local/jdk 、 ENV PATH $PATH:$JAVA_HOME/bin/ | 无 |
+|    RUN     |   后面接shell脚本的命令, 会按照shell脚本的格式解析  |   RUN echo 'Hello docker'  |  无
+|    CMD     |   后面接shell脚本命令, 与RUN不同的是, 该CMD后面接的命令是在docker中执行的 | 无 | 无
 
 ### 3.2 Jenkins
 #### 3.2.1 自动化部署maven项目
 #### 3.2.2 多job部署, job间传值
+#### 3.2.3 linux不同用户运行jenkins.war
+```
+linux若分别以普通user启动jenkins.war, 那么会在/home/user/.jenkins/ 目录下建workspace.
+若以root的身份启动的话, 则会在/root/.jenkins/ 目录下建workspace.
+所以在后续需要启动jenkins时, 要注意使用root身份启动还是user身份启动, 因为他们读取的workspace目录是不一样的.
+```
+#### 3.2.4 Jenkins支持maven多模块项目(每个模块都是一个git仓库)多环境同时部署思想
+* 背景:
+```
+问: 什么情况下会不支持多环境同时部署?
+答: 众所周知, maven项目的仓库设置的只有一个, 当在同一台搭建jenkins的电脑部署生产环境和测试环境的时,
+    使用的是同一个本地仓库, 生产环境一般部署是master分支, 测试环境部署测试环境的branch, 在maven项目build
+    的过程中, 一般都需要install jar包到本地仓库, 以便于打包的时候能找到依赖. 试问, 同时install不同branch的
+    jar包, 但jar包的groupId、artifactId、version都没有改变, 那肯定会出问题呀.
+
+解决方案:
+  引入版本控制插件:
+  1. 在根项目pom文件中的build -> plugins标签中添加如下代码, 引入插件:
+    <plugin>
+      <groupId>org.codehaus.mojo</groupId>
+      <artifactId>versions-maven-plugin</artifactId>
+      <version>2.3</version>
+      <configuration>
+        <generateBackupPoms>false</generateBackupPoms>
+      </configuration>
+    </plugin>
+  2. 在每个环境中部署前执行命令
+    mvn versions:set -DnewVersion=版本号
+    该命令的含义是根项目的pom文件的version设置成上面的 "版本号"
+    同时会将其它模块依赖另一个模块的version号都更新成上述的 "版本号"
+    (Notice: 子模块不要添加自己的version, 要完全依赖父模块的version), 否则pom文件会乱.
+  3. 每一个模块打包的版本都指定好了, 随后直接install & package就行了。
+    注意: 最好是每一个环境都有一个对应的backend项目, 否则在部署qa环境的时候, 运行了更新版本号的命令, 
+    并且在install的过程中, 又需要同时部署生产环境, 那么此时又会重新设置每一个模块的版本号。
+    要解决这个问题则是每一个环境有一个对应的backend目录, 并对该banckend目录更新版本号进行打包
+  4. 打包完成后, 还要修改对应的制作镜像的Dockerfile文件, 因为要指定具体的目录拿具体打包好的jar包
+```
+
 ### 3.3 Shell脚本
 #### 3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作
+#### 3.3.2 ENV=${ENV:-"local"} 代码含义
+* 首先这是一个定义变量的过程, ${}里面的ENV是变量名接收值, 相当于springboot的@requestParam(value = 'a', defaultValue="string") String b 中的a, 用来接收参数,而后面的local是默认值, ```中间一定要加横线```所以在执行脚本时设置参数值是这样表示的:  ENV=test ./脚本名字那么此时脚本中的ENV变量就会变成test
+
 ### 3.4 Nginx
 #### 3.4.1 配置反向代理
 * 在server部分添加如下配置:
@@ -554,7 +761,7 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
 
 各细节可跟踪至该[repository](https://github.com/EugeneHuang9638/docker-nginx-basic-auth.git)
 
-#### 3.4.4 配置Https证书, 自持https访问.
+#### 3.4.4 配置Https证书, 支持https访问.
 
 ***
 
@@ -580,3 +787,18 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
 #### 4.9 查看linux各进程内存使用情况
 * top
 * 指定某个线程: top | grep 进程名
+#### 4.10 Linux 启动项目后台保留策略
+* 背景: 通常要在后台执行会加上 & 符号, 但这样不稳定, 也许你关闭终端后, 通过这样的方式运行的程序就会挂掉.
+* 目的: 要想脱离终端来执行程序的话应该使用 nohup命令, 三要素(nohup 运行的命令  & )
+* 示例: 示例是运行一个打包好的springboot项目(后台启动项目, 并使用dev环境的配置)
+        nohup java -jar test.jar --spring.profiles.active=dev --server.port=8888 & 
+#### 4.11 cp -r 命令的坑
+```
+在执行 cp -r 源文件夹  目标文件夹命令时,
+若目标文件夹中存在一个与源文件夹同名的文件夹的话, 那么它会将整个源文件夹copy到目标文件夹中同名文件夹的里面
+eg: cp -r /root/test /root/info/test  => 它会将/root/test copy到/root/info/test下, 
+    所以/root/info/test 里面会多一个test文件夹. 
+
+ps: 它并不是将/root/test文件夹中的内容copy到/root/info/test中, 若要实现此需求, 请执行
+    cp -r /root/test/* /root/info/test
+```
