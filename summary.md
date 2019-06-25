@@ -8,10 +8,12 @@
     - [1.1.4 backgroud设置背景图片样式顺序决定是否生效](#114-backgroud设置背景图片样式顺序决定是否生效)
     - [1.1.5 Vue在元素中要使用当前vue对象的属性作为图片路径显示在 background-image: url() css上解决办法:](#115-vue在元素中要使用当前vue对象的属性作为图片路径显示在-background-image-url-css上解决办法)
     - [1.1.6 div里面的内容如何垂直居中](#116-div里面的内容如何垂直居中)
+    - [1.1.7 RGBA](#117-rgba)
   - [1.2 Java Script](#12-java-script)
     - [1.2.1 Object.assign](#121-objectassign)
     - [1.2.2 前端js获取滚动条距离顶部的位置](#122-前端js获取滚动条距离顶部的位置)
     - [1.2.3 splice删除指定数组下标](#123-splice删除指定数组下标)
+    - [1.2.4 Object.keys(), Object.values()](#124-objectkeys-objectvalues)
   - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
     - [1.3.1 vue.js生命周期](#131-vuejs生命周期)
     - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-生命周期)
@@ -24,13 +26,23 @@
     - [1.3.9 Nuxt v-for嵌套v-if的坑](#139-nuxt-v-for嵌套v-if的坑)
     - [1.3.10 .native添加原生事件](#1310-native添加原生事件)
     - [1.3.11 nuxt.js重定向](#1311-nuxtjs重定向)
+    - [1.3.12 vue深度监听属性](#1312-vue深度监听属性)
+    - [1.3.13 vue脚手架3.0版本之前的路由配置](#1313-vue脚手架30版本之前的路由配置)
+    - [1.3.14 前端生成excel表格](#1314-前端生成excel表格)
   - [1.4 ElementUI](#14-elementui)
   - [1.5 npm](#15-npm)
     - [1.5.1 package.lock.json](#151-packagelockjson)
     - [1.5.2 package.json文件中的依赖](#152-packagejson文件中的依赖)
+    - [1.5.3 npm install指定版本依赖并保存至package.json](#153-npm-install指定版本依赖并保存至packagejson)
+    - [1.5.4 npm发布自己编写的组件库](#154-npm发布自己编写的组件库)
+  - [六. 修改package.json文件](#六-修改packagejson文件)
+  - [1.6 Html](#16-html)
+    - [1.6.1 手动设置ie浏览器以最新版本渲染页面](#161-手动设置ie浏览器以最新版本渲染页面)
 - [二. 后端](#二-后端)
   - [2.1 Java basic](#21-java-basic)
     - [2.1.1 Double引发的Null Pointer Exception](#211-double引发的null-pointer-exception)
+    - [2.1.2 强转类型前提](#212-强转类型前提)
+    - [2.1.3 基础数据类型相等的判断](#213-基础数据类型相等的判断)
   - [2.2 Spring Cloud](#22-spring-cloud)
     - [2.2.1 服务注册中心Eureka与服务的注册与发现](#221-服务注册中心eureka与服务的注册与发现)
     - [2.2.2 ApiGateWay](#222-apigateway)
@@ -38,14 +50,18 @@
     - [2.2.4 Swagger](#224-swagger)
     - [2.2.5 ServerConfig](#225-serverconfig)
   - [2.3 Spring Boot](#23-spring-boot)
+    - [2.3.1 @RequestParam 类型映射](#231-requestparam-类型映射)
+    - [2.4.1 @RequestMapping 方法映射关系](#241-requestmapping-方法映射关系)
   - [2.4 Mybatis](#24-mybatis)
     - [2.4.1 parameterType为int/long时, 参数为0的处理](#241-parametertype为intlong时-参数为0的处理)
+    - [2.4.2 $和#区别](#242-和区别)
   - [2.5 MySql](#25-mysql)
     - [2.5.1 export database/table command](#251-export-databasetable-command)
     - [2.5.2 import database/table command](#252-import-databasetable-command)
     - [2.5.3 mysql压缩版本()启动步骤](#253-mysql压缩版本启动步骤)
     - [2.5.5 存储过程](#255-存储过程)
     - [2.5.6 DML和DDL概念](#256-dml和ddl概念)
+    - [2.5.7 mysql连接数不够](#257-mysql连接数不够)
   - [2.6 Elasticsearch](#26-elasticsearch)
     - [2.6.1 linux构建es的坑](#261-linux构建es的坑)
   - [2.7 Redis(SpringBoot集成redis)](#27-redisspringboot集成redis)
@@ -144,6 +160,9 @@ transform: translateY(-50%);
 ```
 * 其实top: 50%, 已经是将该dom元素垂直居中了, 但是因为要内容居中, 所以需要Y轴移动元素内容高度的50%, 即transform: translateY(-50%)
 
+#### 1.1.7 RGBA
+* RGBA来标识颜色, 第四个参数可以增加透明度
+
 ### 1.2 Java Script
 #### 1.2.1 Object.assign
 * 使用方式: 
@@ -163,6 +182,9 @@ document.documentElment //获取的是html元素
 arr.splice(0, 1) // => 表示从下标为0开始删除一个元素,
 arr.splice(0, 1, 'test') // => 则对arr数组下标为0开始添加一个test元素
 ```
+
+#### 1.2.4 Object.keys(), Object.values()
+* 处理数组的结果, 前者会返回数组的每一个元素对应的下标, 后者会返回每一个元素的value
 
 ### 1.3 Vue.js/Nuxt.js
 #### 1.3.1 vue.js生命周期
@@ -311,6 +333,27 @@ Nuxt.js 在asyncData方法中使用context上下文的redirect重定向时,
 该方法有三个参数(statusCode, url, params)若只填一个url 则statusCode默认为302
 若要传参数(只支持params的参数, 即锚点参数, 若存在query参数的话 重定向会失败), params参数是一个对象, key, value的格式
 ```
+#### 1.3.12 vue深度监听属性
+```js
+watch: {
+  属性: {
+    //self: this,
+    handler: function(newValue, oldValue) {
+      console.log(newValue)
+    },
+    deep: true
+  }
+}
+```
+* 通常在pc端写table组件时会用到, 一般prop为数组时, 这个会常用。
+* 使用该方式对数组进行深度监听, 否则普通的监听数组内部数据进行改变时, 不会触发监听事件.
+注: 在深度监听方式中, 如果要在里面处理当前vue对象, 最好别使用箭头函数, 因为此时的this为undefined,
+    通常会添加self:this 属性来获取当前vue对象, 并在函数里面使用self来获取vue对象.
+
+#### 1.3.13 vue脚手架3.0版本之前的路由配置
+* vue router插件必须在src目录下(第一层)
+#### 1.3.14 前端生成excel表格
+Track to this [repository]()
 
 ### 1.4 ElementUI
 ### 1.5 npm
@@ -323,6 +366,56 @@ npm 5.6之后是以package.lock.json的版本为主, 5.1之前package.lock.json�
 后面使用的是^符号(eg: ^2.0.0)的话, 如果依赖包更新了 那么会下载最新的依赖,
 若确定是使用某个依赖包的话, 那么使用~符号  eg: ~2.0.0  则只会下载2.0.0版本的依赖
 ```
+#### 1.5.3 npm install指定版本依赖并保存至package.json
+* eg: 安装前端生成excel表的依赖 xlsx: 0.14.0
+```npm
+npm install --save xlsx@0.14.0
+npm install --save file-saver@2.0.0
+```
+
+#### 1.5.4 npm发布自己编写的组件库
+1. 使用vue3.0版本之前的脚手架, 搭建webpack-simple模板
+*  vue init webpack-simple export-excel-eug
+
+2. 修改webpack.config.js文件, 配置别名 '@': resolve('src')
+*  个人习惯, 习惯于使用@与根目录进行映射
+
+3. 撰写自定义组件
+4. 调用Vue.component api全局注册组件
+5. 修改webpack.config.js文件, 修改打包配置
+* output配置: 
+    1. 新增library="exportExcel"  -> // 模块名, 其他类库使用require的方式引用的原因就是配置了这个
+    2. 新增libraryTarget="umd" -> // libraryTarget会生成不同umd的代码,可以只是commonjs标准的，也可以是指amd标准的，也可以只是通过script标签引入的
+    3. 新增umdNamedDefine="true" -> // 会对 UMD 的构建过程中的 AMD 模块进行命名。否则就使用匿名的 define
+    4. 修改filename为exportExcel.js
+6. 修改package.json文件, 指定插件入口  
+   "private": false,  
+   "main": "dist/exportExcelEug.js",  
+7. 由于插件的指定路口在dist打包目录下, 所以先把包打好再发布
+
+```
+library：指定的就是你使用require时的模块名
+libraryTarget：
+  为了支持多种使用场景，我们需要选择合适的打包格式。常见的打包格式有 CMD、AMD、UMD，CMD只能在 Node 环境执行，AMD 只能在浏览器端执行，UMD 同时支持两种执行环境。显而易见，我们应该选择 UMD 格式。
+  有时我们想开发一个库，如lodash，underscore这些工具库，这些库既可以用commonjs和amd方式使用也可以用script方式引入。
+  这时候我们需要借助library和libraryTarget，我们只需要用ES6来编写代码，编译成通用的UMD就交给webpack了
+umdNamedDefine：会对 UMD 的构建过程中的 AMD 模块进行命名。否则就使用匿名的 define
+
+```
+
+使用webpack-simple 搭建的简单vue项目 发布组件时:
+  不可以使用export default class XXX {} 的方式, 打包时识别不了
+
+### 六. 修改package.json文件
+* "private": false   -> 需要发布, 因此需要将这个字段改为 false
+* "main": "dist/exportExcel.js", -> 这个指 import custom-ui 的时候它会去检索的路径
+
+### 1.6 Html
+#### 1.6.1 手动设置ie浏览器以最新版本渲染页面
+* 添加meta,使IE用最新版本渲染页面
+```html
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+```
 
 ***
 
@@ -333,6 +426,11 @@ npm 5.6之后是以package.lock.json的版本为主, 5.1之前package.lock.json�
 Double amount = null;
 amount += 123;  --> Null pointer exception
 ```
+#### 2.1.2 强转类型前提
+* Java不能直接使用(Long)的方式将integer类型强转成Long类型. 因为Integer和Long两个类没有继承关系。
+    ----->  只有存在继承关系的两个类才能使用括号的方式进行强转。
+#### 2.1.3 基础数据类型相等的判断
+* 最好使用包装类型并使用equals方法进行判断, 拿Integer和Long类型举例,在(-128 ~ 127)的范围内,是从缓存中取数据, 当不在这个范围内时, 每次都是创建新对象. 栈内存中存放对象引用地址不一致, 使用 == 来判断相等时, 当然不一致。
 ### 2.2 Spring Cloud
 #### 2.2.1 服务注册中心Eureka与服务的注册与发现
 #### 2.2.2 ApiGateWay
@@ -340,6 +438,14 @@ amount += 123;  --> Null pointer exception
 #### 2.2.4 Swagger
 #### 2.2.5 ServerConfig
 ### 2.3 Spring Boot
+#### 2.3.1 @RequestParam 类型映射
+|  后台定义类型 |  前台传数据格式 |
+| -------| ------ |
+|   数组类型   | value1, value2, value3   以逗号隔开 |
+|   List类型   |  [value1, value2, value3]  以数组的形式 |
+#### 2.4.1 @RequestMapping 方法映射关系
+* @RequestMapping(value="test")  -> 在启动项目时, 框架会自动映射成/test. 最好还是加上斜杠, 规范一些。
+
 ### 2.4 Mybatis
 #### 2.4.1 parameterType为int/long时, 参数为0的处理
 * 若传入的参数为0, mybatis会将它当成```空字符串```处理, 所以会查出name为空字符串的数据
@@ -351,6 +457,17 @@ amount += 123;  --> Null pointer exception
         WHERE name = #{parameter}
     ]]>
 </select>
+```
+
+#### 2.4.2 $和#区别
+* $会存在sql注入的风险, #不会。 因为$是将数据和sql语句一起编译的 而#是先编译sql语句再将数据绑定上去, 即跟原生jdbc的问号占位符一样(?, ?, ?....)
+* 所以通常在模糊模糊查找时会添加bind标签将需要模糊查找的key预先编译好, 再直接用#将bind定义的变量keywordWrapper进行筛选即可,。
+```XML
+<bind name="keywordWrapper" value="keyword + '%'"/>
+
+<![CDATA[
+  SELECT * FROM user WHERE name LIKE #{keywordWrapper}
+]]>
 ```
 
 ### 2.5 MySql
@@ -423,6 +540,24 @@ DELIMITER ;
 ```
 DDL(DATA DEFINITAION LANGUAGE 数据定义语言): 使用范围: 对database, table有操作 eg: ALTER DROP CREATE
 DML(DATA MANIPULATION LANGUAGE 数据操纵语言): 使用范围: 对数据的操作 update,create,insert,delete,存储过程, 视图等等
+```
+
+#### 2.5.7 mysql连接数不够
+* 背景: 当整个团队集体开发某个需求时, 通常会选择一个人的db作为服务器db, 此时容易造成数据库连接池不够
+解决方案:
+```mysql
+-- 查看数据库最大连接数
+SHOW variables LIKE '%max_connections%';
+
+* 方案1:
+-- 重新设置全局最大链接数变量
+SET GLOBAL max_connections=1024;
+
+但，这种方式在重启mysql服务时就会失效
+
+* 方案2:
+修改mysql配置文件my.cnf，在[mysqld]段中添加或修改max_connections值：
+max_connections=1024
 ```
 
 ### 2.6 Elasticsearch
