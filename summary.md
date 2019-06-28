@@ -29,20 +29,27 @@
     - [1.3.12 vue深度监听属性](#1312-vue深度监听属性)
     - [1.3.13 vue脚手架3.0版本之前的路由配置](#1313-vue脚手架30版本之前的路由配置)
     - [1.3.14 前端生成excel表格](#1314-前端生成excel表格)
+    - [1.3.15 限制输入字符的语句在linux中会失效](#1315-限制输入字符的语句在linux中会失效)
+    - [1.3.15 vue.js嵌套路由 子路由path的定义](#1315-vuejs嵌套路由-子路由path的定义)
   - [1.4 ElementUI](#14-elementui)
   - [1.5 npm](#15-npm)
     - [1.5.1 package.lock.json](#151-packagelockjson)
     - [1.5.2 package.json文件中的依赖](#152-packagejson文件中的依赖)
     - [1.5.3 npm install指定版本依赖并保存至package.json](#153-npm-install指定版本依赖并保存至packagejson)
-    - [1.5.4 npm发布自己编写的组件库](#154-npm发布自己编写的组件库)
-  - [六. 修改package.json文件](#六-修改packagejson文件)
+    - [1.5.4 npm发布自己编写的vue.js组件库](#154-npm发布自己编写的vuejs组件库)
   - [1.6 Html](#16-html)
     - [1.6.1 手动设置ie浏览器以最新版本渲染页面](#161-手动设置ie浏览器以最新版本渲染页面)
+  - [1.7 ES6语法](#17-es6语法)
+    - [1.7.1 export 和 export default的区别](#171-export-和-export-default的区别)
 - [二. 后端](#二-后端)
   - [2.1 Java basic](#21-java-basic)
     - [2.1.1 Double引发的Null Pointer Exception](#211-double引发的null-pointer-exception)
     - [2.1.2 强转类型前提](#212-强转类型前提)
     - [2.1.3 基础数据类型相等的判断](#213-基础数据类型相等的判断)
+    - [2.1.4 Split方法](#214-split方法)
+    - [2.1.5 异常中try, finally, catch中return的顺序](#215-异常中try-finally-catch中return的顺序)
+    - [2.1.6 Servlet中没有暴露出无参构造器(手动编写了带参构造器)](#216-servlet中没有暴露出无参构造器手动编写了带参构造器)
+    - [2.1.7 根据oss url获取远程图片, 并转成base64](#217-根据oss-url获取远程图片-并转成base64)
   - [2.2 Spring Cloud](#22-spring-cloud)
     - [2.2.1 服务注册中心Eureka与服务的注册与发现](#221-服务注册中心eureka与服务的注册与发现)
     - [2.2.2 ApiGateWay](#222-apigateway)
@@ -51,7 +58,11 @@
     - [2.2.5 ServerConfig](#225-serverconfig)
   - [2.3 Spring Boot](#23-spring-boot)
     - [2.3.1 @RequestParam 类型映射](#231-requestparam-类型映射)
-    - [2.4.1 @RequestMapping 方法映射关系](#241-requestmapping-方法映射关系)
+    - [2.3.2 @RequestMapping 方法映射关系](#232-requestmapping-方法映射关系)
+    - [2.3.3 @RequestBody注解接收Post请求ContentType为application/x-www-form-urlencoded格式的数据](#233-requestbody注解接收post请求contenttype为applicationx-www-form-urlencoded格式的数据)
+    - [2.3.4 @RequestMapping支持多种请求方法](#234-requestmapping支持多种请求方法)
+    - [2.3.5 @RequestMapping指定request和response的contentType](#235-requestmapping指定request和response的contenttype)
+    - [2.3.6 SpringBoot使用对象来接收query参数,](#236-springboot使用对象来接收query参数)
   - [2.4 Mybatis](#24-mybatis)
     - [2.4.1 parameterType为int/long时, 参数为0的处理](#241-parametertype为intlong时-参数为0的处理)
     - [2.4.2 $和#区别](#242-和区别)
@@ -70,6 +81,7 @@
     - [2.8.2 maven profiles集成springboot build多环境](#282-maven-profiles集成springboot-build多环境)
     - [2.8.3 maven pom文件scope解析](#283-maven-pom文件scope解析)
     - [2.8.4 maven项目打包类型](#284-maven项目打包类型)
+    - [2.8.5 maven代码混淆插件导致spring 创建的bean找不到类型](#285-maven代码混淆插件导致spring-创建的bean找不到类型)
   - [2.9 Git](#29-git)
     - [2.9.1 回退版本](#291-回退版本)
     - [2.9.2 查看分支树](#292-查看分支树)
@@ -89,32 +101,42 @@
     - [3.1.3 使用ssh远程执行命令运行容器](#313-使用ssh远程执行命令运行容器)
     - [3.1.4 挂载宿主机目录](#314-挂载宿主机目录)
     - [3.1.5 ADD命令的坑](#315-add命令的坑)
-    - [3.1.6 Dockerfile常见命令解析:](#316-dockerfile常见命令解析)
+    - [3.1.6 Dockerfile常见命令解析](#316-dockerfile常见命令解析)
+    - [3.1.7 指定docker 容器的时间参照物](#317-指定docker-容器的时间参照物)
   - [3.2 Jenkins](#32-jenkins)
     - [3.2.1 自动化部署maven项目](#321-自动化部署maven项目)
     - [3.2.2 多job部署, job间传值](#322-多job部署-job间传值)
     - [3.2.3 linux不同用户运行jenkins.war](#323-linux不同用户运行jenkinswar)
     - [3.2.4 Jenkins支持maven多模块项目(每个模块都是一个git仓库)多环境同时部署思想](#324-jenkins支持maven多模块项目每个模块都是一个git仓库多环境同时部署思想)
+    - [3.2.5 jenkins multijob build多模块(每个模块都是一个git仓库)](#325-jenkins-multijob-build多模块每个模块都是一个git仓库)
+    - [3.2.6 jenkins Multijob 参数传递规则:](#326-jenkins-multijob-参数传递规则)
   - [3.3 Shell脚本](#33-shell脚本)
     - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-自定义shell脚本-完成maven多项目自动拉取远程仓库代码操作)
     - [3.3.2 ENV=${ENV:-"local"} 代码含义](#332-envenv-local-代码含义)
+    - [3.3.3 ssh执行远程命令awk命令无法执行的问题](#333-ssh执行远程命令awk命令无法执行的问题)
   - [3.4 Nginx](#34-nginx)
     - [3.4.1 配置反向代理](#341-配置反向代理)
     - [3.4.2 配置多个vue.js单页面项目](#342-配置多个vuejs单页面项目)
     - [3.4.3 docker化basic auth(可配)](#343-docker化basic-auth可配)
     - [3.4.4 配置Https证书, 支持https访问.](#344-配置https证书-支持https访问)
-  - [4. Linux常用命令(常忘)](#4-linux常用命令常忘)
-    - [4.1 给文件添加可执行权限](#41-给文件添加可执行权限)
-    - [4.2 删除当前文件夹内所有内容](#42-删除当前文件夹内所有内容)
-    - [4.3 压缩当前文件夹为zip包](#43-压缩当前文件夹为zip包)
-    - [4.4 解压缩zip压缩包到当前目录](#44-解压缩zip压缩包到当前目录)
-    - [4.5 查看某个文件的大小](#45-查看某个文件的大小)
-    - [4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#46-列出文件夹下面第一级每个文件的大小包括文件夹和文件)
-    - [4.7 查找文件命令](#47-查找文件命令)
-    - [4.8 查找某个端口被占用](#48-查找某个端口被占用)
-    - [4.9 查看linux各进程内存使用情况](#49-查看linux各进程内存使用情况)
-    - [4.10 Linux 启动项目后台保留策略](#410-linux-启动项目后台保留策略)
-    - [4.11 cp -r 命令的坑](#411-cp--r-命令的坑)
+- [四. Linux](#四-linux)
+  - [4.1 常用命令(常忘)](#41-常用命令常忘)
+    - [4.1.1 给文件添加可执行权限](#411-给文件添加可执行权限)
+    - [4.1.2 删除当前文件夹内所有内容](#412-删除当前文件夹内所有内容)
+    - [4.1.3 压缩当前文件夹为zip包](#413-压缩当前文件夹为zip包)
+    - [4.1.4 解压缩zip压缩包到当前目录](#414-解压缩zip压缩包到当前目录)
+    - [4.1.5 查看某个文件的大小](#415-查看某个文件的大小)
+    - [4.1.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#416-列出文件夹下面第一级每个文件的大小包括文件夹和文件)
+    - [4.1.7 查找文件命令](#417-查找文件命令)
+    - [4.1.8 查找某个端口被占用](#418-查找某个端口被占用)
+    - [4.1.9 查看linux各进程内存使用情况](#419-查看linux各进程内存使用情况)
+    - [4.1.10 Linux 启动项目后台保留策略](#4110-linux-启动项目后台保留策略)
+    - [4.1.11 cp -r 命令的坑](#4111-cp--r-命令的坑)
+- [五. Http](#五-http)
+  - [5.1 ContentType](#51-contenttype)
+- [六. IDEA](#六-idea)
+  - [6.1 快捷键](#61-快捷键)
+    - [6.1.1 查看接口中某个方法的实现类](#611-查看接口中某个方法的实现类)
 
 <!-- /TOC -->
 
@@ -353,7 +375,16 @@ watch: {
 #### 1.3.13 vue脚手架3.0版本之前的路由配置
 * vue router插件必须在src目录下(第一层)
 #### 1.3.14 前端生成excel表格
-Track to this [repository]()
+npm插件包: Track to this [plug](https://www.npmjs.com/package/export-excel-eug)
+插件包源码: Track to this [repository](https://github.com/EugeneHuang9638/export-excel-eug)
+测试包: Track to this [test repository](https://github.com/EugeneHuang9638/test-export-excel-eug)
+#### 1.3.15 限制输入字符的语句在linux中会失效
+* 使用 return (/[\d]/.test(String.fromCharCode(ev.keyCode || ev.which))) || ev.which === 8 的方式限制输入字符, 在window环境上是可行的, 但是在linux系统下会失效
+#### 1.3.15 vue.js嵌套路由 子路由path的定义
+* vue.js 嵌套路由 chidren中的path不需要加斜杠(/)
+  ```
+    eg: 
+  ```
 
 ### 1.4 ElementUI
 ### 1.5 npm
@@ -373,42 +404,52 @@ npm install --save xlsx@0.14.0
 npm install --save file-saver@2.0.0
 ```
 
-#### 1.5.4 npm发布自己编写的组件库
+#### 1.5.4 npm发布自己编写的vue.js组件库
 1. 使用vue3.0版本之前的脚手架, 搭建webpack-simple模板
-*  vue init webpack-simple export-excel-eug
-
+   ```
+      vue init webpack-simple export-excel-eug
+   ```
 2. 修改webpack.config.js文件, 配置别名 '@': resolve('src')
-*  个人习惯, 习惯于使用@与根目录进行映射
-
+   ```
+    个人习惯, 习惯于使用@与根目录进行映射
+   ```
 3. 撰写自定义组件
 4. 调用Vue.component api全局注册组件
 5. 修改webpack.config.js文件, 修改打包配置
-* output配置: 
-    1. 新增library="exportExcel"  -> // 模块名, 其他类库使用require的方式引用的原因就是配置了这个
-    2. 新增libraryTarget="umd" -> // libraryTarget会生成不同umd的代码,可以只是commonjs标准的，也可以是指amd标准的，也可以只是通过script标签引入的
-    3. 新增umdNamedDefine="true" -> // 会对 UMD 的构建过程中的 AMD 模块进行命名。否则就使用匿名的 define
-    4. 修改filename为exportExcel.js
+   ```
+    * output配置: 
+      1. 新增library="exportExcel"  -> // 模块名, 其他类库使用require的方式引用的原因就是配置了这个
+      2. 新增libraryTarget="umd" -> // libraryTarget会生成不同umd的代码,可以只是commonjs标准的，也可以是指amd标准的，也可以只是通过script标签引入的
+      3. 新增umdNamedDefine="true" -> // 会对 UMD 的构建过程中的 AMD 模块进行命名。否则就使用匿名的 define
+      4. 修改filename为exportExcel.js
+    ```
 6. 修改package.json文件, 指定插件入口  
-   "private": false,  
-   "main": "dist/exportExcelEug.js",  
+   ```
+      "private": false,  -> 需要发布, 因此需要将这个字段改为 false
+      "main": "dist/exportExcelEug.js",  -> 当在第三方使用类库, 使用 import ExportExcelEug from 'export-excel-eug'时, 会根据插件的package.json的main入口找文件
+   ```
+   ```
+    library：指定的就是你使用require时的模块名
+    libraryTarget：
+      为了支持多种使用场景，我们需要选择合适的打包格式。常见的打包格式有 CMD、AMD、UMD，CMD只能在 Node 环境执行，AMD 只能在浏览器端执行，UMD 同时支持两种执行环境。显而易见，我们应该选择 UMD 格式。
+      有时我们想开发一个库，如lodash，underscore这些工具库，这些库既可以用commonjs和amd方式使用也可以用script方式引入。
+      这时候我们需要借助library和libraryTarget，我们只需要用ES6来编写代码，编译成通用的UMD就交给webpack了
+    umdNamedDefine：会对 UMD 的构建过程中的 AMD 模块进行命名。否则就使用匿名的 define
+   ```
 7. 由于插件的指定路口在dist打包目录下, 所以先把包打好再发布
+8. 遇到的坑
+   |  错误  |  原因  |
+   | ----   |  ---- |
+   |no_perms Private mode enable, only admin can publish this module| 默认镜像非官方的, 需要重新设置.命令: npm config set registry http://registry.npmjs.org　|
+   |npm publish failed put 500 unexpected status code 401| 没有登录，需要登录: npm login 即可|
+   |npm ERR! you do not have permission to publish “your module name”. Are you logged in as the correct user?| 包名被占用, 需要重新命名. 命名之前最好先去npm官网查看包名是否被占用|
+   | You cannot publish over the previously published versions | 每次发布时需要更新版本, 修改package.json文件的version字段即可.|
+   | npm publish时经常报403 | 可以确认下注册的账号是否在邮箱中验证完毕 |
+9. 发布包的一句核心话就是: 将所有的插件(插件存在install方法)export出去, 并在使用组件项目入口使用Vue.use(插件)的方式   
+   (Vue.use方法时会触发插件的install方法)生效.
 
-```
-library：指定的就是你使用require时的模块名
-libraryTarget：
-  为了支持多种使用场景，我们需要选择合适的打包格式。常见的打包格式有 CMD、AMD、UMD，CMD只能在 Node 环境执行，AMD 只能在浏览器端执行，UMD 同时支持两种执行环境。显而易见，我们应该选择 UMD 格式。
-  有时我们想开发一个库，如lodash，underscore这些工具库，这些库既可以用commonjs和amd方式使用也可以用script方式引入。
-  这时候我们需要借助library和libraryTarget，我们只需要用ES6来编写代码，编译成通用的UMD就交给webpack了
-umdNamedDefine：会对 UMD 的构建过程中的 AMD 模块进行命名。否则就使用匿名的 define
+   [附带详细教程](https://www.imooc.com/article/19691)
 
-```
-
-使用webpack-simple 搭建的简单vue项目 发布组件时:
-  不可以使用export default class XXX {} 的方式, 打包时识别不了
-
-### 六. 修改package.json文件
-* "private": false   -> 需要发布, 因此需要将这个字段改为 false
-* "main": "dist/exportExcel.js", -> 这个指 import custom-ui 的时候它会去检索的路径
 
 ### 1.6 Html
 #### 1.6.1 手动设置ie浏览器以最新版本渲染页面
@@ -417,6 +458,35 @@ umdNamedDefine：会对 UMD 的构建过程中的 AMD 模块进行命名。否�
 <meta http-equiv="X-UA-Compatible" content="IE=Edge">
 ```
 
+### 1.7 ES6语法
+#### 1.7.1 export 和 export default的区别
+1. 首先, ES6中存在多模块的概念, 相当于java中的pacakge, 在使用它的时候需要import,  
+   但是它不同与java的package的是, 它需要手动export出去, 即将包暴露出去
+2. export default 只能暴露出一个接口.
+   eg: xxx.js文件
+   export default class xxx {
+     static a = 'attribute'
+     static f = () => {console.log('f')}
+   } 
+   xxx中包含许多属性和方法, 且需要static修饰.
+   
+   使用时:
+     import xxx from 'xxx文件的路径'
+     获取a属性: xxx.a
+     调用f方法: xxx.f()
+3. export 通常是可以暴露多个接口, 但是在import时, 需要加上 {} 来import指定的接口
+   eg: xxx.js文件:
+   const a = 'attribute'
+   const f = () => {console.log('f')}
+   export {
+     a,
+     f
+   }
+
+   使用时:
+     获取a属性: import { a } from 'xxx文件路径'
+     获取f方法: import { f } from 'xxx文件路径'
+     同时获取a属性和f方法: import { a, f } from 'xxx文件路径'
 ***
 
 ## 二. 后端
@@ -431,6 +501,34 @@ amount += 123;  --> Null pointer exception
     ----->  只有存在继承关系的两个类才能使用括号的方式进行强转。
 #### 2.1.3 基础数据类型相等的判断
 * 最好使用包装类型并使用equals方法进行判断, 拿Integer和Long类型举例,在(-128 ~ 127)的范围内,是从缓存中取数据, 当不在这个范围内时, 每次都是创建新对象. 栈内存中存放对象引用地址不一致, 使用 == 来判断相等时, 当然不一致。
+#### 2.1.4 Split方法
+* java split方法, 这种字符串切割 "a, b, c," 若单独的使用split(",")的方式  
+  那么最后的数组长度为3而不是4, 因为这会调用split一个参数的重载方法, 
+  可以指定长度 split(",", 4) 则指定长度为4
+#### 2.1.5 异常中try, finally, catch中return的顺序
+* 前提: 程序抛了异常, 并且try catch住了.
+1. 在catch中有return,finally中无return:  
+   会先执行catch中的所有语句, 包括return后面的逻辑, 执行完之后不会立刻return, 而是去找有没有finally,  
+   如果有则执行finally的语句, 再返回到catch中的return
+2. catch和finally中都有return:  
+   会先执行catch中的所有语句, 包括return后面的逻辑, 执行完之后不会立刻return, 再进finally, 此时发现  
+   finally中有return, 那么就会走finally中的return逻辑, 从而catch中的return失效了, 即出口在finally了
+#### 2.1.6 Servlet中没有暴露出无参构造器(手动编写了带参构造器)
+* 访问时会报500, 因为系统会采用反射的机制调用无参构造器初始化当前servlet
+#### 2.1.7 根据oss url获取远程图片, 并转成base64
+1. 使用ossClient的getObject方法获取图片的输入流
+2. 使用1024字节长度的方式, 读取输入流的信息, 并同时写进ByteArrayOutputStream输出流
+    ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+    int len = 0;
+    while ((len = ossObject.getObjectContent().read(buffer)) != -1) {
+        outStream.write(buffer, 0, len);
+    }
+3. 再将输出流转成byte数组
+	    outStream.toByteArray()
+4. 使用jdk自带的Base64 encode编码方法, 将byte数组转成base64
+
+* 使用字节限制每次读取的长度, 使用while循环保证能读取整个流
+
 ### 2.2 Spring Cloud
 #### 2.2.1 服务注册中心Eureka与服务的注册与发现
 #### 2.2.2 ApiGateWay
@@ -443,8 +541,31 @@ amount += 123;  --> Null pointer exception
 | -------| ------ |
 |   数组类型   | value1, value2, value3   以逗号隔开 |
 |   List类型   |  [value1, value2, value3]  以数组的形式 |
-#### 2.4.1 @RequestMapping 方法映射关系
+#### 2.3.2 @RequestMapping 方法映射关系
 * @RequestMapping(value="test")  -> 在启动项目时, 框架会自动映射成/test. 最好还是加上斜杠, 规范一些。
+
+#### 2.3.3 @RequestBody注解接收Post请求ContentType为application/x-www-form-urlencoded格式的数据
+* 在通常的前后端分离项目中, 一般在前端框架使用的异步请求框架都会全局设置ContentType为application/json.
+  导致在接触第三方jar包回调时遇到不同的ContentType不知如何处理
+  ```
+    在SpringBoot中的@RequestBody底层只有FormHttpMessageConverter支持解析application/x-www-form-urlencoded这种格式,
+    但它只能将请求体中的内容转成MultiValueMap对象。
+  ```
+#### 2.3.4 @RequestMapping支持多种请求方法
+* 注解中存在method属性, 是一个数组, 可以支持多种请求方式
+  eg: @RequestMapping(
+            method = {RequestMethod.POST, RequestMethod.GET},
+            value = "/user-mapping")
+#### 2.3.5 @RequestMapping指定request和response的contentType
+* 注解中存在consumes和produces注解属性
+  前者指定request的ContentType, 后者指定response的ContentType, 属性都为数组, 支持多种类型
+  eg: @PostMapping(
+            value = "/callback",
+            consumes = {MediaType.APPLICATION_FORM_URLENCODED_VALUE + ";charset=UTF-8"},
+            produces = {MediaType.APPLICATION_FORM_URLENCODED_VALUE + ";charset=UTF-8"})
+      指定请求和响应的ContentType为application/x-www-form-urlencoded;charset=UTF-8 的方式
+#### 2.3.6 SpringBoot使用对象来接收query参数, 
+* 不需要@RequestParam注解, 直接添加对象类型的参数即可.
 
 ### 2.4 Mybatis
 #### 2.4.1 parameterType为int/long时, 参数为0的处理
@@ -669,6 +790,14 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
 ```
 * maven父项目指定了version版本号后, 在依赖的子项目中,加入parent标签, 并将父模块的groupId、artifactId、version、relativePath指定后, 若子模块没有指定版本号, 则会继承父类的版本号. 若指定了, 则使用自己的, 否则使用父类的
 
+#### 2.8.5 maven代码混淆插件导致spring 创建的bean找不到类型
+* 后台代码使用maven build代码混淆后, 最好是在spring bean 容器创建bean的时候指定名称, 并在注入时使用同样的名称,  
+  尤其是配置类, 在为配置类创建bean时指定bean的name(eg: @Componet(value="test")), 在使用  
+  @Resource注解时要指定name为test(eg: @Resource(name="test")),  
+  否则可能会遇到这种情况: Bean named 'XXX' is expected to be of type 'TTT' but was actually of type 'TTT'
+
+  若使用@Autowired注入属性, 不会出现上述问题
+
 ### 2.9 Git
 #### 2.9.1 回退版本
 * git reset --hard HEAD~N  或  git reset --hard commitId~
@@ -783,7 +912,7 @@ eg: mv/(cp -r) ./test /root/test2  命令会将test整个文件夹放到 /root/t
 但是 ADD命令是将 ./test文件夹下面的所有东西 放到/root/test2文件夹下 
 相当于 ```cp -r ./test/* /root/tes2```
 
-#### 3.1.6 Dockerfile常见命令解析:
+#### 3.1.6 Dockerfile常见命令解析
 |  命令  |  描述  |  示例  |   注意事项  |
 |  ---- | ------ | ------ | ---------- |
 |   FROM     |    指定基础镜像   |    FROM <镜像>:[TAG]     |     无    |
@@ -794,6 +923,18 @@ eg: mv/(cp -r) ./test /root/test2  命令会将test整个文件夹放到 /root/t
 |     ENV    |   指定环境变量, ENV <key>=<value> 或 ENV key value |  ENV JAVA_HOME /usr/local/jdk 、 ENV PATH $PATH:$JAVA_HOME/bin/ | 无 |
 |    RUN     |   后面接shell脚本的命令, 会按照shell脚本的格式解析  |   RUN echo 'Hello docker'  |  无
 |    CMD     |   后面接shell脚本命令, 与RUN不同的是, 该CMD后面接的命令是在docker中执行的 | 无 | 无
+#### 3.1.7 指定docker 容器的时间参照物
+* 背景: 在前后端分离的项目中, 难以避免在前端使用new Date()函数, 该函数获取的是当前电脑的时间, 
+        加入当前电脑是UTC标准时间, 那么就会比我们正常的中国时间少8个小时。  
+        所以, 根据这种情况, 会衍生出一种case: 就是在本地显示的时间是好的, 但是一上docker化的  
+        dev或者qa或者生产环境的时候就会出现少了8个小时, 原因是dev、qa、生产环境是将nginx服务  
+        器放在docker里, 会根据docker的时间区来获取时间戳的年月日, 进而出现本地环境和dev、qa、  
+        生产环境出现不一样的情况
+* 解决方案: (设置容器中的时间与当地的保持一致即可)
+        在制作docker的Dockerfile文件添加如下配置:
+          ENV TZ=Asia/Shanghai
+          RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo '$TZ' > /etc/timezone
+
 
 ### 3.2 Jenkins
 #### 3.2.1 自动化部署maven项目
@@ -835,11 +976,36 @@ linux若分别以普通user启动jenkins.war, 那么会在/home/user/.jenkins/ �
     要解决这个问题则是每一个环境有一个对应的backend目录, 并对该banckend目录更新版本号进行打包
   4. 打包完成后, 还要修改对应的制作镜像的Dockerfile文件, 因为要指定具体的目录拿具体打包好的jar包
 ```
+#### 3.2.5 jenkins multijob build多模块(每个模块都是一个git仓库)
+* 背景: 在多模块的springboot项目中, 可能会存在项目中统一以来的common类库(自己编写的), 在改common类库
+        会添加许多common的配置, eg: jdbc, log, mybatis mapping扫描包, mybatis别名配置等等. 所以
+        在模块打包时, 需要保证common的类库已经存在与maven 本地仓库了, 此时multijob的作用就体现了出来.
+* multijob: multijob是一个插件, 它可以控制jenkins job的执行顺序, 串行还是并行.
+* 实现步骤:
+    1. 建立一个Multijob pipeline(外层, 主要是一个壳子, 该途径可以让job之间串行或者并行) 参数化构建.  
+       添加参数, 一般都是branch name, 这样就能指定拉去哪个环境的代码了
+    2. 在ADD BUILD STEP TAB下添加一些阶段(phase)性的job, 可以设置串行或者并行
+       串行即使用队列(sequence)的方式, 并将触发机制设置成successful
+       并行则使用并列(parallel)的方式, 并将触发机制设置成always
+       即在这可以设置一些job的执行顺序, 这样就可以解决一些项目依赖与另一个项目先启动的问题,
+       eg: 要先启动eureka再启动其他服务, 因为其他服务要往eureka注册
+#### 3.2.6 jenkins Multijob 参数传递规则:
+1. 通过build step 为downstream job phase的传递规则downstream job 参数名必须与upstream job定义的参数名一致,  
+   这样在upstream job的multijob触发downstream job phase时, downstream job才能接收到参数.
+2. 通过post-build-action为trigger parameterized build on other projects的传递规则  
+   通过设置parameters type为predefined paremters的方式, 以key=value的方式定义传递参数,  
+   ps: 要获取upstream job传递的参数或者当前job自定义的参数时要使用${key}的方式
+
 
 ### 3.3 Shell脚本
 #### 3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作
 #### 3.3.2 ENV=${ENV:-"local"} 代码含义
 * 首先这是一个定义变量的过程, ${}里面的ENV是变量名接收值, 相当于springboot的@requestParam(value = 'a', defaultValue="string") String b 中的a, 用来接收参数,而后面的local是默认值, ```中间一定要加横线```所以在执行脚本时设置参数值是这样表示的:  ENV=test ./脚本名字那么此时脚本中的ENV变量就会变成test
+#### 3.3.3 ssh执行远程命令awk命令无法执行的问题
+* 使用双引号将整个命令包括起来, 使用单引号将awk后面的表达式括起来, 并在$x前添加转义符(\)
+  eg: ssh -i xxxx.pem root@100.20.33.190 "docker ps -a | grep vue-docker-v1 | awk '{print \$1}'"
+  命令解析: 将docker信息包含vue-docker-v1的容器输出第一个参数(containerId), 
+           这么做的原因通常是在部署时, 需要停止容器再重新打镜像.
 
 ### 3.4 Nginx
 #### 3.4.1 配置反向代理
@@ -928,34 +1094,35 @@ eg: 在vue脚手架3.0版本之前, 初始化项目并采用[默认build的方�
 
 ***
 
-### 4. Linux常用命令(常忘)
-#### 4.1 给文件添加可执行权限
+## 四. Linux
+### 4.1 常用命令(常忘)
+#### 4.1.1 给文件添加可执行权限
 * eg: chmod +x build.sh
-#### 4.2 删除当前文件夹内所有内容
+#### 4.1.2 删除当前文件夹内所有内容
 * rm -r *
-#### 4.3 压缩当前文件夹为zip包
+#### 4.1.3 压缩当前文件夹为zip包
 * zip -r target.zip ./
-#### 4.4 解压缩zip压缩包到当前目录
+#### 4.1.4 解压缩zip压缩包到当前目录
 * unzip target.zip -d ./  或  unzip target.zip
-#### 4.5 查看某个文件的大小
+#### 4.1.5 查看某个文件的大小
 * du -h 文件名
-#### 4.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)
+#### 4.1.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)
 * du -ah --max-depth=1 文件夹名
-#### 4.7 查找文件命令
+#### 4.1.7 查找文件命令
 * 基本: find / -name '文件名
 * 通配符: find / -name '*.conf*'
-#### 4.8 查找某个端口被占用
+#### 4.1.8 查找某个端口被占用
 * ps -ef | grep 80
 * netstat  -anp | grep 80
-#### 4.9 查看linux各进程内存使用情况
+#### 4.1.9 查看linux各进程内存使用情况
 * top
 * 指定某个线程: top | grep 进程名
-#### 4.10 Linux 启动项目后台保留策略
+#### 4.1.10 Linux 启动项目后台保留策略
 * 背景: 通常要在后台执行会加上 & 符号, 但这样不稳定, 也许你关闭终端后, 通过这样的方式运行的程序就会挂掉.
 * 目的: 要想脱离终端来执行程序的话应该使用 nohup命令, 三要素(nohup 运行的命令  & )
-* 示例: 示例是运行一个打包好的springboot项目(后台启动项目, 并使用dev环境的配置)
+* 示例: 示例是运行一个打包好的springboot项目(后台启动项目, 并使用dev环境的配置)  
         nohup java -jar test.jar --spring.profiles.active=dev --server.port=8888 & 
-#### 4.11 cp -r 命令的坑
+#### 4.1.11 cp -r 命令的坑
 ```
 在执行 cp -r 源文件夹  目标文件夹命令时,
 若目标文件夹中存在一个与源文件夹同名的文件夹的话, 那么它会将整个源文件夹copy到目标文件夹中同名文件夹的里面
@@ -965,3 +1132,24 @@ eg: cp -r /root/test /root/info/test  => 它会将/root/test copy到/root/info/t
 ps: 它并不是将/root/test文件夹中的内容copy到/root/info/test中, 若要实现此需求, 请执行
     cp -r /root/test/* /root/info/test
 ```
+
+## 五. Http
+### 5.1 ContentType
+* ContentType存在的意义:
+  在互联网中有成百上千种不同的数据类型, 它用来定义数据类型的格式.
+* 在请求头中指定ContentType的意义:
+  告诉服务器使用什么格式以及编码来解析请求中的消息
+  eg: Content-Type: application/json;charset:utf-8;
+* 常用的ContentType类型:
+  ```t
+    1. application/x-www-form-urlencoded
+       这种类型是将请求参数url编码后, 放到请求体中, 通常用于表单的提交. 通常会在后面添加 ;charset:utf-8 保证中文不乱码  
+    2. application/json
+       使用这个类型，需要参数本身就是json格式的数据，参数会被直接放到请求实体里，不进行任何处理。服务端/客户端会按json格  
+       式解析数据（约定好的情况下）get请求下会将key-value解析出来，放到URL的参数里面
+  ```
+
+## 六. IDEA
+### 6.1 快捷键
+#### 6.1.1 查看接口中某个方法的实现类
+* Ctrl + Alt + b
