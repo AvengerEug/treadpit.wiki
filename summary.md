@@ -439,13 +439,13 @@ npm install --save file-saver@2.0.0
 7. 由于插件的指定路口在dist打包目录下, 所以先把包打好再发布
 8. 遇到的坑
 
-  |  错误  |  原因  |
-  | ----   |  ---- |
-  | no_perms Private mode enable, only admin can publish this module | 默认镜像非官方的, 需要重新设置.命令: npm config set registry http://registry.npmjs.org　|  
-  | npm publish failed put 500 unexpected status code 401 | 没有登录，需要登录: npm login 即可|  
-  | npm ERR! you do not have permission to publish “your module name”. Are you logged in as the correct user? | 包名被占用, 需要重新命名. 命名之前最好先去npm官网查看包名是否被占用 |  
-  | You cannot publish over the previously published versions | 每次发布时需要更新版本, 修改package.json文件的version字段即可.| 
-  | npm publish时经常报403 | 可以确认下注册的账号是否在邮箱中验证完毕 |
+    |  错误  |  原因  |
+    | ----   |  ---- |
+    | no_perms Private mode enable, only admin can publish this module | 默认镜像非官方的, 需要重新设置.命令: npm config set registry http://registry.npmjs.org　|  
+    | npm publish failed put 500 unexpected status code 401 | 没有登录，需要登录: npm login 即可|  
+    | npm ERR! you do not have permission to publish “your module name”. Are you logged in as the correct user? | 包名被占用, 需要重新命名. 命名之前最好先去npm官网查看包名是否被占用 |  
+    | You cannot publish over the previously published versions | 每次发布时需要更新版本, 修改package.json文件的version字段即可.| 
+    | npm publish时经常报403 | 可以确认下注册的账号是否在邮箱中验证完毕 |
 9. 发布包的一句核心话就是: 将所有的插件(插件存在install方法)export出去, 并在使用组件项目入口使用Vue.use(插件)的方式   
    (Vue.use方法时会触发插件的install方法)生效.
 
