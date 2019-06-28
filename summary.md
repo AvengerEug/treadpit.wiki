@@ -509,21 +509,23 @@ amount += 123;  --> Null pointer exception
 #### 2.1.5 异常中try, finally, catch中return的顺序
 * 前提: 程序抛了异常, 并且try catch住了.
 1. 在catch中有return,finally中无return:  
-   会先执行catch中的所有语句, 包括return后面的逻辑, 执行完之后不会立刻return, 而是去找有没有finally,  
+   会先执行catch中的所有语句, 包括return后面的逻辑, 执行完之后不会立刻return, 而是去找有没有finally,
    如果有则执行finally的语句, 再返回到catch中的return
 2. catch和finally中都有return:  
-   会先执行catch中的所有语句, 包括return后面的逻辑, 执行完之后不会立刻return, 再进finally, 此时发现  
+   会先执行catch中的所有语句, 包括return后面的逻辑, 执行完之后不会立刻return, 再进finally, 此时发现
    finally中有return, 那么就会走finally中的return逻辑, 从而catch中的return失效了, 即出口在finally了
 #### 2.1.6 Servlet中没有暴露出无参构造器(手动编写了带参构造器)
 * 访问时会报500, 因为系统会采用反射的机制调用无参构造器初始化当前servlet
 #### 2.1.7 根据oss url获取远程图片, 并转成base64
 1. 使用ossClient的getObject方法获取图片的输入流
 2. 使用1024字节长度的方式, 读取输入流的信息, 并同时写进ByteArrayOutputStream输出流
-    ByteArrayOutputStream outStream = new ByteArrayOutputStream();
-    int len = 0;
-    while ((len = ossObject.getObjectContent().read(buffer)) != -1) {
-        outStream.write(buffer, 0, len);
-    }
+     ``` java
+        ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+        int len = 0;
+        while ((len = ossObject.getObjectContent().read(buffer)) != -1) {
+            outStream.write(buffer, 0, len);
+        }
+     ```
 3. 再将输出流转成byte数组
 	    outStream.toByteArray()
 4. 使用jdk自带的Base64 encode编码方法, 将byte数组转成base64
@@ -554,19 +556,25 @@ amount += 123;  --> Null pointer exception
   ```
 #### 2.3.4 @RequestMapping支持多种请求方法
 * 注解中存在method属性, 是一个数组, 可以支持多种请求方式
-  eg: @RequestMapping(
-            method = {RequestMethod.POST, RequestMethod.GET},
-            value = "/user-mapping")
+    ```java
+    eg: @RequestMapping(
+              method = {RequestMethod.POST, RequestMethod.GET},
+              value = "/user-mapping")
+    ```
 #### 2.3.5 @RequestMapping指定request和response的contentType
 * 注解中存在consumes和produces注解属性
   前者指定request的ContentType, 后者指定response的ContentType, 属性都为数组, 支持多种类型
-  eg: @PostMapping(
-            value = "/callback",
-            consumes = {MediaType.APPLICATION_FORM_URLENCODED_VALUE + ";charset=UTF-8"},
-            produces = {MediaType.APPLICATION_FORM_URLENCODED_VALUE + ";charset=UTF-8"})
-      指定请求和响应的ContentType为application/x-www-form-urlencoded;charset=UTF-8 的方式
+    ```java
+    eg: @PostMapping(
+              value = "/callback",
+              consumes = {MediaType.APPLICATION_FORM_URLENCODED_VALUE + ";charset=UTF-8"},
+              produces = {MediaType.APPLICATION_FORM_URLENCODED_VALUE + ";charset=UTF-8"})
+        //指定请求和响应的ContentType为application/x-www-form-urlencoded;charset=UTF-8 的方式
+    ```
 #### 2.3.6 SpringBoot使用对象来接收query参数, 
-* 不需要@RequestParam注解, 直接添加对象类型的参数即可.
+```java
+  不需要@RequestParam注解, 直接添加对象类型的参数即可.
+```
 
 ### 2.4 Mybatis
 #### 2.4.1 parameterType为int/long时, 参数为0的处理
@@ -622,7 +630,7 @@ eg: mysql --default-character-set=utf8 -u root -p test_local
 ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的编码一致
 ```
 #### 2.5.3 mysql压缩版本()启动步骤
-```
+```mysql
   A. 配置mysql bin目录的环境变量
   B. 执行mysqld --initialize-insecure --user=mysql  (若执行时报xxxx120.dll文件不存在, 则需下载vcredist_x64.exe并安装)
   C. 执行mysqld -install   -> 安装服务
@@ -631,7 +639,7 @@ ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的
 ```
 #### 2.5.5 存储过程
 * 语法:
-```
+```mysql
 DELIMITER $$
 DROP PROCEDURE IF EXISTS testProc2$$
 CREATE PROCEDURE testProc2()
@@ -684,7 +692,7 @@ max_connections=1024
 
 ### 2.6 Elasticsearch
 #### 2.6.1 linux构建es的坑
-```
+```shell
   1. es目录不能在 root下或root的子目录下
   2. 需要添加JAVA_HOME环境变量  (/etc/profile文件)
   3. 需要添加用户组, 并添加普通用户, 并给普通用户设置es文件夹的使用(可读)权限  chown -R 用户组:用户 es文件夹目录
@@ -711,7 +719,7 @@ max_connections=1024
 ### 2.7 Redis(SpringBoot集成redis)
 ### 2.8 Maven
 #### 2.8.1 install maven仓库找不到的jar包
-```
+```shell
 mvn install:install-file -Dfile=需要install到本地仓库的jar包路径 -DgroupId=jar包的groupId -DartifactId=jar包的artifactId -Dversion=jar包的版本 -Dpackaging=jar
 
 eg: 手动安装```c:\common-auth-0.0.1-SNAPSHOT.jar```
@@ -719,7 +727,7 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
 
 ```
 #### 2.8.2 maven profiles集成springboot build多环境
-```
+```xml
 在父(根)pom.xml文件添加如下配置:
 <profiles>
   <!-- 该配置文件主要作用是设置 默认使用的文件夹, 由activeByDefault标签决定, 随后也能支持在用maven命令build时指定环境信息  
@@ -792,12 +800,14 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
 * maven父项目指定了version版本号后, 在依赖的子项目中,加入parent标签, 并将父模块的groupId、artifactId、version、relativePath指定后, 若子模块没有指定版本号, 则会继承父类的版本号. 若指定了, 则使用自己的, 否则使用父类的
 
 #### 2.8.5 maven代码混淆插件导致spring 创建的bean找不到类型
-* 后台代码使用maven build代码混淆后, 最好是在spring bean 容器创建bean的时候指定名称, 并在注入时使用同样的名称,  
+```java
+  后台代码使用maven build代码混淆后, 最好是在spring bean 容器创建bean的时候指定名称, 并在注入时使用同样的名称,  
   尤其是配置类, 在为配置类创建bean时指定bean的name(eg: @Componet(value="test")), 在使用  
   @Resource注解时要指定name为test(eg: @Resource(name="test")),  
   否则可能会遇到这种情况: Bean named 'XXX' is expected to be of type 'TTT' but was actually of type 'TTT'
 
   若使用@Autowired注入属性, 不会出现上述问题
+```
 
 ### 2.9 Git
 #### 2.9.1 回退版本
