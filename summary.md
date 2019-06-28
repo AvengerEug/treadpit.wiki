@@ -438,6 +438,7 @@ npm install --save file-saver@2.0.0
    ```
 7. 由于插件的指定路口在dist打包目录下, 所以先把包打好再发布
 8. 遇到的坑
+
   |  错误  |  原因  |
   | ----   |  ---- |
   | no_perms Private mode enable, only admin can publish this module | 默认镜像非官方的, 需要重新设置.命令: npm config set registry http://registry.npmjs.org　|  
