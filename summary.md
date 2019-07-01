@@ -574,6 +574,7 @@ amount += 123;  --> Null pointer exception
               produces = {MediaType.APPLICATION_FORM_URLENCODED_VALUE + ";charset=UTF-8"})
         //指定请求和响应的ContentType为application/x-www-form-urlencoded;charset=UTF-8 的方式
     ```
+<<<<<<< Updated upstream
 #### 2.3.6 SpringBoot使用对象来接收query参数
 ```java
   不需要@RequestParam注解, 直接添加对象类型的参数即可.
@@ -625,6 +626,12 @@ amount += 123;  --> Null pointer exception
     3. Advice(引入): 引入允许我们向现有的类中添加方法或属性
     4. Pointcut(切点): 切点定义了“何处”需要执行code, 即表达式定义。 切点会匹配通知所要织入的一个或者多个连接点
 * Annotation
+=======
+#### 2.3.6 SpringBoot使用对象来接收query参数, 
+```java
+  不需要@RequestParam注解, 直接添加对象类型的参数即可.
+```
+>>>>>>> Stashed changes
 
 ### 2.4 Mybatis
 #### 2.4.1 parameterType为int/long时, 参数为0的处理
