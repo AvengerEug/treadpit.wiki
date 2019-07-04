@@ -9,6 +9,11 @@
     - [1.1.5 Vue在元素中要使用当前vue对象的属性作为图片路径显示在 background-image: url() css上解决办法:](#115-vue在元素中要使用当前vue对象的属性作为图片路径显示在-background-image-url-css上解决办法)
     - [1.1.6 div里面的内容如何垂直居中](#116-div里面的内容如何垂直居中)
     - [1.1.7 RGBA](#117-rgba)
+    - [1.1.8 块级元素](#118-块级元素)
+    - [1.1.9 行级元素](#119-行级元素)
+    - [1.1.10 行内块元素](#1110-行内块元素)
+    - [1.1.11 行高](#1111-行高)
+    - [1.1.12 浮动](#1112-浮动)
   - [1.2 Java Script](#12-java-script)
     - [1.2.1 Object.assign](#121-objectassign)
     - [1.2.2 前端js获取滚动条距离顶部的位置](#122-前端js获取滚动条距离顶部的位置)
@@ -52,6 +57,7 @@
     - [2.1.5 异常中try, finally, catch中return的顺序](#215-异常中try-finally-catch中return的顺序)
     - [2.1.6 Servlet中没有暴露出无参构造器(手动编写了带参构造器)](#216-servlet中没有暴露出无参构造器手动编写了带参构造器)
     - [2.1.7 根据oss url获取远程图片, 并转成base64](#217-根据oss-url获取远程图片-并转成base64)
+    - [2.1.8 动态代理抛出实际真实异常](#218-动态代理抛出实际真实异常)
   - [2.2 Spring Cloud](#22-spring-cloud)
     - [2.2.1 服务注册中心Eureka与服务的注册与发现](#221-服务注册中心eureka与服务的注册与发现)
     - [2.2.2 ApiGateWay](#222-apigateway)
@@ -79,9 +85,12 @@
     - [2.5.5 存储过程](#255-存储过程)
     - [2.5.6 DML和DDL概念](#256-dml和ddl概念)
     - [2.5.7 mysql连接数不够](#257-mysql连接数不够)
+    - [2.5.8 flyway](#258-flyway)
   - [2.6 Elasticsearch](#26-elasticsearch)
     - [2.6.1 linux构建es的坑](#261-linux构建es的坑)
-  - [2.7 Redis(SpringBoot集成redis)](#27-redisspringboot集成redis)
+  - [2.7 Redis](#27-redis)
+    - [2.7.1 手动暂时性的设置密码](#271-手动暂时性的设置密码)
+    - [2.7.1 redis配置远程支持连接](#271-redis配置远程支持连接)
   - [2.8 Maven](#28-maven)
     - [2.8.1 install maven仓库找不到的jar包](#281-install-maven仓库找不到的jar包)
     - [2.8.2 maven profiles集成springboot build多环境](#282-maven-profiles集成springboot-build多环境)
@@ -141,11 +150,17 @@
     - [4.1.9 查看linux各进程内存使用情况](#419-查看linux各进程内存使用情况)
     - [4.1.10 Linux 启动项目后台保留策略](#4110-linux-启动项目后台保留策略)
     - [4.1.11 cp -r 命令的坑](#4111-cp--r-命令的坑)
+    - [4.1.12 清除所有log文件(内存不够时)](#4112-清除所有log文件内存不够时)
 - [五. Http](#五-http)
   - [5.1 ContentType](#51-contenttype)
 - [六. IDEA](#六-idea)
   - [6.1 快捷键](#61-快捷键)
     - [6.1.1 查看接口或接口中的方法实现类](#611-查看接口或接口中的方法实现类)
+- [七. 阿里云oss](#七-阿里云oss)
+  - [7.1 上传图片](#71-上传图片)
+    - [7.1.1 私密上传base64格式图片](#711-私密上传base64格式图片)
+  - [7.2 下载图片](#72-下载图片)
+    - [7.2.1 前端访问私密图片](#721-前端访问私密图片)
 
 <!-- /TOC -->
 
@@ -193,6 +208,28 @@ transform: translateY(-50%);
 
 #### 1.1.7 RGBA
 * RGBA来标识颜色, 第四个参数可以增加透明度
+
+#### 1.1.8 块级元素
+* 常用块级元素: div, h1-h6, p, ul, li
+* 特点:
+    1. 独占一行
+    2. 可以设置宽高
+    3. 嵌套情况下, 子元素的宽度默认与父类一致
+#### 1.1.9 行级元素
+* 常用行级元素: span, a, strong, em, del, ins
+* 特点:
+    1. 在一行上显示
+    2. 不能直接设置宽和高(若实在想设置宽和高, 可以设置成行内块元素)
+    3. 元素的宽和高就是内容撑开宽和高
+#### 1.1.10 行内块元素
+* 常用行级元素: input, img
+* 特点:
+    1. 在一行上显示
+    2. 可以设置宽高
+#### 1.1.11 行高
+* 定义: 浏览器默认文本大小为16px, 行高是基于基线与基线之间的距离 = 文字高度 + 上下边距(padding)
+#### 1.1.12 浮动
+* 定义: 标准文档流: 自上而下, 自左向右, 块元素独占一行, 行元素在一行上显示, 碰到父边框后换行
 
 ### 1.2 Java Script
 #### 1.2.1 Object.assign
@@ -609,6 +646,9 @@ amount += 123;  --> Null pointer exception
 
 * 使用字节限制每次读取的长度, 使用while循环保证能读取整个流
 
+#### 2.1.8 动态代理抛出实际真实异常
+* 因为动态代理对象抛出的异常对象为顶级对象Throwable, 所以要获取真实对象的话, 需要调用异常的e.getCause()方法
+
 ### 2.2 Spring Cloud
 #### 2.2.1 服务注册中心Eureka与服务的注册与发现
 #### 2.2.2 ApiGateWay
@@ -822,6 +862,9 @@ SET GLOBAL max_connections=1024;
 max_connections=1024
 ```
 
+#### 2.5.8 flyway
+
+
 ### 2.6 Elasticsearch
 #### 2.6.1 linux构建es的坑
 ```shell
@@ -848,7 +891,14 @@ max_connections=1024
   9. es搭建环境内容太小、线程数太小等常见问题: https://www.cnblogs.com/zhi-leaf/p/8484337.html
   10. logstash版本要与elasticsearch版本一致
 ```
-### 2.7 Redis(SpringBoot集成redis)
+### 2.7 Redis
+#### 2.7.1 手动暂时性的设置密码
+```shell
+  config set requirepass 1234
+```
+* 一般不推荐这样做, 推荐直接修改配置文件
+#### 2.7.1 redis配置远程支持连接
+* 配置文件中,network中的修改 bind: 0.0.0.0
 ### 2.8 Maven
 #### 2.8.1 install maven仓库找不到的jar包
 ```shell
@@ -1147,8 +1197,9 @@ linux若分别以普通user启动jenkins.war, 那么会在/home/user/.jenkins/ �
        即在这可以设置一些job的执行顺序, 这样就可以解决一些项目依赖与另一个项目先启动的问题,
        eg: 要先启动eureka再启动其他服务, 因为其他服务要往eureka注册
 #### 3.2.6 jenkins Multijob 参数传递规则:
-1. 通过build step 为downstream job phase的传递规则downstream job 参数名必须与upstream job定义的参数名一致,  
-   这样在upstream job的multijob触发downstream job phase时, downstream job才能接收到参数.
+1. 通过build step为downstream job phase的传递规则, downstream job 参数名必须与upstream  
+   job定义的参数名一致, 这样在upstream job的multijob触发downstream job phase时,  
+   downstream job才能接收到参数.
 2. 通过post-build-action为trigger parameterized build on other projects的传递规则  
    通过设置parameters type为predefined paremters的方式, 以key=value的方式定义传递参数,  
    ps: 要获取upstream job传递的参数或者当前job自定义的参数时要使用${key}的方式
@@ -1302,6 +1353,8 @@ eg: cp -r /root/test /root/info/test  => 它会将/root/test copy到/root/info/t
 ps: 它并不是将/root/test文件夹中的内容copy到/root/info/test中, 若要实现此需求, 请执行
     cp -r /root/test/* /root/info/test
 ```
+#### 4.1.12 清除所有log文件(内存不够时)
+* find . -name "*.log | xargs rm"
 
 ## 五. Http
 ### 5.1 ContentType
@@ -1323,3 +1376,19 @@ ps: 它并不是将/root/test文件夹中的内容copy到/root/info/test中, 若
 ### 6.1 快捷键
 #### 6.1.1 查看接口或接口中的方法实现类
 * Ctrl + Alt + b
+
+## 七. 阿里云oss
+### 7.1 上传图片
+#### 7.1.1 私密上传base64格式图片
+```java
+  OSSClient ossClient = new OSSClient(endpoint, accessId, accessKey);
+  ObjectMetadata objectMetadata = new ObjectMetadata();
+
+  // 此段代码设置是否为私密
+  objectMetadata.setObjectAcl(CannedAccessControlList.Private);
+  ossClient.putObject(bucket, fileName, new ByteArrayInputStream(Base64.getDecoder().decode(imgBase64)), objectMetadata);
+
+```
+### 7.2 下载图片
+#### 7.2.1 前端访问私密图片
+* 原理: 根据需要请求的资源, 由后端对此资源进行临时授权(新增签名以及请求过期时间, 返回对该资源访问的完整url), 具体参考[oss临时授权文档, ```使用签名URL进行临时授权部分```](https://help.aliyun.com/document_detail/32016.html?spm=a2c4g.11186623.2.13.4de27e31juVYXF)
