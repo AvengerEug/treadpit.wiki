@@ -126,6 +126,7 @@
     - [3.2.4 Jenkins支持maven多模块项目(每个模块都是一个git仓库)多环境同时部署思想](#324-jenkins支持maven多模块项目每个模块都是一个git仓库多环境同时部署思想)
     - [3.2.5 jenkins multijob build多模块(每个模块都是一个git仓库)](#325-jenkins-multijob-build多模块每个模块都是一个git仓库)
     - [3.2.6 jenkins Multijob 参数传递规则:](#326-jenkins-multijob-参数传递规则)
+    - [3.2.7 jenkins使用nohup后台运行jar包](#327-jenkins使用nohup后台运行jar包)
   - [3.3 Shell脚本](#33-shell脚本)
     - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-自定义shell脚本-完成maven多项目自动拉取远程仓库代码操作)
     - [3.3.2 ENV=${ENV:-"local"} 代码含义](#332-envenv-local-代码含义)
@@ -194,7 +195,7 @@
 #### 1.1.5 Vue在元素中要使用当前vue对象的属性作为图片路径显示在 background-image: url() css上解决办法:
 * 需要使用backgroundImage属性:
 ```js
-  <div class="supply-index" :style="{backgroundImage: 'url(' + activities[5].image + ')'}"></div>
+  <div class="supply-index" :style="{backgroundImage: 'url(' + attributeObj.image + ')'}"></div>
 ```
 注意: ```使用的是backgroundImage, 而不是background-image```
 
@@ -1204,6 +1205,14 @@ linux若分别以普通user启动jenkins.war, 那么会在/home/user/.jenkins/ �
    通过设置parameters type为predefined paremters的方式, 以key=value的方式定义传递参数,  
    ps: 要获取upstream job传递的参数或者当前job自定义的参数时要使用${key}的方式
 
+#### 3.2.7 jenkins使用nohup后台运行jar包
+* 背景  
+    在linux环境中启动一个程序想放入后台正常做法是使用nohup加&符号。 
+
+* 解决方案  
+    需要使用如下命令: 
+      nohup java -jar xxx.jar > myLog.log 2>&1 &
+    将日志输出重定向到myLog.log文件中
 
 ### 3.3 Shell脚本
 #### 3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作
