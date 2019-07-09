@@ -1148,9 +1148,9 @@ eg: mv/(cp -r) ./test /root/test2  命令会将test整个文件夹放到 /root/t
 #### 3.2.2 多job部署, job间传值
 #### 3.2.3 linux不同用户运行jenkins.war
 ```
-linux若分别以普通user启动jenkins.war, 那么会在/home/user/.jenkins/ 目录下建workspace.
-若以root的身份启动的话, 则会在/root/.jenkins/ 目录下建workspace.
-所以在后续需要启动jenkins时, 要注意使用root身份启动还是user身份启动, 因为他们读取的workspace目录是不一样的.
+linux若分别以普通user启动jenkins.war, 那么会在/home/user/.jenkins/ 目录下建job目录.
+若以root的身份启动的话, 则会在/root/.jenkins/ 目录下建job目录.
+所以在后续需要启动jenkins时, 要注意使用root身份启动还是user身份启动, 因为他们读取的job目录是不一样的.
 ```
 #### 3.2.4 Jenkins支持maven多模块项目(每个模块都是一个git仓库)多环境同时部署思想
 * 背景:
