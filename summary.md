@@ -124,6 +124,7 @@
     - [3.2.5 jenkins multijob build多模块(每个模块都是一个git仓库)](#325-jenkins-multijob-build多模块每个模块都是一个git仓库)
     - [3.2.6 jenkins Multijob 参数传递规则:](#326-jenkins-multijob-参数传递规则)
     - [3.2.7 jenkins使用nohup后台运行jar包](#327-jenkins使用nohup后台运行jar包)
+    - [3.2.8 jenkins运行mvn命令找不到](#328-jenkins运行mvn命令找不到)
   - [3.3 Shell脚本](#33-shell脚本)
     - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-自定义shell脚本-完成maven多项目自动拉取远程仓库代码操作)
     - [3.3.2 ENV=${ENV:-"local"} 代码含义](#332-envenv-local-代码含义)
@@ -149,6 +150,9 @@
     - [4.1.10 Linux 启动项目后台保留策略](#4110-linux-启动项目后台保留策略)
     - [4.1.11 cp -r 命令的坑](#4111-cp--r-命令的坑)
     - [4.1.12 清除所有log文件(内存不够时)](#4112-清除所有log文件内存不够时)
+    - [4.1.13 压缩成tar.gz压缩包](#4113-压缩成targz压缩包)
+    - [4.1.14 解压缩tar.gz包](#4114-解压缩targz包)
+    - [4.1.15 Linux文件权限查看及无权限解决方案](#4115-linux文件权限查看及无权限解决方案)
 - [五. Http](#五-http)
   - [5.1 ContentType](#51-contenttype)
 - [六. IDEA](#六-idea)
@@ -1210,6 +1214,14 @@ linux若分别以普通user启动jenkins.war, 那么会在/home/user/.jenkins/ �
       nohup java -jar xxx.jar > myLog.log 2>&1 &
     将日志输出重定向到myLog.log文件中
 
+#### 3.2.8 jenkins运行mvn命令找不到
+* 背景:  
+  ```
+    在安装maven时, 配置环境变量配置到了~/.bashrc(~/.bash_profile)文件, 该文件的环境变量是针对于当前用户而言,
+    导致在jenkin build maven项目时提示命令找不到, 因为jenkins运行命令时, 他所处的用户组和用户是
+  ```
+* 
+
 ### 3.3 Shell脚本
 #### 3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作
 #### 3.3.2 ENV=${ENV:-"local"} 代码含义
@@ -1360,6 +1372,22 @@ ps: 它并不是将/root/test文件夹中的内容copy到/root/info/test中, 若
 ```
 #### 4.1.12 清除所有log文件(内存不够时)
 * find . -name "*.log | xargs rm"
+
+#### 4.1.13 压缩成tar.gz压缩包
+* 将当前目录压缩成test.tar.gz
+  ```
+    tar -czf test.tar.gz ./*
+  ```
+
+#### 4.1.14 解压缩tar.gz包
+* 解压缩test.tar.gz包 至root目录下
+  ```
+    tar -zxvf test.tar.gz -c /root
+  ``
+
+#### 4.1.15 Linux文件权限查看及无权限解决方案
+* 如下图
+![文件权限解读图](https://github.com/EugeneHuang9638/treadpit/blob/master/linux_file_permission.jpg)
 
 ## 五. Http
 ### 5.1 ContentType
