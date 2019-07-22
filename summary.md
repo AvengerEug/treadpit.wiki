@@ -752,8 +752,9 @@ amount += 123;  --> Null pointer exception
 
 
 #### 2.1.13 HashMap, HashTable, ConcurrentHashMap
-| 类别     | 底层实现 | 是否线程安全 | 是否可重复 | 其他
-| ----| ------ | ------ | ------ | ------ | ------ 
+
+|  类别   | 底层实现 | 是否线程安全 | 是否可重复 | 其他
+| ----| ------ | ------ | ------ | ------
 | HashMap |   ---   |  `否`   |   否   |  可允许key或值为null，实现的是Map接口
 | HashTable |   ---   |  `是`   |   是   |  不允许key或值为null, 实现的是Directory接口
 | ConcurrentHashMap |   --   |  `是`   |   是   |  与HashMap一致
