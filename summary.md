@@ -44,6 +44,7 @@
     - [1.5.2 package.json文件中的依赖](#152-packagejson文件中的依赖)
     - [1.5.3 npm install指定版本依赖并保存至package.json](#153-npm-install指定版本依赖并保存至packagejson)
     - [1.5.4 npm发布自己编写的vue.js组件库](#154-npm发布自己编写的vuejs组件库)
+    - [1.5.5 npm+git搭建私有npm仓库](#155-npmgit搭建私有npm仓库)
   - [1.6 Html](#16-html)
     - [1.6.1 手动设置ie浏览器以最新版本渲染页面](#161-手动设置ie浏览器以最新版本渲染页面)
     - [1.6.2 指定浏览器对html文件的编码格式](#162-指定浏览器对html文件的编码格式)
@@ -590,6 +591,52 @@ npm install --save file-saver@2.0.0
 
    [附带详细教程](https://www.imooc.com/article/19691)
 
+#### 1.5.5 npm+git搭建私有npm仓库
+* 背景: 当项目中有自己内部写好一些类库, 但是不想发布到npm公网中, 搭建私有仓库为不二选择。
+* 搭建npm私有仓库的三种方式:
+    1. cnpm搭建
+    2. verdaccio搭建
+    3. git
+
+    ```
+      每种方式都自己的优劣势, 感兴趣可以自己研究。
+    ```
+* npm + git搭建私有仓库
+    1. 选择该方式原因
+       ```shell
+         npm + git 搭建、集成速度快
+       ```
+    2. 创建私有git仓库(最好是创建一个npm私有仓库的group, 易于管理。 注:gitlab中能创建group以及私有仓库, github不能创建group, 且私有仓库需要付费)
+       ```
+         假设在git上创建了一个group, 叫npm-pr, 私有仓库名为hello-world。
+         url为http://host/npm-pr/hello-world.git 或 git@host:npm-pr/hello-world.git
+       ```
+    3. 初始化scope
+       ```shell
+         npm init --scope=npm-pr
+       ```
+    4. push代码
+
+    ==============================  上述4步算完成私有仓库的搭建 =====================================
+
+    5. 项目依赖类库, 从私有仓库中获取(package.json文件中配置)
+       ```json
+        // 采用ssh的方式拉取指定branch的依赖
+        "dependencies": {
+          "@npm-pr/hello-world": "git+ssh://git@host:npm-pr/hello-world.git#branchName"
+        },
+
+        // 采用https的方式拉取指定branch的依赖
+        "dependencies": {
+          "@npm-pr/hello-world": "git+https://用户名:密码@host:npm-pr/hello-world.git#branchName"
+        },
+       ```
+    6. 安装依赖
+       ```shell
+         npm install @npm-pr/hello-world
+
+         # 安装后的包路径为node_modules/npm-pr/hello-world  所以在对应前端框架引用插件入口出要注意文件的位置
+       ```
 
 ### 1.6 Html
 #### 1.6.1 手动设置ie浏览器以最新版本渲染页面
