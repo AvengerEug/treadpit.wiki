@@ -547,20 +547,19 @@ npm插件包: Track to this [plug](https://www.npmjs.com/package/export-excel-eu
 
 #### 1.3.18 vue.js .sync修饰符
 * 背景: 都知道在编写vue组件的时候只能使用一个v-model 完成双向数据绑定, 若想绑定多个双向数据绑定的变量呢？
-* 解决方案: 使用.sync修饰符
-    eg: 
-      1. 父组件parent.vue
-        ```html
-          <children v-model="value" :customerAttr.sync="myValue" />
-        ```
-      2. 子组件chirldren.vue
-        ```js
-          methods: {
-            notify (valueInner) {
-              this.$emit("update:customerAttr", valueInner)
-            }
+* 解决方案: 使用.sync修饰符  
+    1. 父组件parent.vue   
+      ```
+        <children v-model="value" :customerAttr.sync="myValue" />
+      ```
+    2. 子组件chirldren.vue  
+      ```
+        methods: {
+          notify (valueInner) {
+            this.$emit("update:customerAttr", valueInner)
           }
-        ```
+        }
+      ```   
       => 当在子组件中调用了notify方法时, 则会同时更新父组件的myValue的值为子组件$emit中的valueInner
 
 ### 1.4 ElementUI
@@ -654,7 +653,8 @@ npm install --save file-saver@2.0.0
        ```
     4. push代码
 
-    ===============  上述4步算完成私有仓库的搭建 ===============
+    ***
+    上述4步算完成私有仓库的搭建
 
     5. 项目依赖类库, 从私有仓库中获取(package.json文件中配置)
        ```json
@@ -981,11 +981,17 @@ amount += 123;  --> Null pointer exception , 底层后调用 amount.valueOf() + 
 
 #### 2.2.4 Swagger
 * SpringCloud集成swagger
-  1. 需要添加swagger依赖
+  1. 需要添加swagger依赖(所有需要暴露swagger的服务都要添加, 所以可以统一加到root的pom.xml上)
     ```xml
       <dependency>
         <groupId>io.springfox</groupId>
         <artifactId>springfox-swagger2</artifactId>
+        <version>2.6.1</version>
+      </dependency>
+
+      <dependency>
+        <groupId>io.springfox</groupId>
+        <artifactId>springfox-swagger-ui</artifactId>
         <version>2.6.1</version>
       </dependency>
     ```
