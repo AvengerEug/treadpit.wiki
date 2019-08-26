@@ -106,6 +106,7 @@
     - [2.5.6 DML和DDL概念](#256-dml和ddl概念)
     - [2.5.7 mysql连接数不够](#257-mysql连接数不够)
     - [2.5.8 flyway](#258-flyway)
+    - [2.5.9 mysql sql优化](#259-mysql-sql优化)
   - [2.6 Elasticsearch](#26-elasticsearch)
     - [2.6.1 linux构建es的坑](#261-linux构建es的坑)
   - [2.7 Redis](#27-redis)
@@ -1253,7 +1254,6 @@ DELIMITER ;
   DDL(DATA DEFINITAION LANGUAGE 数据定义语言): 使用范围: 对database, table有操作 eg: ALTER DROP CREATE
   DML(DATA MANIPULATION LANGUAGE 数据操纵语言): 使用范围: 对数据的操作 update,create,insert,delete,存储过程, 视图等等
 ```
-
 #### 2.5.7 mysql连接数不够
 * 背景: 当整个团队集体开发某个需求时, 通常会选择一个人的db作为服务器db, 此时容易造成数据库连接池不够
 解决方案:
@@ -1271,9 +1271,24 @@ SET GLOBAL max_connections=1024;
 修改mysql配置文件my.cnf，在[mysqld]段中添加或修改max_connections值：
 max_connections=1024
 ```
-
 #### 2.5.8 flyway
+#### 2.5.9 mysql sql优化
+* 前提: 首先得找出哪些sql需要被优化
+  ```
+    步骤:  
+      1. 开启慢查询sql日志功能: SET GLOBAL slow_query_log = 1(可提前查看是否开启: SHOW VARIABLES LIKE '%slow_query_log%');  
+      2. 设置慢sql记录的阈值: SET GLOBAL long_query_time = 2;(查询超过两秒的sql都会记录到日志中去)  
+         注意: 可能设置后执行 SHOW GLOBAL VARIABLES LIKE 'long_query_time'; 不会看到修改后的结果, 此时需重新开启一个连接才能看到  
+      3. 设置日志存储位置: SET GLOBAL slow_query_log_file = 'c:\\mysql-slow.log';(或者使用默认的: SHOW VARIABLES LIKE '%slow_query_log_file%')  
+      4. 查看慢查询日志
+      5. 统计有多少条慢sql: SHOW GLOBAL STATUS LIKE 'slow_queries';
+  ```
 
+* 使用Explain分析sql
+  ```
+    语法:  EXPLAIN SQL语句
+  ```
+  Explain的具体分析可参考: https://www.cnblogs.com/dwlovelife/p/11110215.html
 
 ### 2.6 Elasticsearch
 #### 2.6.1 linux构建es的坑
