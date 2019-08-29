@@ -125,6 +125,7 @@
     - [2.9.4 cherry-pick和merge的区别](#294-cherry-pick和merge的区别)
     - [2.9.5 合并commit](#295-合并commit)
     - [2.9.6 git reset HEAD~ 带来的坑](#296-git-reset-head-带来的坑)
+    - [2.9.7 Github中提交的记录在Contribution中看不到](#297-github中提交的记录在contribution中看不到)
   - [2.10 设计模式与应用](#210-设计模式与应用)
     - [2.10.1 简单工厂 + java多态性完成订单流水操作](#2101-简单工厂--java多态性完成订单流水操作)
     - [2.10.2 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作](#2102-适配器模式--动态代理集成第三方类库-完成日志记录操作)
@@ -1450,7 +1451,6 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
       与[回退版本](#281-回退版本)的操作差不多, 选择需要合并的commitId即可
       在rebase界面根据页面的提示操作即可
       完成rebase操作后需要强制push代码, 所以此操作有风险, 一定要本地的代码是最新的. 
-
 #### 2.9.6 git reset HEAD~ 带来的坑
 ```
   首先我想操作的是想把某个被add进去的文件给reset回来, 结果操作成 git reset HEAD~ 了
@@ -1464,6 +1464,27 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
   因为前者是将commit回退 并将改动与本地的改动合并. 而后者是将commit回退, 但是将改动放入寄存区(git add后的区域)
   如果要将改动与本地的改动合并的话 还要多执行一个 git reset . 操作.
 ```
+#### 2.9.7 Github中提交的记录在Contribution中看不到
+* 原因: 记录是提交了, 但是author与git中的用户名和邮箱不一致  
+* 解决方案:  
+    1. git log 查看命令找到想要在Contribution生效的提交  
+    2. 执行git rebase -i -p commitId~  =>  与合并commit类似, 找到一个范围  
+    3. 进入修改页面, 将需要修改author信息的commit前面的pick修改成edit或者e
+    4. 保存退出(windows: Esc + : + wq + 回车)
+    5. 重新设置author信息: git commit --amend --author="AvengerEug <eugenesumarry@163.com>"  
+       包括用户名和邮箱
+    6. 执行: git rebase --continue 完成当前commit信息的修改.  
+    Notes:
+       若commitId和HEAD指针包含的commit较多  
+       则需要重复执行 3-6步  
+* 若想支持以后的提交都能生效, 则需要全局配置git的用户名和密码  
+* 若想针对单个项目生效则在对应的仓库中执行如下代码:  
+    git config user.name "xxxx"  
+    git config user.email "liu@example.com"  
+* 具体可参考[此](https://www.jianshu.com/p/72717f1a1e90)
+
+
+
 
 ### 2.10 设计模式与应用
 #### 2.10.1 简单工厂 + java多态性完成订单流水操作
