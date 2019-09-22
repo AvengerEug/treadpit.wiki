@@ -1,192 +1,195 @@
 <!-- TOC -->
 
-- [一. 前端](#一-前端)
+- [一. 前端](#%e4%b8%80-%e5%89%8d%e7%ab%af)
   - [1.1 Css/Scss](#11-cssscss)
-    - [1.1.1 层叠性](#111-层叠性)
-    - [1.1.2 继承性](#112-继承性)
-    - [1.1.3 优先级](#113-优先级)
-    - [1.1.4 backgroud设置背景图片样式顺序决定是否生效](#114-backgroud设置背景图片样式顺序决定是否生效)
-    - [1.1.5 Vue在元素中要使用当前vue对象的属性作为图片路径显示在 background-image: url() css上解决办法:](#115-vue在元素中要使用当前vue对象的属性作为图片路径显示在-background-image-url-css上解决办法)
-    - [1.1.6 div里面的内容如何垂直居中](#116-div里面的内容如何垂直居中)
+    - [1.1.1 层叠性](#111-%e5%b1%82%e5%8f%a0%e6%80%a7)
+    - [1.1.2 继承性](#112-%e7%bb%a7%e6%89%bf%e6%80%a7)
+    - [1.1.3 优先级](#113-%e4%bc%98%e5%85%88%e7%ba%a7)
+    - [1.1.4 backgroud设置背景图片样式顺序决定是否生效](#114-backgroud%e8%ae%be%e7%bd%ae%e8%83%8c%e6%99%af%e5%9b%be%e7%89%87%e6%a0%b7%e5%bc%8f%e9%a1%ba%e5%ba%8f%e5%86%b3%e5%ae%9a%e6%98%af%e5%90%a6%e7%94%9f%e6%95%88)
+    - [1.1.5 Vue在元素中要使用当前vue对象的属性作为图片路径显示在 background-image: url() css上解决办法:](#115-vue%e5%9c%a8%e5%85%83%e7%b4%a0%e4%b8%ad%e8%a6%81%e4%bd%bf%e7%94%a8%e5%bd%93%e5%89%8dvue%e5%af%b9%e8%b1%a1%e7%9a%84%e5%b1%9e%e6%80%a7%e4%bd%9c%e4%b8%ba%e5%9b%be%e7%89%87%e8%b7%af%e5%be%84%e6%98%be%e7%a4%ba%e5%9c%a8-background-image-url-css%e4%b8%8a%e8%a7%a3%e5%86%b3%e5%8a%9e%e6%b3%95)
+    - [1.1.6 div里面的内容如何垂直居中](#116-div%e9%87%8c%e9%9d%a2%e7%9a%84%e5%86%85%e5%ae%b9%e5%a6%82%e4%bd%95%e5%9e%82%e7%9b%b4%e5%b1%85%e4%b8%ad)
     - [1.1.7 RGBA](#117-rgba)
-    - [1.1.8 块级元素](#118-块级元素)
-    - [1.1.9 行级元素](#119-行级元素)
-    - [1.1.10 行内块元素](#1110-行内块元素)
-    - [1.1.11 行高](#1111-行高)
-    - [1.1.12 浮动](#1112-浮动)
+    - [1.1.8 块级元素](#118-%e5%9d%97%e7%ba%a7%e5%85%83%e7%b4%a0)
+    - [1.1.9 行级元素](#119-%e8%a1%8c%e7%ba%a7%e5%85%83%e7%b4%a0)
+    - [1.1.10 行内块元素](#1110-%e8%a1%8c%e5%86%85%e5%9d%97%e5%85%83%e7%b4%a0)
+    - [1.1.11 行高](#1111-%e8%a1%8c%e9%ab%98)
+    - [1.1.12 浮动](#1112-%e6%b5%ae%e5%8a%a8)
   - [1.2 Java Script](#12-java-script)
     - [1.2.1 Object.assign](#121-objectassign)
-    - [1.2.2 前端js获取滚动条距离顶部的位置](#122-前端js获取滚动条距离顶部的位置)
-    - [1.2.3 splice删除指定数组下标](#123-splice删除指定数组下标)
+    - [1.2.2 前端js获取滚动条距离顶部的位置](#122-%e5%89%8d%e7%ab%afjs%e8%8e%b7%e5%8f%96%e6%bb%9a%e5%8a%a8%e6%9d%a1%e8%b7%9d%e7%a6%bb%e9%a1%b6%e9%83%a8%e7%9a%84%e4%bd%8d%e7%bd%ae)
+    - [1.2.3 splice删除指定数组下标](#123-splice%e5%88%a0%e9%99%a4%e6%8c%87%e5%ae%9a%e6%95%b0%e7%bb%84%e4%b8%8b%e6%a0%87)
     - [1.2.4 Object.keys(), Object.values()](#124-objectkeys-objectvalues)
-    - [1.2.5 addEventListener注册事件注意点](#125-addeventlistener注册事件注意点)
+    - [1.2.5 addEventListener注册事件注意点](#125-addeventlistener%e6%b3%a8%e5%86%8c%e4%ba%8b%e4%bb%b6%e6%b3%a8%e6%84%8f%e7%82%b9)
   - [1.3 Vue.js/Nuxt.js](#13-vuejsnuxtjs)
-    - [1.3.1 vue.js生命周期](#131-vuejs生命周期)
-    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-生命周期)
-    - [1.3.3 computed(计算属性)](#133-computed计算属性)
-    - [1.3.4 v-show和v-if](#134-v-show和v-if)
+    - [1.3.1 vue.js生命周期](#131-vuejs%e7%94%9f%e5%91%bd%e5%91%a8%e6%9c%9f)
+    - [1.3.2 nuxt.js 生命周期](#132-nuxtjs-%e7%94%9f%e5%91%bd%e5%91%a8%e6%9c%9f)
+    - [1.3.3 computed(计算属性)](#133-computed%e8%ae%a1%e7%ae%97%e5%b1%9e%e6%80%a7)
+    - [1.3.4 v-show和v-if](#134-v-show%e5%92%8cv-if)
     - [1.3.5 v-for](#135-v-for)
-    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-响应式属性)
-    - [1.3.7 自定义指令](#137-自定义指令)
-    - [1.3.8 vue-router base属性](#138-vue-router-base属性)
-    - [1.3.9 Nuxt v-for嵌套v-if的坑](#139-nuxt-v-for嵌套v-if的坑)
-    - [1.3.10 .native添加原生事件](#1310-native添加原生事件)
-    - [1.3.11 nuxt.js重定向](#1311-nuxtjs重定向)
-    - [1.3.12 vue深度监听属性](#1312-vue深度监听属性)
-    - [1.3.13 vue脚手架3.0版本之前的路由配置](#1313-vue脚手架30版本之前的路由配置)
-    - [1.3.14 前端生成excel表格](#1314-前端生成excel表格)
-    - [1.3.15 限制输入字符的语句在linux中会失效](#1315-限制输入字符的语句在linux中会失效)
-    - [1.3.15 vue.js嵌套路由 子路由path的定义](#1315-vuejs嵌套路由-子路由path的定义)
-    - [1.3.16 Nuxt.js 官网提供的自定义loading组件. 并将该组件定义在nuxt.config.js的loading 选项中](#1316-nuxtjs-官网提供的自定义loading组件-并将该组件定义在nuxtconfigjs的loading-选项中)
-    - [1.3.17 vue.js父子组件加载顺序](#1317-vuejs父子组件加载顺序)
-    - [1.3.18 vue.js .sync修饰符](#1318-vuejs-sync修饰符)
+    - [1.3.6 this.$set/Vue.set 响应式属性](#136-thissetvueset-%e5%93%8d%e5%ba%94%e5%bc%8f%e5%b1%9e%e6%80%a7)
+    - [1.3.7 自定义指令](#137-%e8%87%aa%e5%ae%9a%e4%b9%89%e6%8c%87%e4%bb%a4)
+    - [1.3.8 vue-router base属性](#138-vue-router-base%e5%b1%9e%e6%80%a7)
+    - [1.3.9 Nuxt v-for嵌套v-if的坑](#139-nuxt-v-for%e5%b5%8c%e5%a5%97v-if%e7%9a%84%e5%9d%91)
+    - [1.3.10 .native添加原生事件](#1310-native%e6%b7%bb%e5%8a%a0%e5%8e%9f%e7%94%9f%e4%ba%8b%e4%bb%b6)
+    - [1.3.11 nuxt.js重定向](#1311-nuxtjs%e9%87%8d%e5%ae%9a%e5%90%91)
+    - [1.3.12 vue深度监听属性](#1312-vue%e6%b7%b1%e5%ba%a6%e7%9b%91%e5%90%ac%e5%b1%9e%e6%80%a7)
+    - [1.3.13 vue脚手架3.0版本之前的路由配置](#1313-vue%e8%84%9a%e6%89%8b%e6%9e%b630%e7%89%88%e6%9c%ac%e4%b9%8b%e5%89%8d%e7%9a%84%e8%b7%af%e7%94%b1%e9%85%8d%e7%bd%ae)
+    - [1.3.14 前端生成excel表格](#1314-%e5%89%8d%e7%ab%af%e7%94%9f%e6%88%90excel%e8%a1%a8%e6%a0%bc)
+    - [1.3.15 限制输入字符的语句在linux中会失效](#1315-%e9%99%90%e5%88%b6%e8%be%93%e5%85%a5%e5%ad%97%e7%ac%a6%e7%9a%84%e8%af%ad%e5%8f%a5%e5%9c%a8linux%e4%b8%ad%e4%bc%9a%e5%a4%b1%e6%95%88)
+    - [1.3.15 vue.js嵌套路由 子路由path的定义](#1315-vuejs%e5%b5%8c%e5%a5%97%e8%b7%af%e7%94%b1-%e5%ad%90%e8%b7%af%e7%94%b1path%e7%9a%84%e5%ae%9a%e4%b9%89)
+    - [1.3.16 Nuxt.js 官网提供的自定义loading组件. 并将该组件定义在nuxt.config.js的loading 选项中](#1316-nuxtjs-%e5%ae%98%e7%bd%91%e6%8f%90%e4%be%9b%e7%9a%84%e8%87%aa%e5%ae%9a%e4%b9%89loading%e7%bb%84%e4%bb%b6-%e5%b9%b6%e5%b0%86%e8%af%a5%e7%bb%84%e4%bb%b6%e5%ae%9a%e4%b9%89%e5%9c%a8nuxtconfigjs%e7%9a%84loading-%e9%80%89%e9%a1%b9%e4%b8%ad)
+    - [1.3.17 vue.js父子组件加载顺序](#1317-vuejs%e7%88%b6%e5%ad%90%e7%bb%84%e4%bb%b6%e5%8a%a0%e8%bd%bd%e9%a1%ba%e5%ba%8f)
+    - [1.3.18 vue.js .sync修饰符](#1318-vuejs-sync%e4%bf%ae%e9%a5%b0%e7%ac%a6)
   - [1.4 ElementUI](#14-elementui)
   - [1.5 npm](#15-npm)
     - [1.5.1 package.lock.json](#151-packagelockjson)
-    - [1.5.2 package.json文件中的依赖](#152-packagejson文件中的依赖)
-    - [1.5.3 npm install指定版本依赖并保存至package.json](#153-npm-install指定版本依赖并保存至packagejson)
-    - [1.5.4 npm发布自己编写的vue.js组件库](#154-npm发布自己编写的vuejs组件库)
-    - [1.5.5 npm+git搭建私有npm仓库](#155-npmgit搭建私有npm仓库)
+    - [1.5.2 package.json文件中的依赖](#152-packagejson%e6%96%87%e4%bb%b6%e4%b8%ad%e7%9a%84%e4%be%9d%e8%b5%96)
+    - [1.5.3 npm install指定版本依赖并保存至package.json](#153-npm-install%e6%8c%87%e5%ae%9a%e7%89%88%e6%9c%ac%e4%be%9d%e8%b5%96%e5%b9%b6%e4%bf%9d%e5%ad%98%e8%87%b3packagejson)
+    - [1.5.4 npm发布自己编写的vue.js组件库](#154-npm%e5%8f%91%e5%b8%83%e8%87%aa%e5%b7%b1%e7%bc%96%e5%86%99%e7%9a%84vuejs%e7%bb%84%e4%bb%b6%e5%ba%93)
+    - [1.5.5 npm+git搭建私有npm仓库](#155-npmgit%e6%90%ad%e5%bb%ba%e7%a7%81%e6%9c%89npm%e4%bb%93%e5%ba%93)
   - [1.6 Html](#16-html)
-    - [1.6.1 手动设置ie浏览器以最新版本渲染页面](#161-手动设置ie浏览器以最新版本渲染页面)
-    - [1.6.2 指定浏览器对html文件的编码格式](#162-指定浏览器对html文件的编码格式)
-  - [1.7 ES6语法](#17-es6语法)
-    - [1.7.1 export 和 export default的区别](#171-export-和-export-default的区别)
-- [二. 后端](#二-后端)
+    - [1.6.1 手动设置ie浏览器以最新版本渲染页面](#161-%e6%89%8b%e5%8a%a8%e8%ae%be%e7%bd%aeie%e6%b5%8f%e8%a7%88%e5%99%a8%e4%bb%a5%e6%9c%80%e6%96%b0%e7%89%88%e6%9c%ac%e6%b8%b2%e6%9f%93%e9%a1%b5%e9%9d%a2)
+    - [1.6.2 指定浏览器对html文件的编码格式](#162-%e6%8c%87%e5%ae%9a%e6%b5%8f%e8%a7%88%e5%99%a8%e5%af%b9html%e6%96%87%e4%bb%b6%e7%9a%84%e7%bc%96%e7%a0%81%e6%a0%bc%e5%bc%8f)
+  - [1.7 ES6语法](#17-es6%e8%af%ad%e6%b3%95)
+    - [1.7.1 export 和 export default的区别](#171-export-%e5%92%8c-export-default%e7%9a%84%e5%8c%ba%e5%88%ab)
+- [二. 后端](#%e4%ba%8c-%e5%90%8e%e7%ab%af)
   - [2.1 Java basic](#21-java-basic)
-    - [2.1.1 Double引发的Null Pointer Exception](#211-double引发的null-pointer-exception)
-    - [2.1.2 强转类型前提](#212-强转类型前提)
-    - [2.1.3 基础数据类型相等的判断](#213-基础数据类型相等的判断)
-    - [2.1.4 Split方法](#214-split方法)
-    - [2.1.5 异常中try, finally, catch中return的顺序](#215-异常中try-finally-catch中return的顺序)
-    - [2.1.6 Servlet中没有暴露出无参构造器(手动编写了带参构造器)](#216-servlet中没有暴露出无参构造器手动编写了带参构造器)
-    - [2.1.7 根据oss url获取远程图片, 并转成base64](#217-根据oss-url获取远程图片-并转成base64)
-    - [2.1.8 动态代理抛出实际真实异常](#218-动态代理抛出实际真实异常)
-    - [2.1.9 多线程基础](#219-多线程基础)
-      - [2.1.9.1 volatile关键字与System.out.print的欢喜冤家](#2191-volatile关键字与systemoutprint的欢喜冤家)
-      - [2.1.9.2 JDK线程状态及转换图](#2192-jdk线程状态及转换图)
-    - [2.1.10 抽象类和接口的区别](#2110-抽象类和接口的区别)
-    - [2.1.11 Overload和Override的区别](#2111-overload和override的区别)
+    - [2.1.1 Double引发的Null Pointer Exception](#211-double%e5%bc%95%e5%8f%91%e7%9a%84null-pointer-exception)
+    - [2.1.2 强转类型前提](#212-%e5%bc%ba%e8%bd%ac%e7%b1%bb%e5%9e%8b%e5%89%8d%e6%8f%90)
+    - [2.1.3 基础数据类型相等的判断](#213-%e5%9f%ba%e7%a1%80%e6%95%b0%e6%8d%ae%e7%b1%bb%e5%9e%8b%e7%9b%b8%e7%ad%89%e7%9a%84%e5%88%a4%e6%96%ad)
+    - [2.1.4 Split方法](#214-split%e6%96%b9%e6%b3%95)
+    - [2.1.5 异常中try, finally, catch中return的顺序](#215-%e5%bc%82%e5%b8%b8%e4%b8%adtry-finally-catch%e4%b8%adreturn%e7%9a%84%e9%a1%ba%e5%ba%8f)
+    - [2.1.6 Servlet中没有暴露出无参构造器(手动编写了带参构造器)](#216-servlet%e4%b8%ad%e6%b2%a1%e6%9c%89%e6%9a%b4%e9%9c%b2%e5%87%ba%e6%97%a0%e5%8f%82%e6%9e%84%e9%80%a0%e5%99%a8%e6%89%8b%e5%8a%a8%e7%bc%96%e5%86%99%e4%ba%86%e5%b8%a6%e5%8f%82%e6%9e%84%e9%80%a0%e5%99%a8)
+    - [2.1.7 根据oss url获取远程图片, 并转成base64](#217-%e6%a0%b9%e6%8d%aeoss-url%e8%8e%b7%e5%8f%96%e8%bf%9c%e7%a8%8b%e5%9b%be%e7%89%87-%e5%b9%b6%e8%bd%ac%e6%88%90base64)
+    - [2.1.8 动态代理抛出实际真实异常](#218-%e5%8a%a8%e6%80%81%e4%bb%a3%e7%90%86%e6%8a%9b%e5%87%ba%e5%ae%9e%e9%99%85%e7%9c%9f%e5%ae%9e%e5%bc%82%e5%b8%b8)
+    - [2.1.9 多线程基础](#219-%e5%a4%9a%e7%ba%bf%e7%a8%8b%e5%9f%ba%e7%a1%80)
+      - [2.1.9.1 volatile关键字与System.out.print的欢喜冤家](#2191-volatile%e5%85%b3%e9%94%ae%e5%ad%97%e4%b8%8esystemoutprint%e7%9a%84%e6%ac%a2%e5%96%9c%e5%86%a4%e5%ae%b6)
+      - [2.1.9.2 JDK线程状态及转换图](#2192-jdk%e7%ba%bf%e7%a8%8b%e7%8a%b6%e6%80%81%e5%8f%8a%e8%bd%ac%e6%8d%a2%e5%9b%be)
+    - [2.1.10 抽象类和接口的区别](#2110-%e6%8a%bd%e8%b1%a1%e7%b1%bb%e5%92%8c%e6%8e%a5%e5%8f%a3%e7%9a%84%e5%8c%ba%e5%88%ab)
+    - [2.1.11 Overload和Override的区别](#2111-overload%e5%92%8coverride%e7%9a%84%e5%8c%ba%e5%88%ab)
     - [2.1.12 ArrayList，LinkedList，Vector](#2112-arraylistlinkedlistvector)
     - [2.1.13 HashMap, HashTable, ConcurrentHashMap](#2113-hashmap-hashtable-concurrenthashmap)
-    - [2.1.14 创建Class对象的几种方法](#2114-创建class对象的几种方法)
-    - [2.1.15 ArrayList.asList()的坑](#2115-arraylistaslist的坑)
-    - [2.1.16 不要在 foreach 循环里进行元素的 remove/add 操作](#2116-不要在-foreach-循环里进行元素的-removeadd-操作)
-    - [2.1.17 JVM 类加载器](#2117-jvm-类加载器)
+    - [2.1.14 创建Class对象的几种方法](#2114-%e5%88%9b%e5%bb%baclass%e5%af%b9%e8%b1%a1%e7%9a%84%e5%87%a0%e7%a7%8d%e6%96%b9%e6%b3%95)
+    - [2.1.15 ArrayList.asList()的坑](#2115-arraylistaslist%e7%9a%84%e5%9d%91)
+    - [2.1.16 不要在 foreach 循环里进行元素的 remove/add 操作](#2116-%e4%b8%8d%e8%a6%81%e5%9c%a8-foreach-%e5%be%aa%e7%8e%af%e9%87%8c%e8%bf%9b%e8%a1%8c%e5%85%83%e7%b4%a0%e7%9a%84-removeadd-%e6%93%8d%e4%bd%9c)
+    - [2.1.17 JVM 类加载器](#2117-jvm-%e7%b1%bb%e5%8a%a0%e8%bd%bd%e5%99%a8)
   - [2.2 Spring Cloud](#22-spring-cloud)
-    - [2.2.1 服务注册中心Eureka](#221-服务注册中心eureka)
+    - [2.2.1 服务注册中心Eureka](#221-%e6%9c%8d%e5%8a%a1%e6%b3%a8%e5%86%8c%e4%b8%ad%e5%bf%83eureka)
     - [2.2.2 ApiGateWay(Zuul)](#222-apigatewayzuul)
     - [2.2.3 FeignClient](#223-feignclient)
     - [2.2.4 Swagger](#224-swagger)
     - [2.2.5 ServerConfig](#225-serverconfig)
-    - [2.2.6 SpringCloud常用组件及作用](#226-springcloud常用组件及作用)
+    - [2.2.6 SpringCloud常用组件及作用](#226-springcloud%e5%b8%b8%e7%94%a8%e7%bb%84%e4%bb%b6%e5%8f%8a%e4%bd%9c%e7%94%a8)
   - [2.3 Spring Boot](#23-spring-boot)
-    - [2.3.1 @RequestParam 类型映射](#231-requestparam-类型映射)
-    - [2.3.2 @RequestMapping 方法映射关系](#232-requestmapping-方法映射关系)
-    - [2.3.3 @RequestBody注解接收Post请求ContentType为application/x-www-form-urlencoded格式的数据](#233-requestbody注解接收post请求contenttype为applicationx-www-form-urlencoded格式的数据)
-    - [2.3.4 @RequestMapping支持多种请求方法](#234-requestmapping支持多种请求方法)
-    - [2.3.5 @RequestMapping指定request和response的contentType](#235-requestmapping指定request和response的contenttype)
-    - [2.3.6 SpringBoot使用对象来接收query参数](#236-springboot使用对象来接收query参数)
-    - [2.3.7 Spring mvc 全局异常处理注解@ExceptionHandler](#237-spring-mvc-全局异常处理注解exceptionhandler)
-    - [2.3.8 Spring获取ioc容器上下文的两种方式](#238-spring获取ioc容器上下文的两种方式)
-    - [2.3.9 Spring核心](#239-spring核心)
-    - [2.3.10 Spring bean生命周期](#2310-spring-bean生命周期)
-    - [2.3.11 SpringBoot是job注解和异步调用注解生效前提](#2311-springboot是job注解和异步调用注解生效前提)
-    - [2.3.12 Springboot yml文件配置的坑](#2312-springboot-yml文件配置的坑)
+    - [2.3.1 @RequestParam 类型映射](#231-requestparam-%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
+    - [2.3.2 @RequestMapping 方法映射关系](#232-requestmapping-%e6%96%b9%e6%b3%95%e6%98%a0%e5%b0%84%e5%85%b3%e7%b3%bb)
+    - [2.3.3 @RequestBody注解接收Post请求ContentType为application/x-www-form-urlencoded格式的数据](#233-requestbody%e6%b3%a8%e8%a7%a3%e6%8e%a5%e6%94%b6post%e8%af%b7%e6%b1%82contenttype%e4%b8%baapplicationx-www-form-urlencoded%e6%a0%bc%e5%bc%8f%e7%9a%84%e6%95%b0%e6%8d%ae)
+    - [2.3.4 @RequestMapping支持多种请求方法](#234-requestmapping%e6%94%af%e6%8c%81%e5%a4%9a%e7%a7%8d%e8%af%b7%e6%b1%82%e6%96%b9%e6%b3%95)
+    - [2.3.5 @RequestMapping指定request和response的contentType](#235-requestmapping%e6%8c%87%e5%ae%9arequest%e5%92%8cresponse%e7%9a%84contenttype)
+    - [2.3.6 SpringBoot使用对象来接收query参数](#236-springboot%e4%bd%bf%e7%94%a8%e5%af%b9%e8%b1%a1%e6%9d%a5%e6%8e%a5%e6%94%b6query%e5%8f%82%e6%95%b0)
+    - [2.3.7 Spring mvc 全局异常处理注解@ExceptionHandler](#237-spring-mvc-%e5%85%a8%e5%b1%80%e5%bc%82%e5%b8%b8%e5%a4%84%e7%90%86%e6%b3%a8%e8%a7%a3exceptionhandler)
+    - [2.3.8 Spring获取ioc容器上下文的两种方式](#238-spring%e8%8e%b7%e5%8f%96ioc%e5%ae%b9%e5%99%a8%e4%b8%8a%e4%b8%8b%e6%96%87%e7%9a%84%e4%b8%a4%e7%a7%8d%e6%96%b9%e5%bc%8f)
+    - [2.3.9 Spring核心](#239-spring%e6%a0%b8%e5%bf%83)
+    - [2.3.10 Spring bean生命周期](#2310-spring-bean%e7%94%9f%e5%91%bd%e5%91%a8%e6%9c%9f)
+    - [2.3.11 SpringBoot是job注解和异步调用注解生效前提](#2311-springboot%e6%98%afjob%e6%b3%a8%e8%a7%a3%e5%92%8c%e5%bc%82%e6%ad%a5%e8%b0%83%e7%94%a8%e6%b3%a8%e8%a7%a3%e7%94%9f%e6%95%88%e5%89%8d%e6%8f%90)
+    - [2.3.12 Springboot yml文件配置的坑](#2312-springboot-yml%e6%96%87%e4%bb%b6%e9%85%8d%e7%bd%ae%e7%9a%84%e5%9d%91)
+    - [2.3.13 @Autowired和@Resource的区别](#2313-autowired%e5%92%8cresource%e7%9a%84%e5%8c%ba%e5%88%ab)
+    - [2.3.14 SpringBoot默认包扫描路径](#2314-springboot%e9%bb%98%e8%ae%a4%e5%8c%85%e6%89%ab%e6%8f%8f%e8%b7%af%e5%be%84)
   - [2.4 Mybatis](#24-mybatis)
-    - [2.4.1 parameterType为int/long时, 参数为0的处理](#241-parametertype为intlong时-参数为0的处理)
-    - [2.4.2 $和#区别](#242-和区别)
-    - [2.4.3 ORM映射文件 type和map后缀的区别](#243-orm映射文件-type和map后缀的区别)
-    - [2.4.4 Mybatis resultMap中type=map, 使用枚举的typeHandler前提](#244-mybatis-resultmap中typemap-使用枚举的typehandler前提)
+    - [2.4.1 parameterType为int/long时, 参数为0的处理](#241-parametertype%e4%b8%baintlong%e6%97%b6-%e5%8f%82%e6%95%b0%e4%b8%ba0%e7%9a%84%e5%a4%84%e7%90%86)
+    - [2.4.2 $和#区别](#242-%e5%92%8c%e5%8c%ba%e5%88%ab)
+    - [2.4.3 ORM映射文件 type和map后缀的区别](#243-orm%e6%98%a0%e5%b0%84%e6%96%87%e4%bb%b6-type%e5%92%8cmap%e5%90%8e%e7%bc%80%e7%9a%84%e5%8c%ba%e5%88%ab)
+    - [2.4.4 Mybatis resultMap中type=map, 使用枚举的typeHandler前提](#244-mybatis-resultmap%e4%b8%adtypemap-%e4%bd%bf%e7%94%a8%e6%9e%9a%e4%b8%be%e7%9a%84typehandler%e5%89%8d%e6%8f%90)
+    - [2.4.5 使用springboot 通过继承SqlSessionDaoSupport类集成mybatis](#245-%e4%bd%bf%e7%94%a8springboot-%e9%80%9a%e8%bf%87%e7%bb%a7%e6%89%bfsqlsessiondaosupport%e7%b1%bb%e9%9b%86%e6%88%90mybatis)
   - [2.5 MySql](#25-mysql)
     - [2.5.1 export database/table command](#251-export-databasetable-command)
     - [2.5.2 import database/table command](#252-import-databasetable-command)
-    - [2.5.3 mysql压缩版本()启动步骤](#253-mysql压缩版本启动步骤)
-    - [2.5.5 存储过程](#255-存储过程)
-    - [2.5.6 DML和DDL概念](#256-dml和ddl概念)
-    - [2.5.7 mysql连接数不够](#257-mysql连接数不够)
+    - [2.5.3 mysql压缩版本()启动步骤](#253-mysql%e5%8e%8b%e7%bc%a9%e7%89%88%e6%9c%ac%e5%90%af%e5%8a%a8%e6%ad%a5%e9%aa%a4)
+    - [2.5.5 存储过程](#255-%e5%ad%98%e5%82%a8%e8%bf%87%e7%a8%8b)
+    - [2.5.6 DML和DDL概念](#256-dml%e5%92%8cddl%e6%a6%82%e5%bf%b5)
+    - [2.5.7 mysql连接数不够](#257-mysql%e8%bf%9e%e6%8e%a5%e6%95%b0%e4%b8%8d%e5%a4%9f)
     - [2.5.8 flyway](#258-flyway)
-    - [2.5.9 mysql sql优化](#259-mysql-sql优化)
+    - [2.5.9 mysql sql优化](#259-mysql-sql%e4%bc%98%e5%8c%96)
   - [2.6 Elasticsearch](#26-elasticsearch)
-    - [2.6.1 linux构建es的坑](#261-linux构建es的坑)
+    - [2.6.1 linux构建es的坑](#261-linux%e6%9e%84%e5%bb%baes%e7%9a%84%e5%9d%91)
   - [2.7 Redis](#27-redis)
-    - [2.7.1 手动暂时性的设置密码](#271-手动暂时性的设置密码)
-    - [2.7.2 redis配置远程支持连接](#272-redis配置远程支持连接)
+    - [2.7.1 手动暂时性的设置密码](#271-%e6%89%8b%e5%8a%a8%e6%9a%82%e6%97%b6%e6%80%a7%e7%9a%84%e8%ae%be%e7%bd%ae%e5%af%86%e7%a0%81)
+    - [2.7.2 redis配置远程支持连接](#272-redis%e9%85%8d%e7%bd%ae%e8%bf%9c%e7%a8%8b%e6%94%af%e6%8c%81%e8%bf%9e%e6%8e%a5)
   - [2.8 Maven](#28-maven)
-    - [2.8.1 install maven仓库找不到的jar包](#281-install-maven仓库找不到的jar包)
-    - [2.8.2 maven profiles集成springboot build多环境](#282-maven-profiles集成springboot-build多环境)
-    - [2.8.3 maven pom文件scope解析](#283-maven-pom文件scope解析)
-    - [2.8.4 maven项目打包类型](#284-maven项目打包类型)
-    - [2.8.5 maven代码混淆插件导致spring 创建的bean找不到类型](#285-maven代码混淆插件导致spring-创建的bean找不到类型)
+    - [2.8.1 install maven仓库找不到的jar包](#281-install-maven%e4%bb%93%e5%ba%93%e6%89%be%e4%b8%8d%e5%88%b0%e7%9a%84jar%e5%8c%85)
+    - [2.8.2 maven profiles集成springboot build多环境](#282-maven-profiles%e9%9b%86%e6%88%90springboot-build%e5%a4%9a%e7%8e%af%e5%a2%83)
+    - [2.8.3 maven pom文件scope解析](#283-maven-pom%e6%96%87%e4%bb%b6scope%e8%a7%a3%e6%9e%90)
+    - [2.8.4 maven项目打包类型](#284-maven%e9%a1%b9%e7%9b%ae%e6%89%93%e5%8c%85%e7%b1%bb%e5%9e%8b)
+    - [2.8.5 maven代码混淆插件导致spring 创建的bean找不到类型](#285-maven%e4%bb%a3%e7%a0%81%e6%b7%b7%e6%b7%86%e6%8f%92%e4%bb%b6%e5%af%bc%e8%87%b4spring-%e5%88%9b%e5%bb%ba%e7%9a%84bean%e6%89%be%e4%b8%8d%e5%88%b0%e7%b1%bb%e5%9e%8b)
   - [2.9 Git](#29-git)
-    - [2.9.1 回退版本](#291-回退版本)
-    - [2.9.2 查看分支树](#292-查看分支树)
-    - [2.9.3 只查看commitId和comments的背景](#293-只查看commitid和comments的背景)
-    - [2.9.4 cherry-pick和merge的区别](#294-cherry-pick和merge的区别)
-    - [2.9.5 合并commit](#295-合并commit)
-    - [2.9.6 git reset HEAD~ 带来的坑](#296-git-reset-head-带来的坑)
-    - [2.9.7 Github中提交的记录在Contribution中看不到](#297-github中提交的记录在contribution中看不到)
-  - [2.10 设计模式与应用](#210-设计模式与应用)
-    - [2.10.1 简单工厂 + java多态性完成订单流水操作](#2101-简单工厂--java多态性完成订单流水操作)
-    - [2.10.2 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作](#2102-适配器模式--动态代理集成第三方类库-完成日志记录操作)
-    - [2.10.3 模板方法](#2103-模板方法)
-    - [2.10.4 观察者模式](#2104-观察者模式)
-- [三. DevOps](#三-devops)
+    - [2.9.1 回退版本](#291-%e5%9b%9e%e9%80%80%e7%89%88%e6%9c%ac)
+    - [2.9.2 查看分支树](#292-%e6%9f%a5%e7%9c%8b%e5%88%86%e6%94%af%e6%a0%91)
+    - [2.9.3 只查看commitId和comments的背景](#293-%e5%8f%aa%e6%9f%a5%e7%9c%8bcommitid%e5%92%8ccomments%e7%9a%84%e8%83%8c%e6%99%af)
+    - [2.9.4 cherry-pick和merge的区别](#294-cherry-pick%e5%92%8cmerge%e7%9a%84%e5%8c%ba%e5%88%ab)
+    - [2.9.5 合并commit](#295-%e5%90%88%e5%b9%b6commit)
+    - [2.9.6 git reset HEAD~ 带来的坑](#296-git-reset-head-%e5%b8%a6%e6%9d%a5%e7%9a%84%e5%9d%91)
+    - [2.9.7 Github中提交的记录在Contribution中看不到](#297-github%e4%b8%ad%e6%8f%90%e4%ba%a4%e7%9a%84%e8%ae%b0%e5%bd%95%e5%9c%a8contribution%e4%b8%ad%e7%9c%8b%e4%b8%8d%e5%88%b0)
+  - [2.10 设计模式与应用](#210-%e8%ae%be%e8%ae%a1%e6%a8%a1%e5%bc%8f%e4%b8%8e%e5%ba%94%e7%94%a8)
+    - [2.10.1 简单工厂 + java多态性完成订单流水操作](#2101-%e7%ae%80%e5%8d%95%e5%b7%a5%e5%8e%82--java%e5%a4%9a%e6%80%81%e6%80%a7%e5%ae%8c%e6%88%90%e8%ae%a2%e5%8d%95%e6%b5%81%e6%b0%b4%e6%93%8d%e4%bd%9c)
+    - [2.10.2 适配器模式 + 动态代理集成第三方类库, 完成日志记录操作](#2102-%e9%80%82%e9%85%8d%e5%99%a8%e6%a8%a1%e5%bc%8f--%e5%8a%a8%e6%80%81%e4%bb%a3%e7%90%86%e9%9b%86%e6%88%90%e7%ac%ac%e4%b8%89%e6%96%b9%e7%b1%bb%e5%ba%93-%e5%ae%8c%e6%88%90%e6%97%a5%e5%bf%97%e8%ae%b0%e5%bd%95%e6%93%8d%e4%bd%9c)
+    - [2.10.3 模板方法](#2103-%e6%a8%a1%e6%9d%bf%e6%96%b9%e6%b3%95)
+    - [2.10.4 观察者模式](#2104-%e8%a7%82%e5%af%9f%e8%80%85%e6%a8%a1%e5%bc%8f)
+- [三. DevOps](#%e4%b8%89-devops)
   - [3.1 Docker](#31-docker)
-    - [3.1.1 搭建远程本地仓库](#311-搭建远程本地仓库)
-    - [3.1.2 push镜像到本地仓库](#312-push镜像到本地仓库)
-    - [3.1.3 使用ssh远程执行命令运行容器](#313-使用ssh远程执行命令运行容器)
-    - [3.1.4 挂载宿主机目录](#314-挂载宿主机目录)
-    - [3.1.5 ADD命令的坑](#315-add命令的坑)
-    - [3.1.6 Dockerfile常见命令解析](#316-dockerfile常见命令解析)
-    - [3.1.7 指定docker 容器的时间参照物](#317-指定docker-容器的时间参照物)
+    - [3.1.1 搭建远程本地仓库](#311-%e6%90%ad%e5%bb%ba%e8%bf%9c%e7%a8%8b%e6%9c%ac%e5%9c%b0%e4%bb%93%e5%ba%93)
+    - [3.1.2 push镜像到本地仓库](#312-push%e9%95%9c%e5%83%8f%e5%88%b0%e6%9c%ac%e5%9c%b0%e4%bb%93%e5%ba%93)
+    - [3.1.3 使用ssh远程执行命令运行容器](#313-%e4%bd%bf%e7%94%a8ssh%e8%bf%9c%e7%a8%8b%e6%89%a7%e8%a1%8c%e5%91%bd%e4%bb%a4%e8%bf%90%e8%a1%8c%e5%ae%b9%e5%99%a8)
+    - [3.1.4 挂载宿主机目录](#314-%e6%8c%82%e8%bd%bd%e5%ae%bf%e4%b8%bb%e6%9c%ba%e7%9b%ae%e5%bd%95)
+    - [3.1.5 ADD命令的坑](#315-add%e5%91%bd%e4%bb%a4%e7%9a%84%e5%9d%91)
+    - [3.1.6 Dockerfile常见命令解析](#316-dockerfile%e5%b8%b8%e8%a7%81%e5%91%bd%e4%bb%a4%e8%a7%a3%e6%9e%90)
+    - [3.1.7 指定docker 容器的时间参照物](#317-%e6%8c%87%e5%ae%9adocker-%e5%ae%b9%e5%99%a8%e7%9a%84%e6%97%b6%e9%97%b4%e5%8f%82%e7%85%a7%e7%89%a9)
   - [3.2 Jenkins](#32-jenkins)
-    - [3.2.1 自动化部署maven项目](#321-自动化部署maven项目)
-    - [3.2.2 多job部署, job间传值](#322-多job部署-job间传值)
-    - [3.2.3 linux不同用户运行jenkins.war](#323-linux不同用户运行jenkinswar)
-    - [3.2.4 Jenkins支持maven多模块项目(每个模块都是一个git仓库)多环境同时部署思想](#324-jenkins支持maven多模块项目每个模块都是一个git仓库多环境同时部署思想)
-    - [3.2.5 jenkins multijob build多模块(每个模块都是一个git仓库)](#325-jenkins-multijob-build多模块每个模块都是一个git仓库)
-    - [3.2.6 jenkins Multijob 参数传递规则:](#326-jenkins-multijob-参数传递规则)
-    - [3.2.7 jenkins使用nohup后台运行jar包](#327-jenkins使用nohup后台运行jar包)
-    - [3.2.8 jenkins运行mvn命令找不到](#328-jenkins运行mvn命令找不到)
-  - [3.3 Shell脚本](#33-shell脚本)
-    - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-自定义shell脚本-完成maven多项目自动拉取远程仓库代码操作)
-    - [3.3.2 ENV=${ENV:-"local"} 代码含义](#332-envenv-local-代码含义)
-    - [3.3.3 ssh执行远程命令awk命令无法执行的问题](#333-ssh执行远程命令awk命令无法执行的问题)
-    - [3.3.4 Sed命令根据key修改文件内容](#334-sed命令根据key修改文件内容)
-    - [3.3.4 Sed和Rename命令修改文件名](#334-sed和rename命令修改文件名)
+    - [3.2.1 自动化部署maven项目](#321-%e8%87%aa%e5%8a%a8%e5%8c%96%e9%83%a8%e7%bd%b2maven%e9%a1%b9%e7%9b%ae)
+    - [3.2.2 多job部署, job间传值](#322-%e5%a4%9ajob%e9%83%a8%e7%bd%b2-job%e9%97%b4%e4%bc%a0%e5%80%bc)
+    - [3.2.3 linux不同用户运行jenkins.war](#323-linux%e4%b8%8d%e5%90%8c%e7%94%a8%e6%88%b7%e8%bf%90%e8%a1%8cjenkinswar)
+    - [3.2.4 Jenkins支持maven多模块项目(每个模块都是一个git仓库)多环境同时部署思想](#324-jenkins%e6%94%af%e6%8c%81maven%e5%a4%9a%e6%a8%a1%e5%9d%97%e9%a1%b9%e7%9b%ae%e6%af%8f%e4%b8%aa%e6%a8%a1%e5%9d%97%e9%83%bd%e6%98%af%e4%b8%80%e4%b8%aagit%e4%bb%93%e5%ba%93%e5%a4%9a%e7%8e%af%e5%a2%83%e5%90%8c%e6%97%b6%e9%83%a8%e7%bd%b2%e6%80%9d%e6%83%b3)
+    - [3.2.5 jenkins multijob build多模块(每个模块都是一个git仓库)](#325-jenkins-multijob-build%e5%a4%9a%e6%a8%a1%e5%9d%97%e6%af%8f%e4%b8%aa%e6%a8%a1%e5%9d%97%e9%83%bd%e6%98%af%e4%b8%80%e4%b8%aagit%e4%bb%93%e5%ba%93)
+    - [3.2.6 jenkins Multijob 参数传递规则:](#326-jenkins-multijob-%e5%8f%82%e6%95%b0%e4%bc%a0%e9%80%92%e8%a7%84%e5%88%99)
+    - [3.2.7 jenkins使用nohup后台运行jar包](#327-jenkins%e4%bd%bf%e7%94%a8nohup%e5%90%8e%e5%8f%b0%e8%bf%90%e8%a1%8cjar%e5%8c%85)
+    - [3.2.8 jenkins运行mvn命令找不到](#328-jenkins%e8%bf%90%e8%a1%8cmvn%e5%91%bd%e4%bb%a4%e6%89%be%e4%b8%8d%e5%88%b0)
+  - [3.3 Shell脚本](#33-shell%e8%84%9a%e6%9c%ac)
+    - [3.3.1 自定义shell脚本, 完成maven多项目自动拉取远程仓库代码操作](#331-%e8%87%aa%e5%ae%9a%e4%b9%89shell%e8%84%9a%e6%9c%ac-%e5%ae%8c%e6%88%90maven%e5%a4%9a%e9%a1%b9%e7%9b%ae%e8%87%aa%e5%8a%a8%e6%8b%89%e5%8f%96%e8%bf%9c%e7%a8%8b%e4%bb%93%e5%ba%93%e4%bb%a3%e7%a0%81%e6%93%8d%e4%bd%9c)
+    - [3.3.2 ENV=${ENV:-"local"} 代码含义](#332-envenv-%22local%22-%e4%bb%a3%e7%a0%81%e5%90%ab%e4%b9%89)
+    - [3.3.3 ssh执行远程命令awk命令无法执行的问题](#333-ssh%e6%89%a7%e8%a1%8c%e8%bf%9c%e7%a8%8b%e5%91%bd%e4%bb%a4awk%e5%91%bd%e4%bb%a4%e6%97%a0%e6%b3%95%e6%89%a7%e8%a1%8c%e7%9a%84%e9%97%ae%e9%a2%98)
+    - [3.3.4 Sed命令根据key修改文件内容](#334-sed%e5%91%bd%e4%bb%a4%e6%a0%b9%e6%8d%aekey%e4%bf%ae%e6%94%b9%e6%96%87%e4%bb%b6%e5%86%85%e5%ae%b9)
+    - [3.3.4 Sed和Rename命令修改文件名](#334-sed%e5%92%8crename%e5%91%bd%e4%bb%a4%e4%bf%ae%e6%94%b9%e6%96%87%e4%bb%b6%e5%90%8d)
   - [3.4 Nginx](#34-nginx)
-    - [3.4.1 配置反向代理](#341-配置反向代理)
-    - [3.4.2 配置多个vue.js单页面项目](#342-配置多个vuejs单页面项目)
-    - [3.4.3 docker化basic auth(可配)](#343-docker化basic-auth可配)
-    - [3.4.4 配置Https证书, 支持https访问.](#344-配置https证书-支持https访问)
-- [四. Linux](#四-linux)
-  - [4.1 常用命令(常忘)](#41-常用命令常忘)
-    - [4.1.1 给文件添加可执行权限](#411-给文件添加可执行权限)
-    - [4.1.2 删除当前文件夹内所有内容](#412-删除当前文件夹内所有内容)
-    - [4.1.3 压缩当前文件夹为zip包](#413-压缩当前文件夹为zip包)
-    - [4.1.4 解压缩zip压缩包到当前目录](#414-解压缩zip压缩包到当前目录)
-    - [4.1.5 查看某个文件的大小](#415-查看某个文件的大小)
-    - [4.1.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#416-列出文件夹下面第一级每个文件的大小包括文件夹和文件)
-    - [4.1.7 查找文件命令](#417-查找文件命令)
-    - [4.1.8 查找某个端口被占用](#418-查找某个端口被占用)
-    - [4.1.9 查看linux各进程内存使用情况](#419-查看linux各进程内存使用情况)
-    - [4.1.10 Linux 启动项目后台保留策略](#4110-linux-启动项目后台保留策略)
-    - [4.1.11 cp -r 命令的坑](#4111-cp--r-命令的坑)
-    - [4.1.12 清除所有log文件(内存不够时)](#4112-清除所有log文件内存不够时)
-    - [4.1.13 压缩成tar.gz压缩包](#4113-压缩成targz压缩包)
-    - [4.1.14 解压缩tar.gz包](#4114-解压缩targz包)
-    - [4.1.15 Linux文件权限查看及无权限解决方案](#4115-linux文件权限查看及无权限解决方案)
-- [五. Http](#五-http)
+    - [3.4.1 配置反向代理](#341-%e9%85%8d%e7%bd%ae%e5%8f%8d%e5%90%91%e4%bb%a3%e7%90%86)
+    - [3.4.2 配置多个vue.js单页面项目](#342-%e9%85%8d%e7%bd%ae%e5%a4%9a%e4%b8%aavuejs%e5%8d%95%e9%a1%b5%e9%9d%a2%e9%a1%b9%e7%9b%ae)
+    - [3.4.3 docker化basic auth(可配)](#343-docker%e5%8c%96basic-auth%e5%8f%af%e9%85%8d)
+    - [3.4.4 配置Https证书, 支持https访问.](#344-%e9%85%8d%e7%bd%aehttps%e8%af%81%e4%b9%a6-%e6%94%af%e6%8c%81https%e8%ae%bf%e9%97%ae)
+- [四. Linux](#%e5%9b%9b-linux)
+  - [4.1 常用命令(常忘)](#41-%e5%b8%b8%e7%94%a8%e5%91%bd%e4%bb%a4%e5%b8%b8%e5%bf%98)
+    - [4.1.1 给文件添加可执行权限](#411-%e7%bb%99%e6%96%87%e4%bb%b6%e6%b7%bb%e5%8a%a0%e5%8f%af%e6%89%a7%e8%a1%8c%e6%9d%83%e9%99%90)
+    - [4.1.2 删除当前文件夹内所有内容](#412-%e5%88%a0%e9%99%a4%e5%bd%93%e5%89%8d%e6%96%87%e4%bb%b6%e5%a4%b9%e5%86%85%e6%89%80%e6%9c%89%e5%86%85%e5%ae%b9)
+    - [4.1.3 压缩当前文件夹为zip包](#413-%e5%8e%8b%e7%bc%a9%e5%bd%93%e5%89%8d%e6%96%87%e4%bb%b6%e5%a4%b9%e4%b8%bazip%e5%8c%85)
+    - [4.1.4 解压缩zip压缩包到当前目录](#414-%e8%a7%a3%e5%8e%8b%e7%bc%a9zip%e5%8e%8b%e7%bc%a9%e5%8c%85%e5%88%b0%e5%bd%93%e5%89%8d%e7%9b%ae%e5%bd%95)
+    - [4.1.5 查看某个文件的大小](#415-%e6%9f%a5%e7%9c%8b%e6%9f%90%e4%b8%aa%e6%96%87%e4%bb%b6%e7%9a%84%e5%a4%a7%e5%b0%8f)
+    - [4.1.6 列出文件夹下面第一级每个文件的大小(包括文件夹和文件)](#416-%e5%88%97%e5%87%ba%e6%96%87%e4%bb%b6%e5%a4%b9%e4%b8%8b%e9%9d%a2%e7%ac%ac%e4%b8%80%e7%ba%a7%e6%af%8f%e4%b8%aa%e6%96%87%e4%bb%b6%e7%9a%84%e5%a4%a7%e5%b0%8f%e5%8c%85%e6%8b%ac%e6%96%87%e4%bb%b6%e5%a4%b9%e5%92%8c%e6%96%87%e4%bb%b6)
+    - [4.1.7 查找文件命令](#417-%e6%9f%a5%e6%89%be%e6%96%87%e4%bb%b6%e5%91%bd%e4%bb%a4)
+    - [4.1.8 查找某个端口被占用](#418-%e6%9f%a5%e6%89%be%e6%9f%90%e4%b8%aa%e7%ab%af%e5%8f%a3%e8%a2%ab%e5%8d%a0%e7%94%a8)
+    - [4.1.9 查看linux各进程内存使用情况](#419-%e6%9f%a5%e7%9c%8blinux%e5%90%84%e8%bf%9b%e7%a8%8b%e5%86%85%e5%ad%98%e4%bd%bf%e7%94%a8%e6%83%85%e5%86%b5)
+    - [4.1.10 Linux 启动项目后台保留策略](#4110-linux-%e5%90%af%e5%8a%a8%e9%a1%b9%e7%9b%ae%e5%90%8e%e5%8f%b0%e4%bf%9d%e7%95%99%e7%ad%96%e7%95%a5)
+    - [4.1.11 cp -r 命令的坑](#4111-cp--r-%e5%91%bd%e4%bb%a4%e7%9a%84%e5%9d%91)
+    - [4.1.12 清除所有log文件(内存不够时)](#4112-%e6%b8%85%e9%99%a4%e6%89%80%e6%9c%89log%e6%96%87%e4%bb%b6%e5%86%85%e5%ad%98%e4%b8%8d%e5%a4%9f%e6%97%b6)
+    - [4.1.13 压缩成tar.gz压缩包](#4113-%e5%8e%8b%e7%bc%a9%e6%88%90targz%e5%8e%8b%e7%bc%a9%e5%8c%85)
+    - [4.1.14 解压缩tar.gz包](#4114-%e8%a7%a3%e5%8e%8b%e7%bc%a9targz%e5%8c%85)
+    - [4.1.15 Linux文件权限查看及无权限解决方案](#4115-linux%e6%96%87%e4%bb%b6%e6%9d%83%e9%99%90%e6%9f%a5%e7%9c%8b%e5%8f%8a%e6%97%a0%e6%9d%83%e9%99%90%e8%a7%a3%e5%86%b3%e6%96%b9%e6%a1%88)
+- [五. Http](#%e4%ba%94-http)
   - [5.1 ContentType](#51-contenttype)
-- [六. IDEA](#六-idea)
-  - [6.1 快捷键](#61-快捷键)
-    - [6.1.1 查看接口或接口中的方法实现类](#611-查看接口或接口中的方法实现类)
-- [七. 阿里云oss](#七-阿里云oss)
-  - [7.1 上传图片](#71-上传图片)
-    - [7.1.1 私密上传base64格式图片](#711-私密上传base64格式图片)
-  - [7.2 下载图片](#72-下载图片)
-    - [7.2.1 前端访问私密图片](#721-前端访问私密图片)
+- [六. IDEA](#%e5%85%ad-idea)
+  - [6.1 快捷键](#61-%e5%bf%ab%e6%8d%b7%e9%94%ae)
+    - [6.1.1 查看接口或接口中的方法实现类](#611-%e6%9f%a5%e7%9c%8b%e6%8e%a5%e5%8f%a3%e6%88%96%e6%8e%a5%e5%8f%a3%e4%b8%ad%e7%9a%84%e6%96%b9%e6%b3%95%e5%ae%9e%e7%8e%b0%e7%b1%bb)
+- [七. 阿里云oss](#%e4%b8%83-%e9%98%bf%e9%87%8c%e4%ba%91oss)
+  - [7.1 上传图片](#71-%e4%b8%8a%e4%bc%a0%e5%9b%be%e7%89%87)
+    - [7.1.1 私密上传base64格式图片](#711-%e7%a7%81%e5%af%86%e4%b8%8a%e4%bc%a0base64%e6%a0%bc%e5%bc%8f%e5%9b%be%e7%89%87)
+  - [7.2 下载图片](#72-%e4%b8%8b%e8%bd%bd%e5%9b%be%e7%89%87)
+    - [7.2.1 前端访问私密图片](#721-%e5%89%8d%e7%ab%af%e8%ae%bf%e9%97%ae%e7%a7%81%e5%af%86%e5%9b%be%e7%89%87)
 
 <!-- /TOC -->
 
@@ -1141,6 +1144,27 @@ amount += 123;  --> Null pointer exception , 底层后调用 amount.valueOf() + 
       spring在将配置文件load到内存后, 使用@Value("${product.no}")的方式是会报错的: 报无这样的key
       为啥呢？ 因为spring会将key load成 product[false] 或 product[true]
 
+#### 2.3.13 @Autowired和@Resource的区别
+* @Autowired: 默认按照byType的方式进行bean匹配, 是spring框架中的注解
+* @Resource: 默认按照byName的方式进行bean匹配, 是jdk中自带的注解
+
+#### 2.3.14 SpringBoot默认包扫描路径
+* 默认包扫描路径为Springboot项目入口类所在包及子包，所以如果项目中会依赖一些common的jar包, 并且jar包中包含一些
+  springboot的注解时, 必须要保证依赖common包的路径能被springboot扫描注解时扫描到
+  
+  eg: 
+    ```
+      假设一个springboot项目依赖一个jar包, 其中这个jar包会存在一个spring 上下文的工具类(一般用于因加载顺序无法
+      进行依赖注入属性时, 会用它来获取spring管理的bean, 通常是实现ApplicationContextAware接口)。 当在使用redis
+      作为mybatis的二级缓存时, 需要对实现mybatis Cache接口的类添加redisTemplate类型的对象, 并重写一些方法,
+      此时redisTemplate是无法依赖注入进去的。 此时就会通过获取spring上下文的工具类来获取bean, 所以此时若该工具类
+      存在实例化bean的相关注解时, 必须保证该类会在springboot的包扫描有效路径下。
+      
+      不仅是在这种case下, 比如说在过滤器、拦截器中要注入一些属性时, 也是会注入失败的(因为过滤器或者拦截器加载的时
+      间是在spring上下文之前的), 此时必须要依赖spring上下文来获取bean对象。
+    ```
+  
+
 ### 2.4 Mybatis
 #### 2.4.1 parameterType为int/long时, 参数为0的处理
 * 若传入的参数为0, mybatis会将它当成```空字符串```处理, 所以会查出name为空字符串的数据
@@ -1184,6 +1208,10 @@ amount += 123;  --> Null pointer exception , 底层后调用 amount.valueOf() + 
     </resultMap>
   ```
 
+#### 2.4.5 使用springboot 通过继承SqlSessionDaoSupport类集成mybatis
+* 必须重写setSqlSessionTemplate或者setSqlSessionFactory方法, 同时在方法中添加``@Autowire``注解来开启mybatis功能(注入sqlSessionTemplate)，
+  否则会抛初始化sqlSessionTemplate相关的异常
+
 ### 2.5 MySql
 #### 2.5.1 export database/table command
 ```mysql
@@ -1223,55 +1251,56 @@ ps: --default-character-set=xxx  编码格式具体根据导出的db时选择的
 ```
 #### 2.5.5 存储过程
 * 语法:
-```mysql
-DELIMITER $$
-DROP PROCEDURE IF EXISTS testProc2$$
-CREATE PROCEDURE testProc2()
-BEGIN
-  DECLARE username INT;
-  DECLARE done INT DEFAULT 0; -- 定义一个done变量, 用来判断cursor是否继续循环
-  DECLARE my_cur CURSOR FOR SELECT `name` FROM `info`;
-  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = true; -- 如果游标FETCH NEXT无数据了的话, 那么就会设置done为true
-  OPEN my_cur;
-    FETCH my_cur INTO username;
-    WHILE(NOT done) DO
-      INSERT INTO user_info(username) VALUES(username);
-      FETCH my_cur INTO username;
-    END WHILE;
-  CLOSE my_cur;
-END;
-$$
-DELIMITER ;
-```
-注意: 
-1. 存储过程内定义的变量尽量不与需要操作的表的字段一致, 否则会将表中的字段的值填充到变量中.
-2. 一般使用存储过程的场景为:
-     * 需要频繁操作同一个sql语句. eg: 在权限表中, 每添加一个权限就需要将该权限与超级管理员关联起来. 此时可以创建一个将权限关联至超级管理员的存储过程
-     * 当更新表字段需要同一个表中的字段作为条件时(mysql会报错``` #1093 - You can't specify target table 'xxxx' for update in FROM clause ```).
-       意思就是: 不能先select出同一表中的某些值，再update这个表(在同一语句中)
-       当然也可以采用嵌套子查询的方式解决, 即将select出来的结果当作一个视图, 再将视图作为条件更新表字段
+  ```mysql
+    DELIMITER $$
+    DROP PROCEDURE IF EXISTS testProc2$$
+    CREATE PROCEDURE testProc2()
+    BEGIN
+      DECLARE username INT;
+      DECLARE done INT DEFAULT 0; -- 定义一个done变量, 用来判断cursor是否继续循环
+      DECLARE my_cur CURSOR FOR SELECT `name` FROM `info`;
+      DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = true; -- 如果游标FETCH NEXT无数据了的话, 那么就会设置done为true
+      OPEN my_cur;
+        FETCH my_cur INTO username;
+        WHILE(NOT done) DO
+          INSERT INTO user_info(username) VALUES(username);
+          FETCH my_cur INTO username;
+        END WHILE;
+      CLOSE my_cur;
+    END;
+    $$
+    DELIMITER ;
+  ```
+  注意: 
+  1. 存储过程内定义的变量尽量不与需要操作的表的字段一致, 否则会将表中的字段的值填充到变量中.
+  2. 一般使用存储过程的场景为:
+      * 需要频繁操作同一个sql语句. eg: 在权限表中, 每添加一个权限就需要将该权限与超级管理员关联起来. 此时可以创建一个将权限关联至超级管理员的存储过程
+      * 当更新表字段需要同一个表中的字段作为条件时(mysql会报错``` #1093 - You can't specify target table 'xxxx' for update in FROM clause ```).
+        意思就是: 不能先select出同一表中的某些值，再update这个表(在同一语句中)
+        当然也可以采用嵌套子查询的方式解决, 即将select出来的结果当作一个视图, 再将视图作为条件更新表字段
+
 #### 2.5.6 DML和DDL概念
-```
-  DDL(DATA DEFINITAION LANGUAGE 数据定义语言): 使用范围: 对database, table有操作 eg: ALTER DROP CREATE
-  DML(DATA MANIPULATION LANGUAGE 数据操纵语言): 使用范围: 对数据的操作 update,create,insert,delete,存储过程, 视图等等
-```
+  ```
+    DDL(DATA DEFINITAION LANGUAGE 数据定义语言): 使用范围: 对database, table有操作 eg: ALTER DROP CREATE
+    DML(DATA MANIPULATION LANGUAGE 数据操纵语言): 使用范围: 对数据的操作 update,create,insert,delete,存储过程, 视图等等
+  ```
 #### 2.5.7 mysql连接数不够
 * 背景: 当整个团队集体开发某个需求时, 通常会选择一个人的db作为服务器db, 此时容易造成数据库连接池不够
 解决方案:
-```mysql
--- 查看数据库最大连接数
-SHOW variables LIKE '%max_connections%';
+  ```mysql
+    -- 查看数据库最大连接数
+    SHOW variables LIKE '%max_connections%';
 
-* 方案1:
--- 重新设置全局最大链接数变量
-SET GLOBAL max_connections=1024;
+    * 方案1:
+    -- 重新设置全局最大链接数变量
+    SET GLOBAL max_connections=1024;
 
-但，这种方式在重启mysql服务时就会失效
+    但，这种方式在重启mysql服务时就会失效
 
-* 方案2:
-修改mysql配置文件my.cnf，在[mysqld]段中添加或修改max_connections值：
-max_connections=1024
-```
+    * 方案2:
+    修改mysql配置文件my.cnf，在[mysqld]段中添加或修改max_connections值：
+    max_connections=1024
+  ```
 #### 2.5.8 flyway
 #### 2.5.9 mysql sql优化
 * 前提: 首先得找出哪些sql需要被优化
@@ -1431,19 +1460,19 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
   但同时~后面可以接数字, 表示包含当前版本的前面N个版本, eg HEAD~2 表示包含当前版本的前面2个版本
 ```
 #### 2.9.2 查看分支树
-```
-  git log --graph --pretty=oneline --abbrev-commit
-```
+  ```
+    git log --graph --pretty=oneline --abbrev-commit
+  ```
 #### 2.9.3 只查看commitId和comments的背景
   在自动化部署时, 通常会将最新的commitId(前6位)作为镜像的tag, 若需要确定自己的代码有没有上环境时, 可以根据镜像的tag和commit来确认,
   但``` git log ```命令呈现的东西太多, 提供给我们想要的信息(commitId)太少, 所以可以使用如下命令查看更多的commitId
   ``` git log --pretty=oneline ```, 当然也可以使用linux管道流关键字(grep)进行commit定位 ``` git log --pretty=oneline | grep 112233```
 #### 2.9.4 cherry-pick和merge的区别
-```
-  主要区别在于整个项目流水线:   
-    1. 使用cherry-pick的方式将某个提交应用到当前分支和在当前分支修改代码提交代码一致.
-    2. 使用merge的方式在流水线会多一个分支.
-```
+  ```
+    主要区别在于整个项目流水线:   
+      1. 使用cherry-pick的方式将某个提交应用到当前分支和在当前分支修改代码提交代码一致.
+      2. 使用merge的方式在流水线会多一个分支.
+  ```
 ![cherry-pick&merge区别](https://github.com/EugeneHuang9638/treadpit/blob/master/git-cherry-pick%26merge.jpg)
 #### 2.9.5 合并commit
 背景: 合并commit有益于管理整个项目, 对于一个issue, 一个小模块应该是只包含一个commit, 这样能清晰的看到代码的改动
@@ -1452,18 +1481,18 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
       在rebase界面根据页面的提示操作即可
       完成rebase操作后需要强制push代码, 所以此操作有风险, 一定要本地的代码是最新的. 
 #### 2.9.6 git reset HEAD~ 带来的坑
-```
-  首先我想操作的是想把某个被add进去的文件给reset回来, 结果操作成 git reset HEAD~ 了
-  最后执行的结果就是, 将我本地的改动和当前分支的最新的一次提交的改动给合并了. 导致分支的commit
-  回退到最新提交的上一个版本. 所以此时我本地的改动乱了. 
-  
-  为啥会出现这样的情况?
-  首先, HEAD关键字是分支上当前的指针, git reset HEAD 命令后面如果接的是文件, 效果是能和我的初衷一样的, 
-  但是如果后面加的是~的话, 那么就会将某次提交的改动回退.而正巧 HEAD~ 和HEAD~1 是一样的(即
-  HEAD~默认会在~后面加一个数字1), 所以 git reset HEAD~n  比 git reset --soft commitId~/HEAD~n 更强.
-  因为前者是将commit回退 并将改动与本地的改动合并. 而后者是将commit回退, 但是将改动放入寄存区(git add后的区域)
-  如果要将改动与本地的改动合并的话 还要多执行一个 git reset . 操作.
-```
+  ```
+    首先我想操作的是想把某个被add进去的文件给reset回来, 结果操作成 git reset HEAD~ 了
+    最后执行的结果就是, 将我本地的改动和当前分支的最新的一次提交的改动给合并了. 导致分支的commit
+    回退到最新提交的上一个版本. 所以此时我本地的改动乱了. 
+    
+    为啥会出现这样的情况?
+    首先, HEAD关键字是分支上当前的指针, git reset HEAD 命令后面如果接的是文件, 效果是能和我的初衷一样的, 
+    但是如果后面加的是~的话, 那么就会将某次提交的改动回退.而正巧 HEAD~ 和HEAD~1 是一样的(即
+    HEAD~默认会在~后面加一个数字1), 所以 git reset HEAD~n  比 git reset --soft commitId~/HEAD~n 更强.
+    因为前者是将commit回退 并将改动与本地的改动合并. 而后者是将commit回退, 但是将改动放入寄存区(git add后的区域)
+    如果要将改动与本地的改动合并的话 还要多执行一个 git reset . 操作.
+  ```
 #### 2.9.7 Github中提交的记录在Contribution中看不到
 * 原因: 记录是提交了, 但是author与git中的用户名和邮箱不一致  
 * 解决方案:  
@@ -1482,8 +1511,6 @@ mvn install:install-file -Dfile=c\common-auth-0.0.1-SNAPSHOT-core.jar -DgroupId=
     git config user.name "xxxx"  
     git config user.email "liu@example.com"  
 * 具体可参考[此](https://www.jianshu.com/p/72717f1a1e90)
-
-
 
 
 ### 2.10 设计模式与应用
